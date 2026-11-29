@@ -1,96 +1,119 @@
 # Plan de estudio — 1er recuperatorio del primer parcial · Análisis Numérico
 
-> Examen: **martes 2026-12-01** (1er recuperatorio) · Hoy: jueves 2026-11-26 ·
-> **5 días restantes** (3 útiles para temas: jue 26, vie 27 y sáb 28; dom 29 y lun 30 son de
-> simulacro; el martes es liviano).
-> Restricciones declaradas: **ninguna**. Supuestos míos, a corregir si no son así: ≈ 5 h el jueves
-> y el viernes, ≈ 8 h el sábado y el domingo, ≈ 4 h el lunes, y el examen a la tarde/noche del martes.
+> Examen: **martes 2026-12-01, salís a las 17:00** · Hoy: domingo 2026-11-29, 16:30 ·
+> **48 horas**, de las cuales ≈ **20 h de estudio real**: hoy 17:00–00:00 (≈ 6 h), el lunes entero
+> (≈ 10 h) y el martes hasta las 14:30 (≈ 4 h, livianas).
+> Restricciones declaradas: todavía no arrancaste; tenés hoy desde las 17, el lunes completo y el
+> martes hasta las 17.
 > Material: [`06` El parcial 2026 resuelto](../apuntes/html/06-parcial-2026-resuelto.html) ·
 > [`01` Fourier](../apuntes/html/01-fourier-desde-cero.html) ·
 > [`02` Laplace](../apuntes/html/02-laplace-desde-cero.html) ·
 > [`03` Sistemas estables](../apuntes/html/03-sistemas-estables-desde-cero.html) ·
 > [`04` Transformada Z](../apuntes/html/04-transformada-z-desde-cero.html) ·
-> [`05` Práctica de repaso](../apuntes/html/05-practica-repaso-primer-parcial.html).
+> [machete](machete.html).
 > Se lleva al examen: el ayudamemoria oficial (págs. 1–3) y la tabla de integrales.
 
 ---
 
-## Lo que cambia con el parcial de este cuatrimestre
+## ⚠️ No entra todo: se estudia para llegar a 6
 
-El 2026-11-26 se sumó al dataset el parcial que se tomó el 2026-10-06 (los dos temas, con la
-resolución del profesor). Es la mejor pista de cómo va a ser el recuperatorio, y corrige el plan
-del 2026-11-25 en tres puntos:
+Con 20 horas no entran las cuatro guías, ni siquiera por la ruta corta (son ≈ 13 h de lectura sin
+contar la práctica). Se estudia **solo lo que tomó el parcial del 2026-10-06**, que es la mejor
+pista del recuperatorio, y dentro de eso primero lo que da más puntos por hora. El examen son
+10 ítems de 1 punto y se aprueba con 6.
 
-- **Recicló hojas de 2022 y 2024-1C**, no las de 2025: el Ej1 del Tema 1 es textual el del
-  2022-10-11 y el del 2024-1C Tema 1; el Ej3 del Tema 2 es textual el del 2022-10-11. Los
-  "tu turno" 🟠 de esas dos hojas suben a obligatorios.
-- **Tomó dos cosas que el plan mandaba a saltear:** sumar una serie numérica con Fourier
-  (guía `01` §11) y el método gráfico del módulo (guía `03` §10). Vuelven a entrar.
-- **No tomó** media onda, espectro, convolución, sucesión por paridad ni $G(s)$ desde la ecuación
-  diferencial. No se descartan (el recuperatorio suele cambiar los sub-ítems), pero pasan a
-  segunda prioridad dentro de cada día.
+**Los 10 ítems, ordenados por lo barato que es cada punto:**
 
-## ⚠️ No entra todo
+| # | Ítem | Costo | Entra |
+|---|---|---|---|
+| 1 | Z: ecuación en diferencias de 1er orden con verificación | ≈ 1 h 30 | ✅ hoy |
+| 2 | Z: suma de una serie evaluando $X(z)$ | ≈ 40 min | ✅ hoy |
+| 3 | Sistemas: hallar $k$ | ≈ 1 h | ✅ hoy |
+| 4 | Sistemas: respuesta temporal al escalón | ≈ 2 h | ✅ hoy |
+| 5 | Fourier: completar y desarrollar la serie | ≈ 2 h | ✅ lunes |
+| 6 | Fourier: pasar a $C_n$ (sale del anterior en 3 renglones) | ≈ 20 min | ✅ lunes |
+| 7 | Fourier: sumar una serie numérica (sale del 5 en 3 renglones) | ≈ 30 min | ✅ lunes |
+| 8 | Laplace: integral impropia (multiplicación o división por $t$) | ≈ 1 h 30 | ✅ lunes |
+| 9 | Laplace: transformada con álgebra antes de la tabla | ≈ 45 min | ✅ lunes |
+| 10 | Sistemas: corte por el eje real o módulo gráfico | ≈ 1 h 15 | ✅ lunes, lo primero que se recorta |
 
-Son **4 ejercicios 🔴** y **3 días** para estudiarlos antes de los simulacros. Las cuatro guías
-suman ≈ 8.600 líneas: enteras no entran. Entra la **ruta corta** de cada una (el recuadro 🧭 del
-principio, con la nota 🆕 del parcial 2026) más los "tu turno" que figuran abajo. El triaje:
+**Lo que se cae, sin culpa:** media onda, espectro, función que ya es un seno, hallar $k$ del valor
+medio, convolución, ecuaciones integrales, $G(s)$ desde la ecuación diferencial, tipo de respuesta,
+ecuación en diferencias de 2º orden, secuencia finita, complejos y toda la práctica `05`. La
+sucesión por paridad de Z (salió en 2025, no en 2026) queda como único "extra" del martes a la
+mañana, porque cuesta 30 minutos.
 
-- **Sistemas y Z van primero y con día propio.** En octubre fueron los dos temas que quedaron para
-  la mañana del examen; el registro está vacío, así que es la única evidencia de qué está flojo.
-  Sistemas además es el que más vale (3 puntos) y sus ítems están encadenados.
-- **Laplace y Fourier comparten el sábado.** Se llegaron a cerrar en octubre: es repaso.
-- **Cae de cada guía** todo lo plegado como "⚪ Se toma poco" y además:
-  - Fourier: §8 hallar $k$, §12 verdadero o falso, §13 fasores. §7 espectro y §9 media onda quedan
-    en un "tu turno" cada uno.
-  - Laplace: §8, §11 (ecuación integral), §12 (sistemas) y §13. §10 convolución queda en un solo
-    "tu turno" (10.A).
-  - Sistemas: §11 y el corte por el eje imaginario. §9 ($G$ desde la ecuación diferencial) queda
-    en un solo "tu turno" (9.A).
-  - Z: §7 más allá del recuadro de fórmulas, §10 (2º orden) y §11. §4 paridad y §6 secuencia finita
-    quedan en un "tu turno" cada uno.
-- **Complejos:** fuera. El anexo de la práctica `05` no se toca.
+**Riesgo que asumís:** si el recuperatorio cambia los sub-ítems respecto del parcial (media onda en
+vez de sumar una serie, convolución en vez de la transformada con álgebra), ese punto se pierde.
+Con los ítems 1 a 9 bien hechos hay margen de 3 puntos para eso.
 
-**Regla de trabajo:** los ejemplos guiados se leen con lápiz; los "tu turno" se hacen **en papel,
-con reloj y sin mirar**, y recién después se abre la corrección. Al terminar cada día, `/registrar`
-con lo que falló: eso decide qué se repite el domingo y el lunes.
+**Regla de trabajo, más estricta que antes porque no hay tiempo para leer:** de cada sección leé
+**solo la receta y un ejemplo guiado**, y pasá a hacer el "tu turno" en papel. Si un "tu turno" sale
+bien, no hagas otro del mismo tipo: pasá al siguiente ítem. Si a la hora indicada no terminaste un
+bloque, cortalo igual y seguí: el orden está pensado para que lo que quede afuera sea lo menos
+rentable.
 
-**No abras el otro tema del parcial 2026.** En la guía `06` mirá solo el tema que rendiste: el otro
-es el simulacro del domingo, el único examen real del formato vigente que todavía no viste.
+## Plan hora por hora
 
-## Plan día por día
+### Domingo 2026-11-29 (17:00 → 00:00) — Z completo y los dos ítems fuertes de Sistemas
 
-| Día | Foco | Entregable del día |
+| Hora | Qué | Entregable |
 |---|---|---|
-| **Jue 2026-11-26** | **Diagnóstico (1 h):** rehacé en papel el Ej3 y el Ej4 del tema que rendiste el 2026-10-06 y comparalos con la guía `06`. Después 🔴 **Sistemas estables** (guía `03`, ruta corta): §5 hallar $K$ → §7 respuesta temporal → §3–§4 polos, ceros y los seis casos → §6.2 corte por el eje real → §10 método gráfico del módulo → §8 tipo de respuesta. | **5.B y 7.C** (parcial 2022-10-11: es textual el Ej3 del Tema 2 de 2026, $k=6$, $y(t)=3-3\cos(t)e^{-4t}+5\operatorname{sen}(t)e^{-4t}$). **El reciclado a ciegas** (ejemplos guiados 5 + 9 + 11: parcial 2025 Tema 2 = 2024-2C T1 = sin fecha K3521 T2). **3.A, 6.A y 7.A** (1er recuperatorio 2025, ítems a, b y c). **10.A** (parcial 2024-1C Tema 2) y **10.B** (parcial 2015-05-29 Tema 1): módulo gráfico. **8.A** (parcial 2024-1C Tema 1). Si sobra: 9.A (parcial 2025 Tema 1). |
-| **Vie 2026-11-27** | 🔴 **Transformada Z** (guía `04`, ruta corta, en este orden): §3 geométrica → §8 "una $z$ afuera" → §9 ecuación en diferencias de 1er orden → §5 suma de una serie → §4 paridad y región de convergencia → §6 secuencia finita. Al final, 30 min de Sistemas: rehacer lo que falló el jueves. | **9.A** (parcial 2025 Tema 2 = sin fecha K3521 T2) y **9.B** (1er recuperatorio 2024-2C), con la verificación escrita. **5.A, 5.B** (parcial 2025, Temas 1 y 2) y **5.C** (parcial 2024-2C Tema 2). **4.A** (parcial 2025 Tema 1), **4.B y 6.A** (1er recuperatorio 2025). Del repaso de tu curso: **4.G**. De memoria al cerrar: la geométrica y $\mathcal{Z}[a^n/n!]=e^{a/z}$ (no está en el ayudamemoria). |
-| **Sáb 2026-11-28** (mañana) | 🔴 **Laplace** (guía `02`, ruta corta): §4 integral impropia y multiplicación por $t^n$ → §5 división por $t$ → §3 tabla, linealidad y $a^t$ → §6 potencias de seno y coseno → §9 fracciones simples → §10 convolución (un ejemplo). | **4.A** (parcial 2025 Tema 1) y **5.A** (1er recuperatorio 2025, el $\ln 2$ reciclado), **5.B** (parcial 2024-2C). **3.A** (parcial 2025 Tema 1, ítem c). **6.A** (parcial 2025 Tema 2) y **6.B** (1er recuperatorio 2024-2C = repaso 2026 C). **9.A** (parcial 2024-2C Tema 1). **10.A** (parcial 2025 Tema 1 = 1er recuperatorio 2024-2C). Y de memoria, la regla del parcial 2026: con $t>0$ **no** va la 2ª traslación; se desarrolla y se usa la tabla. |
-| **Sáb 2026-11-28** (tarde) | 🔴 **Fourier** (guía `01`, ruta corta): §3–§4 herramientas y paridad → §5 completar y desarrollar → §6 pase a $C_n$ → §11 sumar una serie numérica → §9 media onda → §7 espectro. | **11.A** (parcial 2022-10-11 = 2024-1C Tema 1: es textual el Ej1 del Tema 1 de 2026) y **11.B** (parcial 2024-1C Tema 2: la variante del Tema 2). **5.A, 5.B** (parcial 2025, ítem a de cada tema) y **5.C + 6.A** (1er recuperatorio 2025, ítems a y b). **9.A** (parcial 2025 Tema 1, ítem c) y **7.A** (1er recuperatorio 2025, ítem c). Si sobra: 10.A (parcial 2025, ítem b). |
-| **Dom 2026-11-29** | **Simulacro 1, cronometrado: el otro tema del parcial del 2026-10-06** (el que no rendiste), 10 ítems, 2 h, solo con el ayudamemoria y la tabla de integrales. Enunciados en la guía `06` (cada ejercicio trae la resolución plegada: no la abras hasta terminar). Tarde: corregir contra el tablero de `06` y rehacer el tema que peor salió. | Los 10 ítems puntuados y anotados con `/registrar`. De cada ítem perdido, el "tu turno" gemelo de la guía hecho de nuevo en papel. Si queda resto: tanda 2 de la práctica `05` (3.3 → 1.1 → 2.3 → 4.4). |
-| **Lun 2026-11-30** | **Simulacro 2, cronometrado (mañana):** tanda 1 de la práctica `05` (1.3 a y b + 1.4 → 2.2 + 2.5 + 2.4 → 3.1 a y b → 4.2 + 4.1), 2 h 15 min; o uno generado con `/simulacro` si preferís ejercicios que no viste. Tarde: solo los errores de los dos simulacros. Se corta a la tarde. | Simulacro corregido y registrado. Escritos **de memoria** en una hoja: regla par/impar y $C_n=\frac12(a_n-j\,b_n)$, dónde evaluar la serie para sumar, casos de fracciones simples (incluido el polo doble), tabla polo → tipo de respuesta, receta de $K$, módulo gráfico (distancias a ceros sobre distancias a polos, por la constante), "una $z$ afuera" y la verificación. |
-| **Mar 2026-12-01** (día del examen) | Repaso liviano: "Resumen en una página" y "Errores típicos" de las cuatro guías, el tablero de `06` y los errores del registro. **Nada nuevo.** | Un ítem a) de cada tema en limpio para entrar en calor (5.A de Fourier, 4.A de Laplace, 5.B de Sistemas, 9.A de Z) y a rendir. |
+| 17:00–18:30 | **Z, ecuación en diferencias** (guía `04`): §3 solo la fórmula de la geométrica (10 min) → §8.2 receta de "una $z$ afuera" + ejemplo guiado 8 → §9.2 receta + ejemplo guiado 10. | **9.A** (parcial 2025 Tema 2) en papel, con la verificación de $x(2)$ escrita. |
+| 18:30–19:15 | **Z, suma de una serie** (guía `04` §5.2 + ejemplo guiado 5). | **5.A** (parcial 2025 Tema 1) y **5.C** (parcial 2024-2C Tema 2). |
+| 19:15–19:45 | **Control con el parcial real:** el Ej4 del tema que rendiste el 2026-10-06 (guía `06`), los dos ítems, sin mirar. | Los dos resultados coinciden con el tablero de `06`. Si coinciden, Z está cerrado: 2 puntos. |
+| 19:45–20:15 | Cena. | |
+| 20:15–21:15 | **Sistemas, hallar $k$** (guía `03`): §3.2 receta de polos y ceros → §4.2 la tabla de los seis casos (solo mirarla) → §5.2 receta + ejemplo guiado 5. | **5.B** (parcial 2022-10-11: es el Ej3 a del Tema 2 de 2026, da $k=6$). |
+| 21:15–23:15 | **Sistemas, respuesta temporal** (guía `03`): §7.1 entradas → §7.2 fracciones simples → §7.3 receta + ejemplo guiado 9. | **7.C** (parcial 2022-10-11: da $y(t)=3-3\cos(t)e^{-4t}+5\operatorname{sen}(t)e^{-4t}$) y **7.A** (1er recuperatorio 2025, ítem c). |
+| 23:15–00:00 | **Control con el parcial real:** el Ej3 a y c del tema que rendiste (guía `06`). Si te tocó el Tema 2 ya lo hiciste recién: hacé el Ej3 a y c del Tema 1, que tiene polo doble. | Resultado igual al de `06`. A dormir: mañana es el día largo. |
 
-**En el examen:** arrancá por el ítem a) de cada ejercicio, que son los cuatro puntos de receta,
-y dejá la respuesta temporal de Sistemas para cuando tengas el resto asegurado. Controlá dos veces
-el ítem a) de Sistemas antes de seguir: el $k$ mal arrastra los otros dos puntos.
+### Lunes 2026-11-30 — Fourier, Laplace, el ítem que falta de Sistemas y el simulacro
+
+| Hora | Qué | Entregable |
+|---|---|---|
+| 09:00–11:00 | **Fourier, completar y desarrollar** (guía `01`): §3.1–§3.2 los tres datos y las tres integrales → §4.2 qué se anula por paridad → §5.2 receta + §5.3 qué dejar escrito + ejemplo guiado 3. | **5.A** (parcial 2025 Tema 1, ítem a). |
+| 11:00–11:45 | **Fourier, $C_n$ y suma de una serie** (guía `01`): §6.3 receta → §11.2 receta + ejemplo guiado 10. | **11.A** (parcial 2022-10-11 = 2024-1C Tema 1 = Ej1 del Tema 1 de 2026): la serie de $t+2$, sus $C_n$ y $\sum\frac{1}{(2k+1)^2}=\frac{\pi^2}{8}$. |
+| 11:45–12:30 | **Control con el parcial real:** el Ej1 completo del tema que rendiste (guía `06`). | Los tres ítems contra el tablero de `06`. Fourier cerrado: 3 puntos. |
+| 12:30–13:15 | Almuerzo. | |
+| 13:15–14:45 | **Laplace, integral impropia** (guía `02`): §4.2 receta + ejemplo guiado 4 (multiplicación por $t$) → §5.2 receta + ejemplo guiado 6 (división por $t$). | **4.A** (parcial 2025 Tema 1) y **5.A** (1er recuperatorio 2025, el $\ln 2$ reciclado). |
+| 14:45–15:30 | **Laplace, transformada con álgebra** (guía `02` §3.1 + §6.1). La regla: con $t>0$ **no** va la 2ª traslación; se desarrolla (binomio, seno de una resta, potencia de seno) y se usa la tabla. | El Ej2 b de **los dos temas** del parcial 2026 (guía `06`; son dos ítems sueltos, no arruinan el simulacro) y **6.A** (parcial 2025 Tema 2, $\operatorname{sen}^3t$). |
+| 15:30–15:45 | Corte. | |
+| 15:45–17:00 | **Sistemas, el ítem b** (guía `03`): §6.2 receta del corte por el eje real + ejemplo guiado 8 → §10.2 receta del método gráfico. *Si venís atrasado, este bloque es el que se saltea.* | **6.A** (1er recuperatorio 2025, ítem b) y **10.A** (parcial 2024-1C Tema 2). |
+| 17:00–19:15 | **Simulacro cronometrado: el otro tema del parcial del 2026-10-06** (el que no rendiste), en la guía `06`, sin abrir las resoluciones. 2 h, solo con el ayudamemoria y la tabla de integrales. Los ítems Ej2 b ya los viste: salteálos. | Los ítems puntuados contra el tablero de `06`. |
+| 19:15–20:00 | Cena. | |
+| 20:00–22:00 | **Solo los errores del simulacro:** de cada ítem perdido, releer la receta y hacer un "tu turno" gemelo (Z: 9.B; Sistemas: 5.A y 7.B; Fourier: 5.B; Laplace: 5.B). | Cada ítem perdido rehecho bien una vez. A dormir antes de medianoche. |
+
+### Martes 2026-12-01 (hasta las 14:30) — cerrar, no abrir
+
+| Hora | Qué | Entregable |
+|---|---|---|
+| 09:00–09:30 | **Único extra:** Z, sucesión por paridad y región de convergencia (guía `04` §4.2 receta + ejemplo guiado 3). Si el lunes quedó algo de los ítems 1–9 sin cerrar, esta media hora va para eso y el extra no se hace. | **4.A** (parcial 2025 Tema 1). |
+| 09:30–11:30 | **Una vuelta rápida a los cuatro ejercicios**, un ítem a) de cada uno en limpio y con reloj: Fourier 5.B (parcial 2025 Tema 2), Laplace 5.B (parcial 2024-2C), Sistemas 5.A (parcial 2015-05-29 Tema 2 = repaso 2026 F), Z 9.B (1er recuperatorio 2024-2C). | Cuatro ítems bien. Lo que falle se anota en una hoja de "ojo con". |
+| 11:30–12:30 | "Resumen en una página" y "Errores típicos" de las cuatro guías + [machete](machete.html). Escribir de memoria lo que **no** está en el ayudamemoria: regla par/impar, $C_n=\frac12(a_n-j\,b_n)$, dónde evaluar la serie para sumar, casos de fracciones simples (incluido polo doble), receta de $k$, "una $z$ afuera". | La hoja escrita de memoria. |
+| 12:30–13:15 | Almuerzo. | |
+| 13:15–14:30 | Releer el tablero de `06` y la hoja de "ojo con". **Nada nuevo.** | Cortar a las 14:30. Comer algo, ducha, viaje. |
+
+**En el examen:** arrancá por lo que cerraste primero: Ej4 (Z) y el ítem a) de Sistemas, después
+Fourier y Laplace, y dejá la respuesta temporal para cuando tengas el resto escrito. Controlá dos
+veces el $k$ de Sistemas antes de seguir: si está mal, arrastra los otros dos puntos. En Z hacé
+siempre la verificación: te dice si el punto está bien antes de entregar.
 
 ## Qué cambió respecto del plan anterior
 
-- **2026-11-26: entró el parcial del 2026-10-06** (bajado del aula, indexado en `examenes/INDICE.md`
-  y resuelto en la guía `06`). Vuelven Fourier §11 y Sistemas §10, que el plan del 2026-11-25
-  descartaba por "0 de 3 en 2025". Suben a obligatorios los "tu turno" de 2022-10-11 y 2024-1C
-  que el parcial recicló (Sistemas 5.B y 7.C; Fourier 11.A y 11.B). En Z la ecuación en diferencias
-  y la suma de series pasan delante de paridad. Bajan a un solo "tu turno" la convolución, la media
-  onda, el espectro y $G$ desde la ecuación diferencial.
-- **Simulacro 1 nuevo:** el domingo se rinde el tema del parcial 2026 que no te tocó, en lugar de la
-  práctica `05`, que pasa al lunes.
-- **Jueves con diagnóstico:** se arranca rehaciendo el Ej3 y el Ej4 del tema que rendiste.
-- Del plan del 2026-11-25 se mantiene el orden (Sistemas → Z → Laplace + Fourier) y los dos simulacros.
+- **Se perdieron jueves, viernes y sábado.** De ≈ 30 h quedan ≈ 20, y el punto de partida es cero.
+- **El objetivo pasa a ser 6**, con los 10 ítems del parcial 2026 como único temario. Cae todo lo
+  que salió en 2025 pero no en 2026 (media onda, espectro, convolución, $G$ desde la ecuación
+  diferencial), salvo la paridad de Z como extra del martes.
+- **Un solo simulacro** (el otro tema del parcial 2026, lunes a la tarde) en lugar de dos.
+- **Cambia el orden:** Z pasa adelante de Sistemas porque sus 2 puntos son los más baratos y dan
+  un cierre rápido el primer día; Sistemas se parte en dos (los ítems a y c hoy, el b mañana).
+- **El control de cada tema se hace con el parcial que rendiste**, ejercicio por ejercicio, en
+  lugar de un diagnóstico aparte.
 
 ---
 
-*Generado el 2026-11-26 con: MATERIA.md (1er recuperatorio el 2026-12-01), estrategia.md (prioridades
-y banco, del 2026-09-10, anterior al parcial 2026), examenes/INDICE.md (18 hojas, con las dos del
-2026-10-06), las rutas cortas y los "tu turno" de las guías `apuntes/md/01–06`, registro.md (vacío,
-sin sesiones), plan.md anterior (2026-11-25), que-saltear.md (no existe), input del usuario
-(recuperatorio del 1/12, los 4 temas; sin disponibilidad declarada).*
+*Generado el 2026-11-29 con: MATERIA.md (1er recuperatorio el 2026-12-01), examenes/INDICE.md
+(18 hojas; las dos del 2026-10-06 definen el temario), estrategia.md (2026-09-10, anterior al
+parcial 2026), las recetas y los "tu turno" de las guías `apuntes/md/01–06`, registro.md (vacío),
+plan.md anterior (2026-11-26), que-saltear.md (no existe), input del usuario (no arrancó; domingo
+desde las 17, lunes completo, martes hasta las 17).*
