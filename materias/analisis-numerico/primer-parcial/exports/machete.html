@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MACHETE — Análisis Numérico · Primer parcial (2026-10-06)</title>
+<title>machete</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
 :root { color-scheme: light; }
@@ -55,30 +55,6 @@ tbody tr:nth-child(even) { background: #f8f9fa; }
 <div id="content">Renderizando…</div>
 
 <script type="text/markdown" id="md-source">
-<style>
-/* Estilo compacto propio del machete: dos columnas, letra chica, tablas a todo el ancho. */
-@page { margin: .8cm .8cm; }
-body { font-size: 8pt; line-height: 1.25; }
-#content { column-count: 2; column-gap: 6mm; column-fill: auto; }
-#content > h1 { font-size: 13pt; margin: 0 0 .3rem; padding-bottom: .15rem; column-span: all; }
-#content > blockquote { column-span: all; margin: .3rem 0 .5rem; padding: .1rem .6rem; font-size: 8pt; }
-h2 { font-size: 10.5pt; margin: .5rem 0 .25rem; padding-bottom: .1rem; break-after: avoid; column-span: all; }
-h3 { font-size: 9pt; margin: .45rem 0 .15rem; break-after: avoid; }
-p, ul, ol { margin: .2rem 0; }
-li { margin: .06rem 0; }
-ul, ol { padding-left: 1.1rem; }
-table { column-span: all; font-size: 7.5pt; margin: .3rem 0; }
-th, td { padding: .1rem .3rem; }
-.katex-display { margin: .3rem 0; }
-.katex { font-size: 1em; }
-hr { margin: .45rem 0; border: 0; border-top: 1px solid #bbb; column-span: all; }
-</style>
-
-# MACHETE — Análisis Numérico · Primer parcial (2026-10-06)
-
-> **Hoja de repaso de la mañana del martes. NO se lleva al parcial.** En el examen entran solo el `AYUDAMEMORIA-OFICIAL.pdf` (págs. 1–3: STF/SEF, propiedades y tablas de Laplace y Z, Euler) y la tabla de integrales. Acá va **lo que el ayudamemoria no trae** y tenés que saber de memoria (los 🧠 de las guías), más la receta de cada ítem. Los resultados verificados están todos juntos al final, para comparar después de hacer el ejercicio.
-> Orden del examen: **Ej1 Fourier (3 pts) · Ej2 Laplace (2–3) · Ej3 Sistemas (2–3) · Ej4 Z (2)**. Ítems de 1 punto; se aprueba con 6.
-
 ## 0 · Tabla de decisión: ¿qué me están pidiendo?
 
 | El enunciado dice… | Receta | Dónde |
@@ -88,12 +64,14 @@ hr { margin: .45rem 0; border: 0; border-top: 1px solid #bbb; column-span: all; 
 | "Hallá los $C_m$ de la SEF" (después de la STF) | $C_m = \tfrac12(a_m - j\,b_m)$, sin integrar | §1.1 |
 | "¿Cuál es la STF de $2\operatorname{sen}x\cos x$ / $\cos^2 x$?" | identidad trigonométrica: ya es la serie | §1.3 |
 | "Completá con **simetría de media onda** y paridad" | $T = 4\ell$, cuatro tramos, **sin serie** | §1.4 |
+| "Usando la serie, calculá $\sum\frac{1}{(2k+1)^2}$" (o $\sum\frac{(-1)^m}{m^2}$) | evaluar la serie en un $t$ cómodo y despejar | §1.6 |
 | "Espectro de amplitudes" | bastones $\lvert C_m\rvert$ en $m\omega_0$ | §1.1 |
 | V/F conceptual de Fourier | las siete ideas | §1.5 |
 | "$\int_0^\infty (\dots)\,e^{-kt}\,dt$ con Laplace" | es $F(k)$: transformar y evaluar al final | §2.2 |
 | …con una $t$ multiplicando | derivar $F$ y cambiar el signo | §2.2 |
 | …dividido por $t$ (dos exponenciales, $\operatorname{sen}t/t$) | $\int_s^\infty F(u)\,du$ + chequeo del límite | §2.3 |
 | "$\mathcal{L}[\operatorname{sen}^3 t]$, $\cos^3 t$, $\operatorname{sen}5t\cos2t$" | Euler → suma de senos/cosenos → tabla | §2.4 |
+| "$\mathcal{L}[(t-1)^3]$", "$\mathcal{L}\left[\operatorname{sen}\left(2t-\frac\pi3\right)\right]$" con $t>0$ | desarrollar primero (binomio, seno de una resta); **no** es la 2ª traslación | §2.9 |
 | "$\mathcal{L}\left[\int_0^t f(u)\,g(t-u)\,du\right]$" | $F(s)\cdot G(s)$ | §2.5 |
 | "Antitransformá" un cociente de polinomios | fracciones simples + tapado | §2.6 |
 | "Antitransformá **por convolución**" / $(s^2+1)^2$ | partir en dos factores, integral en $u$ | §2.7 |
@@ -101,6 +79,7 @@ hr { margin: .45rem 0; border: 0; border-top: 1px solid #bbb; column-span: all; 
 | "Polos, ceros, ¿es estable?" | simplificar → listar → tabla de los seis casos | §3.1 |
 | "Hallá $K$ para que sea estable" | Ruffini, polo malo $p$, $N(p) = 0$, cancelar | §3.2 |
 | "Corte de $\lvert G(s)\rvert$ (o $\lvert Y\rvert$) por el eje real" | asíntotas, rebotes, lomos | §3.3 |
+| "Calculá $\lvert G(1+j)\rvert$ en forma gráfica" | distancias a ceros sobre distancias a polos, por $k$ | §3.7 |
 | "Respuesta a impulso / escalón / $e^{-at}$" | $Y = G\cdot F$ → fracciones simples → prestar | §3.4 |
 | "Tipo de respuesta y valor estable" | leer $y(t)$; TVF | §3.5 |
 | "Sistema mecánico / circuito RLC, parte del reposo" | $y(0) = y'(0) = 0$, Laplace miembro a miembro, $G = Y/F$ | §3.6 |
@@ -111,6 +90,8 @@ hr { margin: .45rem 0; border: 0; border-top: 1px solid #bbb; column-span: all; 
 | "Antitransformá $X(z)$" | **una $z$ afuera** → fracciones simples → tabla | §4.5 |
 | "Ecuación en diferencias $x(n+1)\dots$, verificá con $x(2)$" | transformar, despejar, $z$ afuera, verificar | §4.6 |
 | "…$x(n+2)\dots$, $x(0)$ y $x(1)$" | ídem con $z^2X - z^2x(0) - z\,x(1)$; raíz doble → $n\,a^n$ | §4.7 |
+
+**Antes de arrancar cualquier ejercicio:** copiar la $G$, la serie o la $X(z)$ **ya simplificada** en limpio antes de seguir; los ítems siguientes se apoyan en eso. Ítems de 1 punto, se aprueba con 6: primero los ítems a) de cada ejercicio.
 
 ---
 
@@ -171,7 +152,29 @@ Cuándo una función **no** tiene media onda: si nunca cambia de signo, si el va
 
 ### 1.5 V/F: las siete ideas
 
-1. Par ⇒ solo cosenos (+ $a_0/2$) y $C_m$ reales. 2. Impar ⇒ solo senos, $a_0 = 0$, $C_m$ imaginarios puros. 3. Impar + constante ⇒ solo senos pero $a_0/2 \neq 0$. 4. Media onda ⇒ solo armónicas impares y valor medio $0$ (una función par puede tener media onda: $\lvert t\rvert - 3$ en $(-6,6)$). 5. $a_0/2 = C_0$ = valor medio. 6. En un salto la serie converge al **promedio** de los dos valores ⇒ dos funciones que difieren en puntos aislados tienen la **misma serie** ("misma serie ⇒ misma función" es **falso**). 7. La serie es única.
+1. Par ⇒ solo cosenos (+ $a_0/2$) y $C_m$ reales.
+2. Impar ⇒ solo senos, $a_0 = 0$, $C_m$ imaginarios puros.
+3. Impar + constante ⇒ solo senos pero $a_0/2 \neq 0$.
+4. Media onda ⇒ solo armónicas impares y valor medio $0$ (una función par puede tener media onda: $\lvert t\rvert - 3$ en $(-6,6)$).
+5. $a_0/2 = C_0$ = valor medio.
+6. En un salto la serie converge al **promedio** de los dos valores ⇒ dos funciones que difieren en puntos aislados tienen la **misma serie** ("misma serie ⇒ misma función" es **falso**).
+7. La serie es única.
+
+### 1.6 Sumar una serie numérica con la serie (lo tomaron los dos temas del 2026-10-06)
+
+1. **Escribí la serie completa** igualada a $S(t)$, con el valor medio y la sumatoria.
+2. **Compará** la serie pedida con la tuya: qué coeficiente se parece ($\frac{1}{m^2}$, $\frac{1}{(2k+1)^2}$, $\frac{(-1)^m}{m^2}$).
+3. **Elegí el $t$** que hace desaparecer lo que molesta (tabla de abajo). Casi siempre es $t=0$.
+4. **Calculá $S$ en ese punto:** $f(t)$ si es continua ahí (mirar el gráfico completado); la **semisuma de los laterales** si hay salto.
+5. **Igualá y despejá** la sumatoria: el valor medio pasa restando y la constante de adelante, dividiendo.
+
+| Quiero que quede | Evalúo en | Porque |
+|---|---|---|
+| todos los términos con el mismo signo | $t = 0$ | $\cos 0 = 1$ (y los senos valen $0$) |
+| un signo alternado más (o uno menos) | $t = L$ | $\cos(m\pi) = (-1)^m$ |
+| solo impares alternados, en una serie de senos | $t = \frac{L}{2}$ | $\operatorname{sen}\left(\frac{m\pi}{2}\right) = 0$ en los pares y $\pm 1$ en los impares |
+
+Hay que dejar escrito el punto elegido y por qué, el valor de $S$ en el punto con su justificación ("$f$ es continua en $0$" o la semisuma) y el despeje.
 
 ---
 
@@ -212,7 +215,10 @@ $$
 
 ### 2.4 Potencias y productos de seno/coseno: Euler
 
-1. Reemplazá cada seno/coseno por Euler. 2. Desarrollá (binomio para el cubo, distributiva para el producto) y sumá exponentes. 3. Reagrupá las parejas $e^{jkt}$ con $e^{-jkt}$ en $\cos kt$ o $\operatorname{sen}kt$, convirtiendo la constante: $\frac{1}{4j} = \frac12\cdot\frac{1}{2j}$, $-\frac{1}{8j} = -\frac14\cdot\frac{1}{2j}$, $\frac18 = \frac14\cdot\frac12$. 4. Tabla y linealidad. Dejalo como suma de fracciones, sin denominador común.
+1. Reemplazá cada seno/coseno por Euler.
+2. Desarrollá (binomio para el cubo, distributiva para el producto) y sumá exponentes.
+3. Reagrupá las parejas $e^{jkt}$ con $e^{-jkt}$ en $\cos kt$ o $\operatorname{sen}kt$, convirtiendo la constante: $\frac{1}{4j} = \frac12\cdot\frac{1}{2j}$, $-\frac{1}{8j} = -\frac14\cdot\frac{1}{2j}$, $\frac18 = \frac14\cdot\frac12$.
+4. Tabla y linealidad. Dejalo como suma de fracciones, sin denominador común.
 
 ### 2.5 Transformar una integral de convolución
 
@@ -222,10 +228,18 @@ Lo que depende solo de $u$ es $f(u)$; lo que tiene $t - u$ es $g(t-u)$. Transfor
 
 0. Si grado del numerador $\ge$ grado del denominador, dividí primero.
 1. **Factorizá el denominador** (factor común $s$, resolvente, Ruffini) y **sacá afuera el coeficiente principal**: $2s^2 + 7s + 3 = 2(s+3)(s+\frac12)$; si no, los coeficientes no dan.
-2. **Planteá** según las raíces: real simple $p$ → $\dfrac{A}{s-p}$; real doble → $\dfrac{A}{(s-p)^2} + \dfrac{B}{s-p}$; cuadrático con $b^2 - 4ac < 0$ → $\dfrac{Bs + C}{s^2 + bs + c}$ (**dos incógnitas arriba**). Complejas múltiples no se toman: van por convolución.
+2. **Planteá** un término por cada factor, con la tabla de abajo. Complejas múltiples no se toman: van por convolución.
 3. **Tapado:** para cada raíz real simple, y para la potencia más alta de la doble, tapá ese factor en la $F(s)$ original y evaluá el resto en la raíz. Funciona porque al multiplicar por el factor y evaluar en la raíz, los otros términos mueren.
 4. **Lo que falte** ($B$ de la doble, $Bs + C$ del cuadrático): denominador común, igualá numeradores y **compará coeficientes** (los de $s^2$ y el independiente suelen alcanzar; usá otro de control).
 5. **Antitransformá:** $\frac{A}{s-p} \to Ae^{pt}$; $\frac{A}{(s-p)^2} \to Ate^{pt}$; el cuadrático: completar cuadrado y **prestar** para que arriba aparezca exactamente $(s + a)$: $Bs + C = B(s+a) + (C - Ba)$; después las dos fórmulas de §2.1. Si $b \neq 1$, el seno necesita $b$ arriba: $\frac{1}{(s+a)^2 + 9} = \frac13\cdot\frac{3}{(s+a)^2+9}$.
+
+**Tabla de planteo** (una fila por factor del denominador):
+
+| Factor | Se plantea | Cómo sale la constante | Vuelve como |
+|---|---|---|---|
+| $(s-p)$ simple | $\dfrac{A}{s-p}$ | tapado en $s=p$ | $A\,e^{pt}$ |
+| $(s-p)^2$ doble | $\dfrac{A}{(s-p)^2}+\dfrac{B}{s-p}$ | $A$ por tapado; $B$ comparando el coeficiente de la potencia más alta | $A\,t\,e^{pt}+B\,e^{pt}$ |
+| $s^2+bs+c$ sin raíces reales | $\dfrac{Bs+C}{(s+a)^2+\beta^2}$ | comparar coeficientes | prestar y usar las dos fórmulas de §2.1 |
 
 ### 2.7 Antitransformar por convolución ($\frac{1}{(s^2+1)^2}$, $\frac{s^2}{(s^2+1)^2}$)
 
@@ -237,6 +251,17 @@ Lo que depende solo de $u$ es $f(u)$; lo que tiene $t - u$ es $g(t-u)$. Transfor
 ### 2.8 Demostración de $\mathcal{L}[a^t]$ (dos renglones)
 
 $a^t = e^{\ln a^t} = e^{t\ln a}$; por tabla con $c = \ln a$: $\mathcal{L}[a^t] = \dfrac{1}{s - \ln a}$. Si además hay $e^{-4t}$: 1ª traslación, $\frac{1}{s + 4 - \ln a}$ (**no** es un producto de transformadas).
+
+### 2.9 Álgebra antes de la tabla (lo tomaron los dos temas del 2026-10-06)
+
+1. **Mirá si hay un escalón $E(t-a)$ en el enunciado.** Si no lo hay (dice solo $t>0$), **no** es la 2ª traslación aunque aparezca $t-a$.
+2. **Desarrollá** hasta que cada sumando sea una fila de la tabla:
+   - $(t-a)^3 = t^3 - 3at^2 + 3a^2t - a^3$ (y $(t-a)^2 = t^2 - 2at + a^2$);
+   - $\operatorname{sen}(A \pm B) = \operatorname{sen}A\cos B \pm \cos A\operatorname{sen}B$ y $\cos(A \pm B) = \cos A\cos B \mp \operatorname{sen}A\operatorname{sen}B$, con $B$ el ángulo fijo: su seno y su coseno son **números** que salen afuera.
+3. **Transformá término a término:** $t^n \to \dfrac{n!}{s^{n+1}}$, constante $c \to \dfrac{c}{s}$, seno y coseno de la tabla.
+4. Dejalo como suma de fracciones; denominador común solo si lo piden.
+
+Valores: $\operatorname{sen}\frac\pi6 = \cos\frac\pi3 = \frac12$, $\operatorname{sen}\frac\pi3 = \cos\frac\pi6 = \frac{\sqrt3}{2}$, $\operatorname{sen}\frac\pi4 = \cos\frac\pi4 = \frac{\sqrt2}{2}$.
 
 ---
 
@@ -276,7 +301,14 @@ Variantes: dos parámetros (uno cancela, el otro se acota para que su polo quede
 
 ### 3.4 Respuesta temporal
 
-1. $G$ simplificada (con el $K$ ya puesto). 2. $F(s)$ de la entrada. 3. $Y = G\cdot F$ y cancelá lo que se cancele (la entrada suele estar pensada para eso). 4. Fracciones simples de §2.6: $\frac{A}{s-p}$ por polo real, $\frac{Bs+C}{\dots}$ por par complejo. 5. Reales por tapado; $B$, $C$ comparando coeficientes de $s^2$ y $s$ (independiente de control). 6. Completar cuadrados $(s+a)^2 + b^2$. 7. **Prestar:** $Bs + C = B(s+a) + (C - Ba)$. 8. Antitransformar con las dos fórmulas; $s + 3 \leftrightarrow e^{-3t}$ (signo). 9. **Control:** cuando el grado de abajo de $Y$ supera en 2 o más al de arriba, $y(0) = 0$: reemplazá $t = 0$ ($e^0 = 1$, $\cos 0 = 1$, $\operatorname{sen}0 = 0$) y tiene que dar $0$. (No aplica al RLC, donde la diferencia de grados es 1.)
+1. $G$ simplificada (con el $K$ ya puesto).
+2. $F(s)$ de la entrada (§3.1).
+3. $Y = G\cdot F$ y cancelá lo que se cancele (la entrada suele estar pensada para eso).
+4. **Planteá** las fracciones simples con la tabla de §2.6: $\frac{A}{s-p}$ por polo real, dos términos por polo **doble**, $\frac{Bs+C}{\dots}$ por par complejo.
+5. Reales por tapado. Lo que falte, comparando coeficientes: el de la potencia más alta suele dar la cuenta más corta (si el numerador no tiene esa potencia, la suma de esas constantes es $0$).
+6. Par complejo: completar cuadrados $(s+a)^2 + b^2$ y **prestar**, $Bs + C = B(s+a) + (C - Ba)$.
+7. Antitransformar: $s + 3 \leftrightarrow e^{-3t}$ (signo); polo doble → $t\,e^{pt}$; el seno necesita $b$ arriba.
+8. **Control:** cuando el grado de abajo de $Y$ supera en 2 o más al de arriba, $y(0) = 0$: reemplazá $t = 0$ y tiene que dar $0$. Con escalón, además, la constante es $G(0)$.
 
 ### 3.5 Tipo de respuesta y valor estable
 
@@ -286,7 +318,32 @@ Variantes: dos parámetros (uno cancela, el otro se acota para que su polo quede
 
 ### 3.6 $G(s)$ desde la ecuación diferencial (sistema físico)
 
-1. Entrada ($f$, $i$) y salida ($y$, $v$). 2. **Reposo ⇒ $y(0) = y'(0) = 0$**: escribilo. 3. Laplace miembro a miembro: $\mathcal{L}[y'] = sY$, $\mathcal{L}[y''] = s^2Y - s\,y(0) - y'(0) = s^2Y$, $\mathcal{L}\left[\int_0^t y\right] = \frac{Y}{s}$, $\mathcal{L}[\delta] = 1$. Cuidado al pasar de miembro: $F - KY - BsY = Ms^2Y \Rightarrow F = Y(Ms^2 + Bs + K)$. 4. Factor común $Y$ y $G = Y/F$ (da $G$ si piden $G$, $y(t)$ si piden la respuesta). 5. Respuesta: §3.4. Sin rozamiento ($B = 0$) los polos quedan en $\pm bj$: oscilatoria de amplitud constante.
+1. Identificá entrada ($f$, $i$) y salida ($y$, $v$).
+2. **Reposo ⇒ $y(0) = y'(0) = 0$**: escribilo.
+3. Laplace miembro a miembro: $\mathcal{L}[y'] = sY$, $\mathcal{L}[y''] = s^2Y - s\,y(0) - y'(0) = s^2Y$, $\mathcal{L}\left[\int_0^t y\right] = \frac{Y}{s}$, $\mathcal{L}[\delta] = 1$. Cuidado al pasar de miembro: $F - KY - BsY = Ms^2Y \Rightarrow F = Y(Ms^2 + Bs + K)$.
+4. Factor común $Y$ y $G = Y/F$.
+5. Si piden la respuesta: §3.4. Sin rozamiento ($B = 0$) los polos quedan en $\pm bj$: oscilatoria de amplitud constante.
+
+### 3.7 Módulo por el método gráfico (Tema 1 del 2026-10-06)
+
+$$
+\lvert G(s_0)\rvert = \lvert k\rvert\cdot\frac{\text{producto de las distancias de } s_0 \text{ a cada cero}}{\text{producto de las distancias de } s_0 \text{ a cada polo}}
+$$
+
+1. Dejá $G$ **simplificada y factorizada**, con la constante $k$ afuera.
+2. Dibujá la constelación (× polos, ○ ceros) y marcá el punto $s_0$.
+3. Trazá un vector desde **cada cero** y **cada polo** finito hasta $s_0$. El cero en el infinito no cuenta.
+4. Medí cada vector con Pitágoras: $\sqrt{(\text{diferencia de partes reales})^2 + (\text{diferencia de partes imaginarias})^2}$.
+5. Armá el cociente **sin olvidarte de $k$**. Un polo o cero **doble** aporta su distancia **al cuadrado**.
+
+Tabla para no perderse:
+
+| Desde | Tipo | Diferencia real | Diferencia imaginaria | Distancia |
+|---|---|---|---|---|
+| cada cero | ○ | … | … | $\sqrt{\dots}$ → va arriba |
+| cada polo | × | … | … | $\sqrt{\dots}$ → va abajo (al cuadrado si es doble) |
+
+Si dice "por el método gráfico", no vale resolverlo solo analíticamente: tienen que estar el dibujo, el módulo de cada vector y la fórmula armada. El argumento (se toma menos) es suma de ángulos desde los ceros menos suma de ángulos desde los polos.
 
 ---
 
@@ -315,7 +372,10 @@ Ojo con $4^{-n}$ vs $4^n$: razón $\frac{1}{16z^2}$ (radio $\frac14$) contra $\f
 
 ### 4.3 Suma de una serie numérica mediante Z
 
-1. $c$ = lo elevado a la $-n$ ($(\tfrac12)^n$ es $2^{-n}$, $c = 2$; $3^{-n}$ es $z = 3$, no $\frac13$). 2. Lo que queda es $x(n)$: buscá $X(z)$ en la tabla ($n \to \frac{z}{(z-1)^2}$, $n^2 \to \frac{z(z+1)}{(z-1)^3}$, $\cos(an)$ con $a$ = solo el número que multiplica a $n$, $\cos(\pi n) = (-1)^n$) o $e^{a/z}$ si es $\frac{a^n}{n!}$. 3. Reemplazá $z = c$; control: $c$ tiene que estar en la ROC ($\lvert c\rvert > R$).
+1. **$c$** = lo elevado a la $-n$ ($(\tfrac12)^n$ es $2^{-n}$, $c = 2$; $3^{-n}$ es $z = 3$, no $\frac13$).
+2. **Lo que queda es $x(n)$**: buscá $X(z)$ en la tabla ($n \to \frac{z}{(z-1)^2}$, $n^2 \to \frac{z(z+1)}{(z-1)^3}$, $a^n \to \frac{z}{z-a}$, $\cos(an)$ con $a$ = solo el número que multiplica a $n$, $\cos(\pi n) = (-1)^n$) o $e^{a/z}$ si es $\frac{a^n}{n!}$. Si $x(n)$ es una suma, una $X(z)$ por sumando.
+3. **Reemplazá $z = c$.**
+4. **Control:** $c$ tiene que estar en la ROC ($\lvert c\rvert > R$); si no, la serie no converge.
 
 ### 4.4 Secuencia finita
 
@@ -335,55 +395,41 @@ Tabla de valores empezando por $n = 0$ (en un gráfico de bastones, leer cada $x
 4. Una $z$ afuera, fracciones simples, distribuir, tabla (§4.5).
 5. **Verificá:** $x(1)$, $x(2)$ con la recurrencia desde $x(0)$ (despejando $x(n+1)$) y con tu fórmula. Si no coinciden, hay un error: buscalo antes de entregar.
 
+**Tabla de verificación** (se escribe siempre; son dos renglones):
+
+| $n$ | Por la recurrencia | Por la fórmula hallada |
+|---|---|---|
+| $0$ | $x(0)$ = dato | reemplazar $n=0$: tiene que dar el dato |
+| $1$ | despejar $x(1)$ de la ecuación con $n=0$ | reemplazar $n=1$ |
+| $2$ | despejar $x(2)$ de la ecuación con $n=1$ | reemplazar $n=2$ |
+
 ### 4.7 Ecuación en diferencias de 2º orden (raíz doble)
 
 Igual que §4.6 con $\mathcal{Z}[x(n+2)] = z^2X - z^2x(0) - z\,x(1)$ ($x(0)$ va con $z^2$, $x(1)$ con $z$) y dos datos. Signos al pasar $-4(zX - z\,x(0))$: queda $+4z\,x(0)$. $X(z)$ queda multiplicada por el polinomio característico de grado 2: factorizalo; si es un cuadrado perfecto hay **raíz doble** y aparece $n\,a^n$. Juntá todo el segundo miembro en un solo cociente antes de dividir, sacá la $z$, planteá $\frac{A}{z-b} + \frac{B}{(z-a)^2} + \frac{C}{z-a}$ ($A$ y $B$ por tapado, $C$ por el coeficiente de $z^2$). Verificá con $x(0)$, $x(1)$ y $x(2)$.
 
 ---
 
-## 5 · Resultados de referencia (mirar solo después de hacer el ejercicio)
+## 5 · Las frases que valen puntos
 
-| Ejercicio | Resultado |
+| Situación | Lo que hay que escribir |
 |---|---|
-| **R-A a)** $\pi - t$ en $(0,\pi)$, solo cosenos (= 2025-1C T1 Ej1a) | $\frac{a_0}{2} = \frac\pi2$, $a_m = \frac{4}{\pi m^2}$ ($m$ impar), $S = \frac\pi2 + \frac4\pi\sum_{k\ge0}\frac{\cos((2k+1)t)}{(2k+1)^2}$ |
-| **R-A b)** ídem solo senos + SEF (= 2025-1C T2 Ej1a) | $b_m = \frac2m$, $S = 2\sum\frac{\operatorname{sen}(mt)}{m}$; $C_0 = 0$, $C_m = -\frac jm$ |
-| $f(t) = t$ en $(0,\pi)$, SEF imaginarios puros (2024-2C T1 Ej2) | $b_m = -\frac{2(-1)^m}{m}$; $C_m = \frac{(-1)^m}{m}\,j$, $m \neq 0$ |
-| 2025-1C T1 Ej1c: $t$ en $(0,1)$, imaginarios + SMO | $T=4$: $-t-2$ en $(-2,-1)$, $t$ en $(-1,1)$, $-t+2$ en $(1,2)$ |
-| 2025-1C T2 Ej1c: $t$ en $(0,1)$, reales + SMO | $T=4$: $-t-2$, $-t$, $t$, $t-2$ en $(-2,-1)$, $(-1,0)$, $(0,1)$, $(1,2)$ |
-| **R-B** V/F | a) **F** (par con SMO: solo armónicas **impares**); b) **V**; g) **F** |
-| **R-C** $\mathcal{L}[\cos^3 t]$ (= 2024-2C rec Ej3a) | $\frac14\cos3t + \frac34\cos t \to \frac14\frac{s}{s^2+9} + \frac34\frac{s}{s^2+1}$ |
-| $\mathcal{L}[\operatorname{sen}^3 t]$ (2025-1C T2 Ej2a) | $-\frac14\operatorname{sen}3t + \frac34\operatorname{sen}t \to -\frac14\frac{3}{s^2+9} + \frac34\frac{1}{s^2+1}$ |
-| **R-D** $\mathcal{L}^{-1}\left[\frac{1}{(s^2+1)^2}\right]$ (= 2025-1C T1 Ej2b) | $y = \frac{\operatorname{sen}t}{2} - \frac{t\cos t}{2}$ |
-| $\mathcal{L}^{-1}\left[\frac{s^2}{(s^2+1)^2}\right]$ (2025-1C T2 Ej2b) | $y = \frac12 t\cos t + \frac12\operatorname{sen}t$ |
-| $\int_0^\infty t\,e^{-5t}\cos t\,dt$ (2025-1C T1 Ej2a) | $\frac{24}{676} = \frac{6}{169}$ |
-| $\int_0^\infty \frac{e^{-5t} - e^{-10t}}{t}\,dt$ (2025-1C rec Ej2a) | $\ln 2$ (y $\frac{e^{-3t} - e^{-6t}}{t}$: también $\ln 2$) |
-| $\int_0^\infty \frac{\operatorname{sen}t}{t}\,dt$ (2024-2C T1 Ej3b) | $\frac\pi2$ (de $-\infty$ a $\infty$: $\pi$); con $e^{-\sqrt3 t}$: $\frac\pi6$ |
-| $y - \int_0^t y(u)\operatorname{sen}(t-u)\,du = t^4$ (2022-10-11 Ej2) | $y = t^4 + \frac{t^6}{30}$ |
-| **El reciclado ×3** $G = \frac{10(s^2-4s+k)}{s^3+5s^2+4s-10}$ (2025-1C T2 Ej3) | $k = 3$, $G = \frac{10(s-3)}{s^2+6s+10}$; escalón: $y = -3 + 3\cos(t)e^{-3t} + 19\operatorname{sen}(t)e^{-3t}$; oscilatoria amortiguada, V.E. $-3$ |
-| **R-E** RLC con impulso | $V = \frac{30s}{(s+2)(s+3)}$, $v = -60e^{-2t} + 90e^{-3t}$; estable, exponencial decreciente |
-| **R-F** $G = \frac{25(s^2-Ks+12)}{(s^2+4s+5)(s^2-3s)}$ (= 2015-05-29 T2 Ej3) | $K = 7$, $G = \frac{25(s-4)}{s((s+2)^2+1)}$; ceros $4, \infty$; polos $0, -2\pm j$; corte: asíntota en $0$, lomo en $-2$, rebote en $4$; impulso: $y = -20 + 20e^{-2t}\cos t + 65e^{-2t}\operatorname{sen}t$ |
-| **R-G** $G = \frac{2(s^2+2s-3)}{(s-1)(s+2)(s^2+8s+17)}$, $f = e^{-3t}$ (= 2025-1C rec Ej3) | $G = \frac{2(s+3)}{(s+2)((s+4)^2+1)}$; ceros $-3, \infty$; polos $-2, -4\pm j$, estable; $y = \frac25e^{-2t} - \frac25\cos(t)e^{-4t} - \frac45\operatorname{sen}(t)e^{-4t}$ |
-| 2022-10-11 Ej5: $\frac{17(s^2+s-k)}{(s-2)(s^2+8s+17)}$ | $k = 6$; escalón: $y = 3 - 3\cos(t)e^{-4t} + 5\operatorname{sen}(t)e^{-4t}$, V.E. $3$ |
-| 2024-2C T2 Ej4 (= 2024-1C T2): $\frac{5(s^2-ks-2)}{(s^2+s-6)(s^2+2s+2)}$ | $k = 1$, $G = \frac{5(s+1)}{(s+3)(s^2+2s+2)}$; impulso: $-2e^{-3t} + 2\cos(t)e^{-t} + \operatorname{sen}(t)e^{-t}$; $e^{-t}$: $e^{-3t} - \cos(t)e^{-t} + 2\operatorname{sen}(t)e^{-t}$ |
-| 2024-2C rec Ej4a: $\frac{34(s^3-3s^2-as)}{(s-5)(s+b)(s^2+8s+17)}$ | $a = 10$, $b \ge 0$ |
-| 2025-1C T1 Ej3: $f - 2y - 2y' = y''$, entrada $-e^{-t}$ | $G = \frac{1}{s^2+2s+2}$; $y = \cos(t)e^{-t} - e^{-t}$ |
-| 2025-1C T1 Ej4a: $(-2)^n$ par / $4^{-n}$ impar | $X = \frac{z^2}{z^2-4} + \frac{4z}{16z^2-1}$, ROC $\lvert z\rvert > 2$ (rec Ej4a V/F: **V**) |
-| **R-H** múltiplos de 5 ($3$) / $(-2)^n$: ROC $\lvert z\rvert > 2$ | **V** (razones $\frac{1}{z^5}$ y $\frac{-32}{z^5}$) |
-| Sumas por Z | $\sum n\,2^{-n} = 2$; $\sum n^2 4^{-n} = \frac{20}{27}$; $\sum\frac{3^n}{n!}2^{-n} = e^{3/2}$; $\sum\cos(\pi n)3^{-n} = \frac34$ |
-| Secuencia $(0,1,3,2,1)$ (2025-1C rec Ej4b) | $\frac1z + \frac{3}{z^2} + \frac{2}{z^3} + \frac{1}{z^4}$ |
-| $x(n+1) - 4x(n) = 4(1-n)2^n$, $x(0) = 3$ (2025-1C T2 Ej4b) | $x(n) = 2\,n\,2^n + 3\cdot4^n$; $x(2) = 64$ |
-| **R-I** $x(n+2) - 6x(n+1) + 9x(n) = 5\cdot2^n$, $x(0)=5$, $x(1)=13$ | $X = 5\frac{z}{z-2} + 3\frac{z}{(z-3)^2}$; $x(n) = 5\cdot2^n + n\,3^n$; $x(2) = 38$ |
-
-## 6 · OJO — errores que cuestan puntos
-
-- **Fourier:** no anotar $T$, $L$, $\omega_0$; usar la fórmula del dato para el tramo completado; integrar de $-L$ a $L$ con el tramo completado en vez de $\frac2L\int_0^L$ sobre el dato; dejar $(-1)^m - 1$ sin separar; olvidar $m \neq 0$ en la SEF; en el ítem c, desarrollar la serie que no piden.
-- **Laplace:** reemplazar $s$ por el número **antes** de derivar; olvidar el cambio de signo; tratar el $e^{-5t}$ de la integral como traslación; separar $\frac{e^{-at} - e^{-bt}}{t}$ en dos; no escribir el chequeo del límite; $(2j)^3 = +8j$; trasladar solo el denominador y no la $s$ del numerador; transformar $g(t-u)$ con el corrimiento; una sola constante arriba de un cuadrático; no sacar el coeficiente principal al factorizar; integrar $\cos t$ como si dependiera de $u$.
-- **Sistemas:** no simplificar; decir que la raíz cancelada es cero y polo; "inestable" por un polo en $0$; mirar los ceros para la estabilidad; Ruffini con un número que no verificaste; cancelar el polo en $0$ en vez del malo; no reescribir $G$ simplificada; lomo en $0$ en vez de en la parte real; la curva cruzando el eje en un cero; graficar $\lvert G\rvert$ cuando pedían $\lvert Y\rvert$; antitransformar $\frac{3s+28}{(s+3)^2+1}$ sin prestar; $s+3 \to e^{3t}$; olvidar el $\frac1b$ del seno; contestar "estable" cuando piden el tipo; valor estable para un sistema inestable; inventar un $\frac{A}{s}$ con impulso; no tachar las condiciones iniciales (o tacharlas sin decir "reposo").
-- **Z:** unión en vez de intersección; olvidar el factor que sobra en los impares; arrastrar el signo en los pares; $4^{-n}$ vs $4^n$; no despejar la ROC invirtiendo la desigualdad; evaluar en $\frac13$ cuando era $z = 3$; buscar $\frac{a^n}{n!}$ en la tabla; $a = \pi n$ en $\cos(an)$; correr la secuencia finita un lugar; fracciones simples sin sacar la $z$; $zX - x(0)$ sin la $z$; $\frac{4z}{(z-2)^2}$ leída como $4\,n\,2^n$; olvidar el $\frac{C}{z-a}$ de la raíz doble; no verificar.
+| Completé la función | $T$, $L$, $\omega_0$, la función por tramos y "$f(t) = f(t+T)$" |
+| Anulé un coeficiente | "$b_m = 0$ por ser par" / "$a_0 = a_m = 0$ por ser impar" |
+| Escribí la SEF | "$m \neq 0$" bajo la sumatoria, y $C_0$ aparte |
+| Sumé una serie con Fourier | El punto elegido, y "$f$ es continua en ese punto" o la semisuma de los laterales |
+| Integral impropia | "La integral es $\mathcal{L}[f(t)]$ evaluada en $s = k$" |
+| División por $t$ | El chequeo de que existe $\lim_{t\to0} f(t)/t$ |
+| Transformé $(t-a)^n$ con $t>0$ | Desarrollado: sin escalón no hay 2ª traslación |
+| Simplifiqué $G$ | La $G$ simplificada reescrita, y "la raíz común no es ni polo ni cero" |
+| Dije que es estable | "Todos los polos tienen parte real $\le 0$" |
+| Sistema físico | "Parte del reposo ⇒ $y(0) = y'(0) = 0$" |
+| Corte por el eje real | Ejes rotulados y "polos complejos conjugados" en el lomo |
+| Módulo gráfico | El dibujo con los vectores y el módulo de cada uno |
+| Hallé una ROC | "$\lvert r\rvert < 1$" en cada geométrica e "intersección" |
+| Resolví una ecuación en diferencias | La verificación de $x(1)$ y $x(2)$ |
 
 ---
-
-*Generado el 2026-10-05 desde `guia-2026-10/01-fourier-desde-cero.md`, `guia-2026-10/02-laplace-desde-cero.md`, `guia-2026-10/03-sistemas-desde-cero.md`, `guia-2026-10/04-z-desde-cero.md` (secciones "qué tenés que saber de memoria", recetas y checkpoints), `estrategia.md` §6 (checklist teórico), `repaso/practica-repaso-2026.md` (R-A…R-I) y `examenes/INDICE.md` (reciclados). Complemento de `fuentes/AYUDAMEMORIA-OFICIAL.pdf` págs. 1–3, que es lo único permitido en el parcial junto con la tabla de integrales. Iterar sobre este .md; exportar con `/machete --pdf`.*
+*Regenerado el 2026-12-01 para el 1er recuperatorio, con el formato del machete del 2P: desde las guías `apuntes/md/01`–`04` (recetas), `06` (parcial del 2026-10-06 resuelto) y `examenes/INDICE.md`. Las cuentas ya hechas están en `repaso/integrales-y-trucos.md`. Iterar sobre este .md; exportar con `/machete --html` o `/machete --pdf`.*
 
 </script>
 
