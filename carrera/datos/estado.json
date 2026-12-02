@@ -4,49 +4,351 @@
   "summary": {
     "average": 7.89,
     "overallProgress": "48%",
-    "counts": { "aprobadas": 21, "regularizadas": 6, "cursando": 2, "bloqueadas": 12, "total": 41 }
+    "counts": {
+      "aprobadas": 22,
+      "regularizadas": 6,
+      "cursando": 1,
+      "bloqueadas": 12,
+      "total": 41
+    }
   },
   "subjects": [
-    { "code": "SyPN", "name": "Sistemas y Procesos de Negocio", "level": 1, "status": "aprobada", "grade": 7, "year": 2020 },
-    { "code": "AM1", "name": "Análisis Matemático I", "level": 1, "status": "aprobada", "grade": 8, "year": 2021 },
-    { "code": "LyED", "name": "Lógica y Estructuras Discretas", "level": 1, "status": "aprobada", "grade": 6, "year": 2023 },
-    { "code": "AyED", "name": "Algoritmos y Estructuras de Datos", "level": 1, "status": "aprobada", "grade": 10, "year": 2020 },
-    { "code": "AdC", "name": "Arquitectura de Computadoras", "level": 1, "status": "regularizada", "grade": null, "year": 2020 },
-    { "code": "AGA", "name": "Álgebra y Geometría Analítica", "level": 1, "status": "aprobada", "grade": 8, "year": 2019 },
-    { "code": "F1", "name": "Física I", "level": 1, "status": "aprobada", "grade": 9, "year": 2020 },
-    { "code": "Inglés1", "name": "Inglés I", "level": 1, "status": "aprobada", "grade": 9, "year": 2024 },
-    { "code": "IngSoc", "name": "Ingeniería y Sociedad", "level": 2, "status": "aprobada", "grade": 9, "year": 2019 },
-    { "code": "ASI", "name": "Análisis de Sistemas de Información", "level": 2, "status": "aprobada", "grade": 8, "year": 2021 },
-    { "code": "AM2", "name": "Análisis Matemático II", "level": 2, "status": "regularizada", "grade": null, "year": 2026, "slug": "analisis-matematico-2" },
-    { "code": "SySL", "name": "Sintaxis y Semántica de Lenguajes", "level": 2, "status": "regularizada", "grade": null, "year": 2021 },
-    { "code": "PdP", "name": "Paradigmas de Programación", "level": 2, "status": "aprobada", "grade": 8, "year": 2021 },
-    { "code": "F2", "name": "Física II", "level": 2, "status": "regularizada", "grade": null, "year": 2025, "slug": "fisica-2" },
-    { "code": "SSOO", "name": "Sistemas Operativos", "level": 2, "status": "regularizada", "grade": null, "year": 2022 },
-    { "code": "Inglés2", "name": "Inglés II", "level": 2, "status": "aprobada", "grade": 10, "year": 2025 },
-    { "code": "DSI", "name": "Diseño de Sistemas de Información", "level": 3, "status": "aprobada", "grade": 6, "year": 2023 },
-    { "code": "ECO", "name": "Economía", "level": 3, "status": "aprobada", "grade": 9, "year": 2023 },
-    { "code": "DdS", "name": "Desarrollo de Software", "level": 3, "status": "aprobada", "grade": 6, "year": 2023 },
-    { "code": "BD", "name": "Bases de Datos", "level": 3, "status": "regularizada", "grade": null, "year": 2023 },
-    { "code": "SI", "name": "Seminario Integrador", "level": 3, "status": "bloqueada", "grade": null, "year": null },
-    { "code": "CD", "name": "Comunicación de Datos", "level": 3, "status": "bloqueada", "grade": null, "year": null },
-    { "code": "AN", "name": "Análisis Numérico", "level": 3, "status": "cursando", "grade": null, "year": null },
-    { "code": "PyE", "name": "Probabilidad y Estadística", "level": 3, "status": "aprobada", "grade": 8, "year": 2024 },
-    { "code": "ELEC_QA", "name": "Química Ambiental", "level": 3, "status": "aprobada", "grade": 9, "year": 2019, "elective": true, "electiveHours": 40 },
-    { "code": "RD", "name": "Redes de Datos", "level": 4, "status": "bloqueada", "grade": null, "year": null },
-    { "code": "AdmSI", "name": "Administración de Sistemas de Información", "level": 4, "status": "aprobada", "grade": 6, "year": 2024 },
-    { "code": "IyCS", "name": "Ingeniería y Calidad de Software", "level": 4, "status": "bloqueada", "grade": null, "year": null },
-    { "code": "Sim", "name": "Simulación", "level": 4, "status": "bloqueada", "grade": null, "year": null },
-    { "code": "Leg", "name": "Legislación", "level": 4, "status": "aprobada", "grade": 9, "year": 2025 },
-    { "code": "IO", "name": "Investigación Operativa", "level": 4, "status": "bloqueada", "grade": null, "year": null },
-    { "code": "TpA", "name": "Tecnología para la Automatización", "level": 4, "status": "bloqueada", "grade": null, "year": null },
-    { "code": "ELEC_UX", "name": "UX/UI", "level": 4, "status": "aprobada", "grade": 8, "year": 2026, "elective": true, "electiveHours": 3 },
-    { "code": "ELEC_TH", "name": "Gestión Talento Humano", "level": 4, "status": "aprobada", "grade": 9, "year": 2022, "elective": true, "electiveHours": 3 },
-    { "code": "CdD", "name": "Ciencia de Datos", "level": 5, "status": "aprobada", "grade": 6, "year": 2024 },
-    { "code": "PFinal", "name": "Proyecto Final", "level": 5, "status": "bloqueada", "grade": null, "year": null, "duration": "anual" },
-    { "code": "IA", "name": "Inteligencia Artificial", "level": 5, "status": "bloqueada", "grade": null, "year": null },
-    { "code": "GG", "name": "Gestión Gerencial", "level": 5, "status": "cursando", "grade": null, "year": null },
-    { "code": "SG", "name": "Sistemas de Gestión", "level": 5, "status": "bloqueada", "grade": null, "year": null },
-    { "code": "SSI", "name": "Seguridad en los Sistemas de Información", "level": 5, "status": "bloqueada", "grade": null, "year": null },
-    { "code": "PPS", "name": "Práctica Profesional Supervisada", "level": 5, "status": "bloqueada", "grade": null, "year": null }
+    {
+      "code": "SyPN",
+      "name": "Sistemas y Procesos de Negocio",
+      "level": 1,
+      "status": "aprobada",
+      "grade": 7,
+      "year": 2020
+    },
+    {
+      "code": "AM1",
+      "name": "Análisis Matemático I",
+      "level": 1,
+      "status": "aprobada",
+      "grade": 8,
+      "year": 2021
+    },
+    {
+      "code": "LyED",
+      "name": "Lógica y Estructuras Discretas",
+      "level": 1,
+      "status": "aprobada",
+      "grade": 6,
+      "year": 2023
+    },
+    {
+      "code": "AyED",
+      "name": "Algoritmos y Estructuras de Datos",
+      "level": 1,
+      "status": "aprobada",
+      "grade": 10,
+      "year": 2020
+    },
+    {
+      "code": "AdC",
+      "name": "Arquitectura de Computadoras",
+      "level": 1,
+      "status": "regularizada",
+      "grade": null,
+      "year": 2020
+    },
+    {
+      "code": "AGA",
+      "name": "Álgebra y Geometría Analítica",
+      "level": 1,
+      "status": "aprobada",
+      "grade": 8,
+      "year": 2019
+    },
+    {
+      "code": "F1",
+      "name": "Física I",
+      "level": 1,
+      "status": "aprobada",
+      "grade": 9,
+      "year": 2020
+    },
+    {
+      "code": "Inglés1",
+      "name": "Inglés I",
+      "level": 1,
+      "status": "aprobada",
+      "grade": 9,
+      "year": 2024
+    },
+    {
+      "code": "IngSoc",
+      "name": "Ingeniería y Sociedad",
+      "level": 2,
+      "status": "aprobada",
+      "grade": 9,
+      "year": 2019
+    },
+    {
+      "code": "ASI",
+      "name": "Análisis de Sistemas de Información",
+      "level": 2,
+      "status": "aprobada",
+      "grade": 8,
+      "year": 2021
+    },
+    {
+      "code": "AM2",
+      "name": "Análisis Matemático II",
+      "level": 2,
+      "status": "regularizada",
+      "grade": null,
+      "year": 2026,
+      "slug": "analisis-matematico-2"
+    },
+    {
+      "code": "SySL",
+      "name": "Sintaxis y Semántica de Lenguajes",
+      "level": 2,
+      "status": "regularizada",
+      "grade": null,
+      "year": 2021
+    },
+    {
+      "code": "PdP",
+      "name": "Paradigmas de Programación",
+      "level": 2,
+      "status": "aprobada",
+      "grade": 8,
+      "year": 2021
+    },
+    {
+      "code": "F2",
+      "name": "Física II",
+      "level": 2,
+      "status": "regularizada",
+      "grade": null,
+      "year": 2025,
+      "slug": "fisica-2"
+    },
+    {
+      "code": "SSOO",
+      "name": "Sistemas Operativos",
+      "level": 2,
+      "status": "regularizada",
+      "grade": null,
+      "year": 2022
+    },
+    {
+      "code": "Inglés2",
+      "name": "Inglés II",
+      "level": 2,
+      "status": "aprobada",
+      "grade": 10,
+      "year": 2025
+    },
+    {
+      "code": "DSI",
+      "name": "Diseño de Sistemas de Información",
+      "level": 3,
+      "status": "aprobada",
+      "grade": 6,
+      "year": 2023
+    },
+    {
+      "code": "ECO",
+      "name": "Economía",
+      "level": 3,
+      "status": "aprobada",
+      "grade": 9,
+      "year": 2023
+    },
+    {
+      "code": "DdS",
+      "name": "Desarrollo de Software",
+      "level": 3,
+      "status": "aprobada",
+      "grade": 6,
+      "year": 2023
+    },
+    {
+      "code": "BD",
+      "name": "Bases de Datos",
+      "level": 3,
+      "status": "regularizada",
+      "grade": null,
+      "year": 2023
+    },
+    {
+      "code": "SI",
+      "name": "Seminario Integrador",
+      "level": 3,
+      "status": "bloqueada",
+      "grade": null,
+      "year": null
+    },
+    {
+      "code": "CD",
+      "name": "Comunicación de Datos",
+      "level": 3,
+      "status": "bloqueada",
+      "grade": null,
+      "year": null
+    },
+    {
+      "code": "AN",
+      "name": "Análisis Numérico",
+      "level": 3,
+      "status": "cursando",
+      "grade": null,
+      "year": null
+    },
+    {
+      "code": "PyE",
+      "name": "Probabilidad y Estadística",
+      "level": 3,
+      "status": "aprobada",
+      "grade": 8,
+      "year": 2024
+    },
+    {
+      "code": "ELEC_QA",
+      "name": "Química Ambiental",
+      "level": 3,
+      "status": "aprobada",
+      "grade": 9,
+      "year": 2019,
+      "elective": true,
+      "electiveHours": 40
+    },
+    {
+      "code": "RD",
+      "name": "Redes de Datos",
+      "level": 4,
+      "status": "bloqueada",
+      "grade": null,
+      "year": null
+    },
+    {
+      "code": "AdmSI",
+      "name": "Administración de Sistemas de Información",
+      "level": 4,
+      "status": "aprobada",
+      "grade": 6,
+      "year": 2024
+    },
+    {
+      "code": "IyCS",
+      "name": "Ingeniería y Calidad de Software",
+      "level": 4,
+      "status": "bloqueada",
+      "grade": null,
+      "year": null
+    },
+    {
+      "code": "Sim",
+      "name": "Simulación",
+      "level": 4,
+      "status": "bloqueada",
+      "grade": null,
+      "year": null
+    },
+    {
+      "code": "Leg",
+      "name": "Legislación",
+      "level": 4,
+      "status": "aprobada",
+      "grade": 9,
+      "year": 2025
+    },
+    {
+      "code": "IO",
+      "name": "Investigación Operativa",
+      "level": 4,
+      "status": "bloqueada",
+      "grade": null,
+      "year": null
+    },
+    {
+      "code": "TpA",
+      "name": "Tecnología para la Automatización",
+      "level": 4,
+      "status": "bloqueada",
+      "grade": null,
+      "year": null
+    },
+    {
+      "code": "ELEC_UX",
+      "name": "UX/UI",
+      "level": 4,
+      "status": "aprobada",
+      "grade": 8,
+      "year": 2026,
+      "elective": true,
+      "electiveHours": 3
+    },
+    {
+      "code": "ELEC_TH",
+      "name": "Gestión Talento Humano",
+      "level": 4,
+      "status": "aprobada",
+      "grade": 9,
+      "year": 2022,
+      "elective": true,
+      "electiveHours": 3
+    },
+    {
+      "code": "CdD",
+      "name": "Ciencia de Datos",
+      "level": 5,
+      "status": "aprobada",
+      "grade": 6,
+      "year": 2024
+    },
+    {
+      "code": "PFinal",
+      "name": "Proyecto Final",
+      "level": 5,
+      "status": "bloqueada",
+      "grade": null,
+      "year": null,
+      "duration": "anual"
+    },
+    {
+      "code": "IA",
+      "name": "Inteligencia Artificial",
+      "level": 5,
+      "status": "bloqueada",
+      "grade": null,
+      "year": null
+    },
+    {
+      "code": "GG",
+      "name": "Gestión Gerencial",
+      "level": 5,
+      "status": "aprobada",
+      "grade": null,
+      "year": 2026
+    },
+    {
+      "code": "SG",
+      "name": "Sistemas de Gestión",
+      "level": 5,
+      "status": "bloqueada",
+      "grade": null,
+      "year": null
+    },
+    {
+      "code": "SSI",
+      "name": "Seguridad en los Sistemas de Información",
+      "level": 5,
+      "status": "bloqueada",
+      "grade": null,
+      "year": null
+    },
+    {
+      "code": "PPS",
+      "name": "Práctica Profesional Supervisada",
+      "level": 5,
+      "status": "bloqueada",
+      "grade": null,
+      "year": null
+    }
   ]
 }
