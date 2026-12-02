@@ -20,11 +20,11 @@ from .reglas import (
     EstadoIntentos,
     EstadoRegularidad,
     Preparacion,
-    cuatrimestre_de,
+    cuatrimestre_de_cursada,
     cupo_de_ventana,
     estado_intentos,
     estado_regularidad,
-    fecha_de_examen,
+    fechas_de_examen,
     fin_cuatrimestre,
     preparacion,
 )
@@ -128,7 +128,7 @@ def elegibles_para(
     config = datos.config
     asumir = bool(config.finales["asumir_regulariza_cursando"])
     bloquear_vencidas = bool(config.vigencia["bloquear_por_vencimiento"])
-    cuatri_actual, _ = cuatrimestre_de(datos.calendario.hoy, config)
+    cuatri_actual = cuatrimestre_de_cursada(datos.calendario.hoy, config)
     cierre_por_defecto = fin_cuatrimestre(cuatri_actual, config)
 
     aptas: list[str] = []
@@ -216,6 +216,9 @@ def asignar_ventana(
     `asumir_aprueba_final` está activo.
     """
     config = datos.config
+    fechas = fechas_de_examen(ventana, config, desde=datos.calendario.hoy)
+    if not fechas:
+        return []  # la mesa sigue abierta pero todos sus llamados ya pasaron
     aptas, _ = elegibles_para(datos, estado, ventana, cierres)
     if solo is not None:
         aptas = [c for c in aptas if c in solo]
@@ -247,11 +250,11 @@ def asignar_ventana(
     declaradas.sort(key=lambda c: (-puntajes[c].total, c))
     orden = pins + declaradas + resto
 
-    cupo = max(cupo_de_ventana(ventana, config), len(pins))
+    cupo = min(max(cupo_de_ventana(ventana, config), len(pins)), len(fechas))
     planificados: list[FinalPlanificado] = []
     for indice, codigo in enumerate(orden[:cupo]):
         materia = datos.materia(codigo)
-        fecha = fecha_de_examen(ventana, indice, config)
+        fecha = fechas[min(indice, len(fechas) - 1)]
         prep = preparacion(materia, fecha, config)
         score = calcular_score(codigo, datos, grafo, estado, fecha, referencia)
         origen = FIJADO if codigo in pins else DECLARADO if codigo in declaradas else SUGERIDO

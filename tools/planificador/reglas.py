@@ -295,6 +295,22 @@ def cuatrimestre_de(fecha: date, config: Config) -> tuple[Cuatrimestre, bool]:
     return Cuatrimestre(fecha.year + 1, 1), False
 
 
+def cuatrimestre_de_cursada(fecha: date, config: Config) -> Cuatrimestre:
+    """Cuatrimestre al que pertenece una cursada en marcha en `fecha`.
+
+    Si la fecha cae dentro del dictado, es ese. Si cae en el HUECO entre
+    cuatrimestres (diciembre-febrero, o la pausa de julio), lo que figura
+    `cursando` viene del cuatrimestre que ACABA de cerrar, no del que viene:
+    su cursada ya terminó y sus finales se rinden en las mesas del hueco.
+    """
+    cuatri, en_curso = cuatrimestre_de(fecha, config)
+    if en_curso:
+        return cuatri
+    if cuatri.numero == 1:
+        return Cuatrimestre(cuatri.anio - 1, 2)
+    return Cuatrimestre(cuatri.anio, 1)
+
+
 def cuatrimestres_desde(cuatri: Cuatrimestre, cantidad: int) -> list[Cuatrimestre]:
     salida = [cuatri]
     for _ in range(cantidad - 1):
@@ -335,11 +351,23 @@ def ventanas_efectivas(calendario: Calendario, config: Config, hasta: date) -> l
     return sorted(declaradas + estimadas, key=lambda v: (v.desde, v.id))
 
 
-def fecha_de_examen(ventana: Ventana, indice_llamado: int, config: Config) -> date:
-    """Fecha concreta del final dentro de la ventana, según el llamado asignado."""
+def fechas_de_examen(ventana: Ventana, config: Config, desde: date | None = None) -> list[date]:
+    """Fechas de los llamados de la ventana, en el orden en que se asignan.
+
+    Con `desde` descarta los llamados que ya pasaron: una mesa puede seguir
+    abierta (su último llamado es futuro) y tener llamados vencidos.
+    """
     fechas = ventana.fechas_de_llamados()
     if config.finales.get("dia_en_ventana") == "fin":
         fechas = list(reversed(fechas))
+    if desde is not None:
+        fechas = [f for f in fechas if f >= desde]
+    return fechas
+
+
+def fecha_de_examen(ventana: Ventana, indice_llamado: int, config: Config) -> date:
+    """Fecha concreta del final dentro de la ventana, según el llamado asignado."""
+    fechas = fechas_de_examen(ventana, config)
     return fechas[min(indice_llamado, len(fechas) - 1)]
 
 

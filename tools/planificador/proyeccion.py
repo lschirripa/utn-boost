@@ -29,7 +29,7 @@ from .grafo import Grafo
 from .modelo import Cuatrimestre, DatosCarrera, ErrorDeDatos, EstadoAcademico, Ventana
 from .reglas import (
     INTENTOS_AGOTADO,
-    cuatrimestre_de,
+    cuatrimestre_de_cursada,
     estado_intentos,
     fin_cuatrimestre,
     inicio_cuatrimestre,
@@ -210,7 +210,10 @@ def proyectar(
     tope = max_materias or manual.max_materias or config.max_materias_por_cuatrimestre
     limite = int(config.horizonte["max_cuatrimestres"])
 
-    cuatri, _ = cuatrimestre_de(hoy, config)
+    # Arrancamos en el cuatrimestre que se está cursando o, si estamos en el
+    # hueco (diciembre-febrero, julio), en el que acaba de cerrar: sus mesas de
+    # finales todavía no se rindieron y tienen que entrar en el plan.
+    cuatri = cuatrimestre_de_cursada(hoy, config)
     horizonte = date(cuatri.anio + limite // 2 + 2, 12, 31)
     ventanas = [v for v in ventanas_efectivas(datos.calendario, config, horizonte) if v.hasta >= hoy]
 
@@ -219,6 +222,7 @@ def proyectar(
     codigos_pin_cursada = {c for lista in pins_cursada.values() for c in lista}
     codigos_pin_final = {c for lista in pins_final.values() for c in lista}
     claves_ventana_vistas: set[str] = set()
+    mesas_procesadas: set[tuple[str, date]] = set()
 
     def promociona(codigo: str) -> bool:
         return datos.promocion_asumida(codigo) or (
@@ -390,8 +394,15 @@ def proyectar(
                     periodo.regulariza = periodo.regulariza + (codigo,)
                 del en_curso[codigo]
 
-        # 3. Mesas de finales que caen en este período.
-        for ventana in [v for v in ventanas if inicio <= v.desde < siguiente_inicio]:
+        # 3. Mesas de finales de este período. Se van marcando como procesadas en
+        #    vez de filtrar por fecha de arranque: una mesa que EMPEZÓ antes de
+        #    hoy pero sigue abierta (quedan llamados) tiene que entrar igual.
+        for ventana in [
+            v
+            for v in ventanas
+            if v.desde < siguiente_inicio and (v.clave, v.desde) not in mesas_procesadas
+        ]:
+            mesas_procesadas.add((ventana.clave, ventana.desde))
             cerrar_cursadas(ventana.desde)
             claves_ventana_vistas.add(ventana.clave)
             fijadas_aca = pins_final.get(ventana.clave, [])
