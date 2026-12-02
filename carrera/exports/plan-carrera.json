@@ -151,6 +151,7 @@
       "SG": "2C-2028"
     },
     "finales": {
+      "AdC": "feb-mar-2027",
       "SySL": "feb-mar-2027",
       "BD": "feb-mar-2027",
       "IA": "dic-2028",
@@ -662,7 +663,7 @@
       "se aprueba cada final en el primer intento",
       "no hay inscripción a materias nuevas en un cuatrimestre ya empezado",
       "las anuales arrancan en 1C",
-      "se respetan 3 cursada(s) y 4 final(es) fijados en el tablero"
+      "se respetan 3 cursada(s) y 5 final(es) fijados en el tablero"
     ],
     "violaciones": [],
     "periodos": [
@@ -824,8 +825,8 @@
             "slug": null
           },
           {
-            "codigo": "BD",
-            "nombre": "Bases de Datos",
+            "codigo": "AdC",
+            "nombre": "Arquitectura de Computadoras",
             "ventana": "feb-mar 2027 (est.)",
             "ventanaClave": "feb-mar-2027",
             "ventanaEstimada": true,
@@ -833,18 +834,88 @@
             "llamado": 1,
             "origen": "fijado",
             "preparacion": {
+              "codigo": "AdC",
+              "horas": 45.0,
+              "diasUtiles": 15,
+              "diasCalendario": 18,
+              "inicio": "2027-01-23",
+              "examen": "2027-02-10",
+              "origenHoras": "default por nivel 1 (config.json)"
+            },
+            "score": {
+              "codigo": "AdC",
+              "total": 75.8,
+              "explicacion": "75.8/100 = urgencia 25 + impacto 26.8 + proximidad 20.2 + esfuerzo 3.8",
+              "componentes": [
+                {
+                  "nombre": "urgencia",
+                  "crudo": "regularizada hace ~6 años (2020): contenido a refrescar",
+                  "normalizado": 1.0,
+                  "peso": 0.25,
+                  "aporte": 25.0
+                },
+                {
+                  "nombre": "impacto",
+                  "crudo": "1 inmediatas, 2 directas, 6 aguas abajo → CD",
+                  "normalizado": 0.765,
+                  "peso": 0.35,
+                  "aporte": 26.8
+                },
+                {
+                  "nombre": "proximidad",
+                  "crudo": "final el 2027-02-10 (en 70 días)",
+                  "normalizado": 0.808,
+                  "peso": 0.25,
+                  "aporte": 20.2
+                },
+                {
+                  "nombre": "esfuerzo",
+                  "crudo": "45 h estimadas (default por nivel 1 (config.json))",
+                  "normalizado": 0.25,
+                  "peso": 0.15,
+                  "aporte": 3.8
+                }
+              ]
+            },
+            "regularidad": {
+              "codigo": "AdC",
+              "situacion": "vigente",
+              "vence": null,
+              "diasRestantes": null,
+              "supuesto": "la regularidad no vence (vigencia_regularidad.modo = no_vence)"
+            },
+            "intentos": {
+              "codigo": "AdC",
+              "usados": 0,
+              "maximo": 4,
+              "restantes": 4,
+              "situacion": "ok",
+              "mensaje": "sin intentos usados (4 disponibles)"
+            },
+            "slug": null
+          },
+          {
+            "codigo": "BD",
+            "nombre": "Bases de Datos",
+            "ventana": "feb-mar 2027 (est.)",
+            "ventanaClave": "feb-mar-2027",
+            "ventanaEstimada": true,
+            "fecha": "2027-02-22",
+            "llamado": 2,
+            "origen": "fijado",
+            "preparacion": {
               "codigo": "BD",
               "horas": 35.0,
               "diasUtiles": 12,
               "diasCalendario": 14,
-              "inicio": "2027-01-27",
-              "examen": "2027-02-10",
+              "inicio": "2027-02-08",
+              "examen": "2027-02-22",
               "origenHoras": "default por nivel 3 (config.json)"
             },
             "score": {
               "codigo": "BD",
-              "total": 49.2,
-              "explicacion": "49.2/100 = urgencia 12.5 + impacto 10.3 + proximidad 20.2 + esfuerzo 6.2",
+              "total": 48.4,
+              "explicacion": "48.4/100 = urgencia 12.5 + impacto 10.3 + proximidad 19.4 + esfuerzo 6.2",
               "componentes": [
                 {
                   "nombre": "urgencia",
@@ -862,10 +933,10 @@
                 },
                 {
                   "nombre": "proximidad",
-                  "crudo": "final el 2027-02-10 (en 70 días)",
-                  "normalizado": 0.808,
+                  "crudo": "final el 2027-02-22 (en 82 días)",
+                  "normalizado": 0.775,
                   "peso": 0.25,
-                  "aporte": 20.2
+                  "aporte": 19.4
                 },
                 {
                   "nombre": "esfuerzo",
@@ -899,22 +970,22 @@
             "ventana": "feb-mar 2027 (est.)",
             "ventanaClave": "feb-mar-2027",
             "ventanaEstimada": true,
-            "fecha": "2027-02-22",
-            "llamado": 2,
+            "fecha": "2027-03-06",
+            "llamado": 3,
             "origen": "fijado",
             "preparacion": {
               "codigo": "SySL",
               "horas": 40.0,
               "diasUtiles": 14,
               "diasCalendario": 17,
-              "inicio": "2027-02-05",
-              "examen": "2027-02-22",
+              "inicio": "2027-02-17",
+              "examen": "2027-03-06",
               "origenHoras": "default por nivel 2 (config.json)"
             },
             "score": {
               "codigo": "SySL",
-              "total": 74.0,
-              "explicacion": "74/100 = urgencia 20.8 + impacto 28.8 + proximidad 19.4 + esfuerzo 5",
+              "total": 73.2,
+              "explicacion": "73.2/100 = urgencia 20.8 + impacto 28.8 + proximidad 18.6 + esfuerzo 5",
               "componentes": [
                 {
                   "nombre": "urgencia",
@@ -932,10 +1003,10 @@
                 },
                 {
                   "nombre": "proximidad",
-                  "crudo": "final el 2027-02-22 (en 82 días)",
-                  "normalizado": 0.775,
+                  "crudo": "final el 2027-03-06 (en 94 días)",
+                  "normalizado": 0.742,
                   "peso": 0.25,
-                  "aporte": 19.4
+                  "aporte": 18.6
                 },
                 {
                   "nombre": "esfuerzo",
@@ -955,76 +1026,6 @@
             },
             "intentos": {
               "codigo": "SySL",
-              "usados": 0,
-              "maximo": 4,
-              "restantes": 4,
-              "situacion": "ok",
-              "mensaje": "sin intentos usados (4 disponibles)"
-            },
-            "slug": null
-          },
-          {
-            "codigo": "AdC",
-            "nombre": "Arquitectura de Computadoras",
-            "ventana": "feb-mar 2027 (est.)",
-            "ventanaClave": "feb-mar-2027",
-            "ventanaEstimada": true,
-            "fecha": "2027-03-06",
-            "llamado": 3,
-            "origen": "sugerido",
-            "preparacion": {
-              "codigo": "AdC",
-              "horas": 45.0,
-              "diasUtiles": 15,
-              "diasCalendario": 18,
-              "inicio": "2027-02-16",
-              "examen": "2027-03-06",
-              "origenHoras": "default por nivel 1 (config.json)"
-            },
-            "score": {
-              "codigo": "AdC",
-              "total": 74.2,
-              "explicacion": "74.2/100 = urgencia 25 + impacto 26.8 + proximidad 18.6 + esfuerzo 3.8",
-              "componentes": [
-                {
-                  "nombre": "urgencia",
-                  "crudo": "regularizada hace ~6 años (2020): contenido a refrescar",
-                  "normalizado": 1.0,
-                  "peso": 0.25,
-                  "aporte": 25.0
-                },
-                {
-                  "nombre": "impacto",
-                  "crudo": "1 inmediatas, 2 directas, 6 aguas abajo → CD",
-                  "normalizado": 0.765,
-                  "peso": 0.35,
-                  "aporte": 26.8
-                },
-                {
-                  "nombre": "proximidad",
-                  "crudo": "final el 2027-03-06 (en 94 días)",
-                  "normalizado": 0.742,
-                  "peso": 0.25,
-                  "aporte": 18.6
-                },
-                {
-                  "nombre": "esfuerzo",
-                  "crudo": "45 h estimadas (default por nivel 1 (config.json))",
-                  "normalizado": 0.25,
-                  "peso": 0.15,
-                  "aporte": 3.8
-                }
-              ]
-            },
-            "regularidad": {
-              "codigo": "AdC",
-              "situacion": "vigente",
-              "vence": null,
-              "diasRestantes": null,
-              "supuesto": "la regularidad no vence (vigencia_regularidad.modo = no_vence)"
-            },
-            "intentos": {
-              "codigo": "AdC",
               "usados": 0,
               "maximo": 4,
               "restantes": 4,

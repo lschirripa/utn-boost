@@ -122,13 +122,13 @@ Piso teórico por correlativas: **3 cuatrimestres** (cadena crítica: CD → RD 
 
 | Cuatrimestre | Cursa | Cierra cursada | Finales |
 |---|---|---|---|
-| **2C 2026 *(en curso)*** | AN | AN | AM2 (2026-12-16)<br>AN (2026-12-22)<br>📌 BD (2027-02-10, est.)<br>📌 SySL (2027-02-22, est.)<br>AdC (2027-03-06, est.) |
+| **2C 2026 *(en curso)*** | AN | AN | AM2 (2026-12-16)<br>AN (2026-12-22)<br>📌 AdC (2027-02-10, est.)<br>📌 BD (2027-02-22, est.)<br>📌 SySL (2027-03-06, est.) |
 | **1C 2027** | CD, IO, IyCS, SI, TpA | CD, IO, IyCS, SI, TpA | SSOO (2027-05-19, est.)<br>F2 (2027-07-13, est.)<br>CD (2027-07-27, est.) |
 | **2C 2027** | RD, 📌 Sim | RD, Sim | IyCS (2027-09-22, est.)<br>RD (2027-12-01, est.)<br>IO (2027-12-11, est.)<br>Sim (2027-12-22, est.)<br>TpA (2028-02-10, est.)<br>SI (2028-02-22, est.) |
 | **1C 2028** | 📌 IA, PFinal, PPS, SSI | IA, PPS, SSI | PPS (2028-07-27, est.) |
 | **2C 2028** | PFinal, 📌 SG | PFinal, SG | SSI (2028-09-22, est.)<br>📌 IA (2028-12-01, est.)<br>📌 SG (2028-12-11, est.)<br>PFinal (2028-12-22, est.) |
 
-Supuestos de la simulación: máximo 5 materias por cuatrimestre; se aprueba la cursada de todo lo que se cursa; se aprueba cada final en el primer intento; no hay inscripción a materias nuevas en un cuatrimestre ya empezado; las anuales arrancan en 1C; se respetan 3 cursada(s) y 4 final(es) fijados en el tablero.
+Supuestos de la simulación: máximo 5 materias por cuatrimestre; se aprueba la cursada de todo lo que se cursa; se aprueba cada final en el primer intento; no hay inscripción a materias nuevas en un cuatrimestre ya empezado; las anuales arrancan en 1C; se respetan 3 cursada(s) y 5 final(es) fijados en el tablero.
 
 ### Escenarios (¿y si curso más/menos por cuatrimestre?)
 
