@@ -66,25 +66,41 @@ Después de cualquier edición: `/carrera` y el plan entero se recalcula.
 
 ## El tablero (la forma cómoda de planificar)
 
-`exports/tablero.html` es el plan **arrastrable**: la sugerencia del motor ya viene
-puesta y vos la acomodás. Se abre en cualquier navegador, sin internet ni servidor.
+`exports/tablero.html` es el plan **arrastrable**: abre con el plan vigente (el del
+motor respetando lo que ya fijaste, el mismo de `plan-carrera.md`) y vos lo
+acomodás. Se abre en cualquier navegador, sin internet ni servidor.
 
-- **Arrastrás** cursadas entre cuatrimestres y finales entre mesas (o al pool para
-  sacarlos del plan). Todo el calendario real de mesas está a la vista, años hacia
-  adelante (las de años sin confirmar se marcan `est.`; abril/octubre, `especial`).
+- **Una columna por cuatrimestre.** Arriba, lo que cursás; abajo, las mesas de
+  final que caen entre ese cuatrimestre y el siguiente (feb/mar cuelga del 2C
+  anterior: sus finales son los que habilitan la cursada del 1C). Toda la carrera
+  entra en una pantalla: se muestran las columnas con algo + una libre para correr
+  cosas hacia adelante.
+- **Arrastrás** cursadas entre columnas y finales entre mesas (o a "sin ubicar"
+  para sacarlos del plan). **Clic en una tarjeta** abre el detalle: avisos, qué
+  pide y qué destraba, finales desaprobados y un selector "mover a" (la
+  alternativa a arrastrar). Las fechas sin confirmar llevan `~`; abril y octubre
+  (mesas especiales) quedan ocultas salvo que tildes "mesas especiales" o tengan
+  un final ubicado.
+- **Mouse encima** de una tarjeta: resalta en violeta lo que necesita antes y en
+  verde lo que destraba.
 - **Valida en vivo**: correlativas (con el motivo exacto y la fecha en que se
   destrabaría), cupo por cuatrimestre, anuales que arrancan en 1C, mesas antes del
-  cierre de cursada, intentos agotados. Rojo = regla rota; amarillo = aviso.
+  cierre de cursada, intentos agotados. Rojo = regla rota (el motivo se lee en la
+  tarjeta); amarillo = aviso (el detalle completo se abre desde el contador 🔴/🟡).
+  Para habilitar una cursada cuenta la mesa entera, igual que en el motor: si el
+  llamado cae con el cuatrimestre ya empezado queda un aviso para confirmar la
+  inscripción.
 - **✨ promoción**: marcás una cursada como "promociono por parciales" y su final
-  desaparece del plan. **Intentos**: contador por final (a los 4, la materia pide
-  recursada y el tablero te hace arrastrar su cursada de nuevo).
-- **📌 fijar**: lo que arrastrás queda fijado; lo demás sigue siendo sugerencia
+  desaparece del plan. **Desaprobados**: contador por final (a los 4, la materia
+  pide recursada y el tablero te hace arrastrar su cursada de nuevo).
+- **📌 fijar**: lo que movés queda fijado; lo demás sigue siendo sugerencia
   recalculable. **Exportar plan** descarga `plan-manual.json` → lo guardás en
   `carrera/datos/` → `/carrera`, y el motor respeta lo tuyo, completa el resto y
   reporta cualquier pin que rompa una regla (lo ejecuta igual: mandás vos, pero
   queda señalado).
-- Guarda un **borrador local** en el navegador mientras jugás; "↺ Sugerencia"
-  vuelve al plan del motor.
+- **Borrador local**: si movés algo y cerrás sin exportar, al volver te ofrece
+  seguir desde ahí. "↺ Deshacer" vuelve al plan vigente; "🧹 Soltar pins"
+  muestra lo que armaría el motor sin nada fijado.
 
 ## Esquema de datos (los 3 inputs)
 
