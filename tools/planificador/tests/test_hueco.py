@@ -10,11 +10,13 @@ from __future__ import annotations
 import unittest
 from datetime import date
 
+from .. import correr
 from ..finales import asignar_ventana, planificar
 from ..grafo import Grafo
 from ..modelo import Cuatrimestre
 from ..proyeccion import proyectar
 from ..reglas import cuatrimestre_de_cursada, fechas_de_examen
+from ..tablero import construir_payload
 from .base import CasoConDatos
 
 HUECO = date(2026, 12, 2)  # 2C cerrado el 30/11, mesa de diciembre en curso
@@ -98,6 +100,41 @@ class TestPlanEnElHueco(CasoConDatos):
         self.assertTrue({"AN", "GG"}.issubset(cerradas | set(primero.cursa)))
         # y nadie se inscribe a materias nuevas en un cuatrimestre ya cerrado
         self.assertEqual(primero.nuevas, ())
+
+
+class TestTableroEnElHueco(CasoConDatos):
+    """El tablero también arrancaba en el cuatrimestre que viene: sin columna para
+    lo que se está cerrando y con la cursada actual 'terminando' en julio."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.payload = construir_payload(correr(cls.datos.con_hoy(HUECO)))
+
+    def test_la_primera_columna_es_el_cuatrimestre_que_cerro(self):
+        primera = self.payload["cuatrimestres"][0]
+        self.assertEqual(primera["clave"], "2C-2026")
+        self.assertTrue(primera["actual"])
+        self.assertTrue(primera["cerrada"])
+        self.assertFalse(primera["abierta"])
+        self.assertFalse(primera["enCurso"])
+        self.assertTrue(self.payload["cuatrimestres"][1]["abierta"])
+
+    def test_lo_que_figura_cursando_cierra_con_ese_cuatrimestre(self):
+        cursando = [m for m in self.payload["materias"] if m["estado"] == "cursando"]
+        self.assertTrue(cursando)
+        for materia in cursando:
+            self.assertEqual(materia["cierreActual"], "2026-11-30")
+
+    def test_no_se_ofrecen_llamados_vencidos(self):
+        for mesa in self.payload["mesas"]:
+            self.assertTrue(mesa["fechas"])
+            self.assertEqual(mesa["llamados"], len(mesa["fechas"]))
+            for fecha in mesa["fechas"]:
+                self.assertGreaterEqual(fecha, HUECO.isoformat())
+        dic = next(m for m in self.payload["mesas"] if m["clave"] == "dic-2026")
+        self.assertEqual(dic["fechas"], ["2026-12-11", "2026-12-22"])
+        self.assertEqual(dic["cuatrimestre"], "2C-2026")
 
 
 if __name__ == "__main__":

@@ -6,129 +6,193 @@
 <title>Tablero de carrera — K08 (Sistemas)</title>
 <style>
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --fondo: #ffffff; --tinta: #1a1a1a; --suave: #667085; --linea: #e4e7ec;
   --tarjeta: #f8fafc; --zona: #f1f5f9;
   --ok: #12b76a; --reg: #2e90fa; --cur: #f79009; --blo: #98a2b3;
   --rojo: #f04438; --violeta: #7a5af8; --amarillo: #eaaa08;
-  --pin: #7a5af8;
+  --cur-fondo: #fff7ea; --fin-fondo: #eef5ff;
 }
 * { box-sizing: border-box; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  margin: 0; background: var(--fondo); color: var(--tinta); line-height: 1.45;
+  margin: 0; background: var(--fondo); color: var(--tinta); line-height: 1.4;
 }
-main { max-width: 1180px; margin: 0 auto; padding: 1.2rem 1rem 6rem; }
-h1 { font-size: 1.35rem; margin: .2rem 0 .1rem; }
-.sub { color: var(--suave); font-size: .85rem; margin-bottom: .9rem; }
+main { max-width: 1560px; margin: 0 auto; padding: .7rem 1rem 3rem; }
+.cabeza { display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; }
+h1 { font-size: 1.15rem; margin: 0; }
+.sub { color: var(--suave); font-size: .8rem; }
 
 /* ---------- barra superior ---------- */
 .barra {
   position: sticky; top: 0; z-index: 30; background: var(--fondo);
-  border-bottom: 1px solid var(--linea); padding: .55rem 0 .55rem;
-  display: flex; flex-wrap: wrap; gap: .45rem; align-items: center;
+  border-bottom: 1px solid var(--linea); padding: .5rem 0;
+  display: flex; flex-wrap: wrap; gap: .4rem; align-items: center;
 }
 .stat {
   border: 1px solid var(--linea); background: var(--tarjeta); border-radius: 8px;
-  padding: .28rem .6rem; font-size: .8rem; white-space: nowrap;
+  padding: .26rem .6rem; font-size: .8rem; white-space: nowrap;
 }
-.stat b { font-size: .92rem; }
+.stat b { font-size: .9rem; }
 .stat.bad { border-color: var(--rojo); }
 .stat.good { border-color: var(--ok); }
+.stat input { vertical-align: -2px; margin: 0 .25rem 0 0; }
+.stat select { padding: 0 .25rem; margin-left: .3rem; border-radius: 6px; }
 .espacio { flex: 1; }
 button, select {
   font: inherit; font-size: .8rem; color: var(--tinta);
   background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 8px;
-  padding: .32rem .65rem; cursor: pointer;
+  padding: .3rem .6rem; cursor: pointer;
 }
 button:hover { border-color: var(--suave); }
 button.primario { background: var(--reg); border-color: var(--reg); color: #fff; font-weight: 600; }
 button.primario:hover { filter: brightness(1.08); }
 
 /* ---------- avisos ---------- */
-.panelAvisos { margin: .8rem 0 0; display: none; }
+.panelAvisos { margin: .6rem 0 0; display: none; }
 .panelAvisos.visible { display: block; }
 .aviso {
   border-left: 3px solid var(--rojo); background: var(--tarjeta);
-  padding: .35rem .6rem; margin: .25rem 0; font-size: .8rem; border-radius: 0 6px 6px 0;
+  padding: .3rem .6rem; margin: .2rem 0; font-size: .78rem; border-radius: 0 6px 6px 0;
 }
 .aviso.warn { border-left-color: var(--amarillo); }
 .banner {
   border: 1px solid var(--reg); background: var(--tarjeta); border-radius: 10px;
-  padding: .5rem .8rem; margin: .8rem 0 0; font-size: .84rem;
+  padding: .45rem .8rem; margin: .6rem 0 0; font-size: .82rem;
   display: flex; gap: .6rem; align-items: center; flex-wrap: wrap;
 }
 
-/* ---------- pool ---------- */
-.pool { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1rem 0; }
+/* ---------- sin ubicar ---------- */
+.pool { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: .6rem 0 0; }
 @media (max-width: 760px) { .pool { grid-template-columns: 1fr; } }
-.pool h2 { font-size: .85rem; margin: 0 0 .4rem; color: var(--suave); font-weight: 600; }
-.zona {
-  min-height: 52px; border: 1.5px dashed var(--linea); border-radius: 10px;
-  background: var(--zona); padding: .45rem; display: flex; flex-wrap: wrap; gap: .4rem;
-  align-content: flex-start; transition: border-color .15s, background .15s;
+.poolzona {
+  display: flex; align-items: center; gap: .6rem; min-height: 36px;
+  border: 1.5px dashed var(--linea); border-radius: 10px; background: var(--zona);
+  padding: .3rem .55rem;
 }
-.zona.sobre { border-color: var(--reg); background: color-mix(in srgb, var(--reg) 8%, var(--zona)); }
-.zona .vacia { color: var(--suave); font-size: .75rem; padding: .3rem .2rem; }
+.poolt { font-size: .76rem; color: var(--suave); font-weight: 600; white-space: nowrap; }
+.poolzona .lista { flex-direction: row; flex-wrap: wrap; flex: 1; }
+.poolzona .tarjeta { width: 172px; }
+.vacia { color: var(--suave); font-size: .72rem; }
 
-/* ---------- timeline ---------- */
-.tramo { margin: 1.1rem 0 0; }
-.anio-sep {
-  font-weight: 700; font-size: .95rem; color: var(--suave);
-  border-bottom: 2px solid var(--linea); margin: 1.6rem 0 .4rem; padding-bottom: .2rem;
+/* ---------- tablero: una columna por cuatrimestre ---------- */
+.tablero {
+  display: grid; grid-auto-flow: column;
+  grid-template-rows: auto auto 1fr;
+  grid-auto-columns: minmax(178px, 1fr);
+  column-gap: .5rem; margin-top: .7rem; padding-bottom: .4rem; overflow-x: auto;
 }
-.bloque { border: 1px solid var(--linea); border-radius: 12px; background: var(--tarjeta); padding: .6rem .7rem; margin: .55rem 0; }
-.bloque.mesa { border-style: solid; }
-.bloque.mesa.especial { border-style: dashed; }
-.bloque .cab { display: flex; align-items: baseline; gap: .55rem; flex-wrap: wrap; margin-bottom: .45rem; }
-.bloque .cab .titulo { font-weight: 700; font-size: .95rem; }
-.bloque .cab .fechas { color: var(--suave); font-size: .78rem; }
+.col-cab, .col-cur, .col-fin {
+  border: 0 solid var(--linea); border-left-width: 1px; border-right-width: 1px;
+  padding: .4rem .45rem; min-width: 0;
+}
+.col-cab {
+  border-top-width: 1px; border-radius: 12px 12px 0 0; background: var(--tarjeta);
+  display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap;
+}
+.col-cab .titulo { font-weight: 700; font-size: 1rem; }
+.col-cab.actual .titulo { color: var(--ok); }
+.fechas { color: var(--suave); font-size: .7rem; }
+.col-cur { background: var(--cur-fondo); border-top: 1px solid var(--linea); }
+.col-cur.cerrada { background: var(--tarjeta); }
+.col-fin {
+  background: var(--fin-fondo); border-top: 1px solid var(--linea);
+  border-bottom-width: 1px; border-radius: 0 0 12px 12px;
+}
+.rot {
+  display: flex; align-items: center; justify-content: space-between; gap: .4rem;
+  font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--suave); margin-bottom: .3rem;
+}
+.rot .tag { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.lista { display: flex; flex-direction: column; gap: .28rem; min-width: 0; }
 .tag {
-  font-size: .68rem; padding: .1rem .45rem; border-radius: 999px;
-  border: 1px solid var(--linea); color: var(--suave);
+  font-size: .66rem; padding: .05rem .4rem; border-radius: 999px;
+  border: 1px solid var(--linea); color: var(--suave); white-space: nowrap; background: var(--fondo);
 }
-.tag.esp { border-color: var(--amarillo); color: var(--amarillo); }
-.tag.est { border-color: var(--suave); }
+.tag.esp { border-color: var(--amarillo); color: #a97a00; }
+.tag.hoy { border-color: var(--ok); color: #0a7d47; }
 .tag.cupo-mal { border-color: var(--rojo); color: var(--rojo); font-weight: 700; }
-.parciales { margin-top: .4rem; display: flex; flex-wrap: wrap; gap: .35rem; }
+.tag.rojo { border-color: var(--rojo); color: var(--rojo); }
+.parciales { margin-top: .35rem; display: flex; flex-wrap: wrap; gap: .3rem; }
 .parcial {
-  font-size: .7rem; border: 1px solid var(--cur); color: var(--cur);
-  padding: .08rem .45rem; border-radius: 999px;
+  font-size: .68rem; border: 1px solid var(--cur); color: #b25e00; background: var(--fondo);
+  padding: .05rem .4rem; border-radius: 999px;
 }
+
+/* mesas: filas compactas dentro de la columna */
+.mesa {
+  border: 1px solid #cfe0f7; border-radius: 8px; background: var(--fondo);
+  padding: .22rem .35rem .32rem; margin-top: .3rem;
+}
+.mesa.especial { border-style: dashed; border-color: var(--amarillo); }
+.mesa.vacia { background: transparent; border-style: dashed; padding: .1rem .35rem; }
+.mesa-cab { display: flex; align-items: baseline; gap: .3rem; flex-wrap: wrap; font-size: .74rem; }
+.mesa .lista { margin-top: .22rem; }
+.mesa.vacia .lista { display: none; }
+
+/* destinos de arrastre */
+.soltable { transition: box-shadow .12s, background .12s; }
+body.drag-cursada .col-cur:not(.cerrada), body.drag-cursada .poolzona[data-tipo="cursada"],
+body.drag-final .mesa, body.drag-final .poolzona[data-tipo="final"] {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--reg) 45%, transparent);
+}
+.soltable.sobre { box-shadow: inset 0 0 0 2.5px var(--reg) !important; background: #e3efff; }
 
 /* ---------- tarjetas ---------- */
 .tarjeta {
-  border: 1.5px solid var(--linea); border-radius: 9px; background: var(--fondo);
-  padding: .3rem .5rem .34rem; font-size: .8rem; cursor: grab; user-select: none;
-  display: inline-flex; flex-direction: column; gap: .1rem; max-width: 240px;
-  border-left-width: 4px; position: relative;
+  border: 1.5px solid var(--linea); border-left-width: 4px; border-radius: 8px;
+  background: var(--fondo); padding: .24rem .4rem .28rem; font-size: .8rem;
+  cursor: grab; user-select: none; min-width: 0;
+  display: flex; flex-direction: column; gap: .04rem;
+  transition: opacity .12s, box-shadow .12s;
 }
 .tarjeta:active { cursor: grabbing; }
 .tarjeta.arrastrando { opacity: .4; }
-.tarjeta .fila1 { display: flex; align-items: center; gap: .4rem; }
+.tarjeta .fila1 { display: flex; align-items: center; gap: .3rem; min-width: 0; }
+.tarjeta .sep { flex: 1; }
 .tarjeta .cod { font-weight: 700; }
-.tarjeta .nom { color: var(--suave); font-size: .7rem; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tarjeta .extra { color: var(--suave); font-size: .68rem; }
-.tarjeta .extra b { color: var(--tinta); }
+.tarjeta .fecha { font-size: .76rem; font-weight: 600; white-space: nowrap; }
+.tarjeta .prep { font-size: .68rem; color: var(--suave); white-space: nowrap; }
+.t-final { container-type: inline-size; }
+@container (max-width: 172px) { .prep { display: none; } }
+.tarjeta .nom { color: var(--suave); font-size: .7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tarjeta .nom b { color: var(--tinta); font-weight: 600; }
+.tarjeta .msg { color: var(--rojo); font-size: .68rem; line-height: 1.25; }
 .tarjeta.err { border-color: var(--rojo); box-shadow: 0 0 0 1px var(--rojo) inset; }
 .tarjeta.warn { border-color: var(--amarillo); }
-.tarjeta.bloqueada-drag { cursor: default; opacity: .85; }
+.tarjeta.bloqueada-drag { cursor: default; }
+.tarjeta.fantasma { opacity: .6; cursor: default; }
 .tarjeta .pinbtn, .tarjeta .promobtn {
-  border: none; background: none; padding: 0 .1rem; font-size: .78rem; cursor: pointer;
-  opacity: .35; line-height: 1;
+  border: none; background: none; padding: 0 .05rem; font-size: .76rem; cursor: pointer;
+  opacity: .28; line-height: 1;
 }
 .tarjeta .pinbtn.on, .tarjeta .promobtn.on { opacity: 1; }
-.tarjeta .intentos { display: inline-flex; align-items: center; gap: .18rem; font-size: .68rem; color: var(--suave); }
-.tarjeta .intentos button { padding: 0 .3rem; font-size: .7rem; border-radius: 5px; line-height: 1.2; }
 .t-final { border-left-color: var(--reg); }
 .t-cursada { border-left-color: var(--cur); }
 .t-cursada.recursada { border-left-color: var(--rojo); }
 .t-cursada.fija-actual { border-left-color: var(--ok); }
-.t-final.promo-oculta { display: none; }
+.detalle {
+  border-top: 1px dashed var(--linea); margin-top: .22rem; padding-top: .22rem;
+  font-size: .68rem; color: var(--suave); cursor: default;
+  display: flex; flex-direction: column; gap: .18rem;
+}
+.detalle b { color: var(--tinta); }
+.detalle .d-err { color: var(--rojo); }
+.detalle .d-warn { color: #a97a00; }
+.detalle select { font-size: .7rem; padding: .12rem .3rem; max-width: 100%; }
+.detalle .intentos { display: inline-flex; align-items: center; gap: .25rem; flex-wrap: wrap; }
+.detalle .intentos button { padding: 0 .35rem; font-size: .7rem; border-radius: 5px; line-height: 1.3; }
 
-.leyenda { display: flex; flex-wrap: wrap; gap: .9rem; font-size: .74rem; color: var(--suave); margin-top: 1.4rem; }
+/* relaciones al pasar el mouse */
+body.resaltando .tarjeta { opacity: .35; }
+body.resaltando .tarjeta.rel-mismo { opacity: 1; box-shadow: 0 0 0 2px var(--tinta); }
+body.resaltando .tarjeta.rel-pre { opacity: 1; box-shadow: 0 0 0 2px var(--violeta); }
+body.resaltando .tarjeta.rel-pos { opacity: 1; box-shadow: 0 0 0 2px var(--ok); }
+
+.leyenda { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .72rem; color: var(--suave); margin-top: .9rem; }
 .leyenda .cuad { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: .3rem; vertical-align: -1px; }
-footer { margin-top: 2.5rem; color: var(--suave); font-size: .75rem; border-top: 1px solid var(--linea); padding-top: .8rem; }
+footer { margin-top: 1.4rem; color: var(--suave); font-size: .74rem; border-top: 1px solid var(--linea); padding-top: .7rem; }
 dialog {
   border: 1px solid var(--linea); border-radius: 12px; background: var(--fondo); color: var(--tinta);
   max-width: 560px; padding: 1rem 1.2rem; font-size: .86rem;
@@ -143,60 +207,65 @@ dialog pre {
 </head>
 <body>
 <main>
-<h1>Tablero de carrera</h1>
-<div class="sub">Ingeniería en Sistemas de Información · K08 (Sistemas) · generado el <b>2026-12-02</b> — arrastrá cursadas a cuatrimestres y finales a mesas; el tablero valida correlativas, cupos e intentos en vivo.</div>
+<div class="cabeza">
+  <h1>Tablero de carrera</h1>
+  <span class="sub">K08 (Sistemas) · generado el <b>2026-12-02</b> · cada columna es un cuatrimestre: arriba lo que cursás, abajo los finales que rendís</span>
+</div>
 
 <div class="barra">
   <span class="stat" id="statGrad">🎓 …</span>
   <span class="stat" id="statPend">…</span>
-  <span class="stat" id="statAvisos">…</span>
-  <label class="stat">materias/cuatri
+  <button class="stat" id="statAvisos" title="Mostrar u ocultar el detalle de los avisos">…</button>
+  <label class="stat" title="Tope de materias por cuatrimestre">materias/cuatri
     <select id="selMax"></select>
   </label>
+  <label class="stat" title="Abril y octubre: aplican pocas materias. Ocultas salvo que tengan un final ubicado."><input type="checkbox" id="chkEspeciales">mesas especiales</label>
   <span class="espacio"></span>
-  <button id="btnRestaurar" title="Vuelve al plan que sugiere el motor y borra tus cambios locales">↺ Sugerencia</button>
+  <button id="btnDeshacer" title="Vuelve al plan que generó /carrera (con lo que ya tenías fijado) y descarta los cambios de este tablero">↺ Deshacer</button>
+  <button id="btnSoltar" title="Suelta todas las ubicaciones fijadas y muestra el plan que arma el motor solo">🧹 Soltar pins</button>
   <button id="btnCopiar" title="Copia plan-manual.json al portapapeles">⧉ Copiar</button>
   <button class="primario" id="btnExportar" title="Descarga plan-manual.json para guardarlo en carrera/datos/">⤓ Exportar plan</button>
   <span class="okmini" id="okCopiado">copiado ✓</span>
 </div>
 
 <div id="bannerBorrador" class="banner" style="display:none">
-  📝 Tenés un borrador local guardado (<span id="fechaBorrador"></span>).
-  <button id="btnUsarBorrador">Seguir con el borrador</button>
-  <button id="btnDescartarBorrador">Descartarlo</button>
+  📝 Tenés cambios sin exportar de la última vez (<span id="fechaBorrador"></span>).
+  <button id="btnUsarBorrador">Seguir con esos cambios</button>
+  <button id="btnDescartarBorrador">Descartarlos</button>
 </div>
 
 <div class="panelAvisos" id="panelAvisos"></div>
 
 <div class="pool">
-  <div>
-    <h2>📚 Cursadas sin ubicar <span id="cntCursadas"></span></h2>
-    <div class="zona" data-tipo="cursada" data-zona="pool"></div>
+  <div class="poolzona soltable" data-tipo="cursada" data-zona="pool" title="Arrastrá acá una cursada para sacarla del plan">
+    <span class="poolt">📚 Cursadas sin ubicar <span id="cntCursadas"></span></span>
+    <div class="lista"></div>
   </div>
-  <div>
-    <h2>🎓 Finales sin ubicar <span id="cntFinales"></span></h2>
-    <div class="zona" data-tipo="final" data-zona="pool"></div>
+  <div class="poolzona soltable" data-tipo="final" data-zona="pool" title="Arrastrá acá un final para sacarlo del plan">
+    <span class="poolt">🎓 Finales sin ubicar <span id="cntFinales"></span></span>
+    <div class="lista"></div>
   </div>
 </div>
 
-<div class="tramo" id="timeline"></div>
+<div class="tablero" id="tablero"></div>
 
 <div class="leyenda">
   <span><span class="cuad" style="background:var(--cur)"></span>cursada</span>
   <span><span class="cuad" style="background:var(--reg)"></span>final</span>
   <span><span class="cuad" style="background:var(--ok)"></span>cursando ahora (fija)</span>
   <span><span class="cuad" style="background:var(--rojo)"></span>recursada / con problemas</span>
-  <span>📌 fijada (va al export) — lo no fijado sigue la sugerencia del motor</span>
+  <span>📌 fijada: va al export y el motor la respeta</span>
   <span>✨ promoción por parciales (sin final)</span>
-  <span>▢ borde punteado = mesa especial (pocas materias aplican)</span>
+  <span>~ fecha estimada por plantilla · ×3 = llamados de la mesa</span>
+  <span>mouse encima: <b style="color:var(--violeta)">violeta</b> = lo que necesita antes · <b style="color:var(--ok)">verde</b> = lo que destraba</span>
+  <span>clic en una tarjeta: detalle, intentos y "mover a" (sin arrastrar)</span>
 </div>
 
 <footer>
-  <b>Circuito:</b> acomodá el plan acá → <b>Exportar</b> → guardá el archivo como
+  <b>Circuito:</b> acomodá el plan acá → <b>Exportar plan</b> → guardá el archivo como
   <code>carrera/datos/plan-manual.json</code> → corré <code>/carrera</code>. El motor respeta lo
-  fijado, completa el resto y recalcula conflictos, prioridades y graduación.
-  Archivo regenerable con <code>/carrera</code> o <code>… cli tablero</code>; tus cambios viven en el
-  export (y en un borrador local del navegador), no en este HTML.
+  fijado (📌), completa el resto y recalcula conflictos, prioridades y graduación. El tablero abre
+  siempre con el último plan generado; tus cambios viven en el export, no en este HTML.
 </footer>
 </main>
 
@@ -210,10 +279,11 @@ dialog pre {
 
 <script>
 "use strict";
-const DATOS = {"meta": {"plan": "K08 (Sistemas)", "carrera": "Ingeniería en Sistemas de Información", "hoy": "2026-12-02"}, "config": {"maxMaterias": 5, "anualArranca": 1, "intentosMaximo": 4, "intentosAvisoDesde": 2, "diasMinEntreFinales": 7, "parcialAntes": 5, "parcialDespues": 1}, "materias": [{"codigo": "SyPN", "nombre": "Sistemas y Procesos de Negocio", "nivel": 1, "estado": "aprobada", "nota": 7, "anio": 2020, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "AM1", "nombre": "Análisis Matemático I", "nivel": 1, "estado": "aprobada", "nota": 8, "anio": 2021, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "LyED", "nombre": "Lógica y Estructuras Discretas", "nivel": 1, "estado": "aprobada", "nota": 6, "anio": 2023, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "AyED", "nombre": "Algoritmos y Estructuras de Datos", "nivel": 1, "estado": "aprobada", "nota": 10, "anio": 2020, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "AdC", "nombre": "Arquitectura de Computadoras", "nivel": 1, "estado": "regularizada", "nota": null, "anio": 2020, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "AGA", "nombre": "Álgebra y Geometría Analítica", "nivel": 1, "estado": "aprobada", "nota": 8, "anio": 2019, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "F1", "nombre": "Física I", "nivel": 1, "estado": "aprobada", "nota": 9, "anio": 2020, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "Inglés1", "nombre": "Inglés I", "nivel": 1, "estado": "aprobada", "nota": 9, "anio": 2024, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "IngSoc", "nombre": "Ingeniería y Sociedad", "nivel": 2, "estado": "aprobada", "nota": 9, "anio": 2019, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "ASI", "nombre": "Análisis de Sistemas de Información", "nivel": 2, "estado": "aprobada", "nota": 8, "anio": 2021, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "AM2", "nombre": "Análisis Matemático II", "nivel": 2, "estado": "regularizada", "nota": null, "anio": 2026, "anual": false, "electiva": false, "slug": "analisis-matematico-2", "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "SySL", "nombre": "Sintaxis y Semántica de Lenguajes", "nivel": 2, "estado": "regularizada", "nota": null, "anio": 2021, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "PdP", "nombre": "Paradigmas de Programación", "nivel": 2, "estado": "aprobada", "nota": 8, "anio": 2021, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "F2", "nombre": "Física II", "nivel": 2, "estado": "regularizada", "nota": null, "anio": 2025, "anual": false, "electiva": false, "slug": "fisica-2", "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "SSOO", "nombre": "Sistemas Operativos", "nivel": 2, "estado": "regularizada", "nota": null, "anio": 2022, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "Inglés2", "nombre": "Inglés II", "nivel": 2, "estado": "aprobada", "nota": 10, "anio": 2025, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "DSI", "nombre": "Diseño de Sistemas de Información", "nivel": 3, "estado": "aprobada", "nota": 6, "anio": 2023, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "ECO", "nombre": "Economía", "nivel": 3, "estado": "aprobada", "nota": 9, "anio": 2023, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "DdS", "nombre": "Desarrollo de Software", "nivel": 3, "estado": "aprobada", "nota": 6, "anio": 2023, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "BD", "nombre": "Bases de Datos", "nivel": 3, "estado": "regularizada", "nota": null, "anio": 2023, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "SI", "nombre": "Seminario Integrador", "nivel": 3, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "CD", "nombre": "Comunicación de Datos", "nivel": 3, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "AN", "nombre": "Análisis Numérico", "nivel": 3, "estado": "cursando", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": "2027-07-15"}, {"codigo": "PyE", "nombre": "Probabilidad y Estadística", "nivel": 3, "estado": "aprobada", "nota": 8, "anio": 2024, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "ELEC_QA", "nombre": "Química Ambiental", "nivel": 3, "estado": "aprobada", "nota": 9, "anio": 2019, "anual": false, "electiva": true, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "RD", "nombre": "Redes de Datos", "nivel": 4, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "AdmSI", "nombre": "Administración de Sistemas de Información", "nivel": 4, "estado": "aprobada", "nota": 6, "anio": 2024, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "IyCS", "nombre": "Ingeniería y Calidad de Software", "nivel": 4, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "Sim", "nombre": "Simulación", "nivel": 4, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "Leg", "nombre": "Legislación", "nivel": 4, "estado": "aprobada", "nota": 9, "anio": 2025, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "IO", "nombre": "Investigación Operativa", "nivel": 4, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "TpA", "nombre": "Tecnología para la Automatización", "nivel": 4, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "ELEC_UX", "nombre": "UX/UI", "nivel": 4, "estado": "aprobada", "nota": 8, "anio": 2026, "anual": false, "electiva": true, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "ELEC_TH", "nombre": "Gestión Talento Humano", "nivel": 4, "estado": "aprobada", "nota": 9, "anio": 2022, "anual": false, "electiva": true, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "CdD", "nombre": "Ciencia de Datos", "nivel": 5, "estado": "aprobada", "nota": 6, "anio": 2024, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}, {"codigo": "PFinal", "nombre": "Proyecto Final", "nivel": 5, "estado": "bloqueada", "nota": null, "anio": null, "anual": true, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}, {"codigo": "IA", "nombre": "Inteligencia Artificial", "nivel": 5, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}, {"codigo": "GG", "nombre": "Gestión Gerencial", "nivel": 5, "estado": "aprobada", "nota": 10, "anio": 2026, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}, {"codigo": "SG", "nombre": "Sistemas de Gestión", "nivel": 5, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}, {"codigo": "SSI", "nombre": "Seguridad en los Sistemas de Información", "nivel": 5, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}, {"codigo": "PPS", "nombre": "Práctica Profesional Supervisada", "nivel": 5, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}], "correlativas": [{"codigo": "ASI", "reg": ["SyPN", "AyED"], "apr": []}, {"codigo": "AM2", "reg": ["AM1", "AGA"], "apr": []}, {"codigo": "SySL", "reg": ["LyED", "AyED"], "apr": []}, {"codigo": "PdP", "reg": ["LyED", "AyED"], "apr": []}, {"codigo": "F2", "reg": ["AM1", "F1"], "apr": []}, {"codigo": "SSOO", "reg": ["AdC"], "apr": []}, {"codigo": "Inglés2", "reg": ["Inglés1"], "apr": []}, {"codigo": "DSI", "reg": ["ASI", "PdP"], "apr": ["Inglés1", "AyED", "SyPN"]}, {"codigo": "ECO", "reg": [], "apr": ["AM1", "AGA"]}, {"codigo": "DdS", "reg": ["PdP", "ASI"], "apr": ["LyED", "AyED"]}, {"codigo": "BD", "reg": ["SySL", "ASI"], "apr": ["LyED", "AyED"]}, {"codigo": "SI", "reg": ["ASI"], "apr": ["SyPN", "AyED", "SySL", "PdP"]}, {"codigo": "CD", "reg": [], "apr": ["AdC", "F1"]}, {"codigo": "AN", "reg": ["AM2"], "apr": ["AM1", "AGA"]}, {"codigo": "PyE", "reg": ["AM1", "AGA"], "apr": []}, {"codigo": "RD", "reg": ["SSOO", "CD"], "apr": []}, {"codigo": "AdmSI", "reg": ["ECO", "DSI"], "apr": ["ASI"]}, {"codigo": "IyCS", "reg": ["BD", "DdS", "DSI"], "apr": ["SySL", "PdP"]}, {"codigo": "Sim", "reg": ["PyE"], "apr": ["AM2"]}, {"codigo": "Leg", "reg": ["IngSoc"], "apr": []}, {"codigo": "IO", "reg": ["PyE", "AN"], "apr": []}, {"codigo": "TpA", "reg": ["F2", "AN"], "apr": ["AM2"]}, {"codigo": "CdD", "reg": ["Sim"], "apr": ["PyE", "BD"]}, {"codigo": "PFinal", "reg": ["IyCS", "AdmSI", "RD"], "apr": ["Inglés2", "DdS", "DSI"]}, {"codigo": "IA", "reg": ["Sim"], "apr": ["PyE", "AN"]}, {"codigo": "GG", "reg": ["Leg", "AdmSI"], "apr": ["ECO"]}, {"codigo": "SG", "reg": ["ECO", "IO"], "apr": ["DSI"]}, {"codigo": "SSI", "reg": ["RD", "AdmSI"], "apr": ["DdS", "CD"]}, {"codigo": "PPS", "reg": ["IyCS", "AdmSI", "RD"], "apr": ["Inglés2", "DdS", "DSI"]}], "cuatrimestres": [{"clave": "1C-2027", "etiqueta": "1C 2027", "numero": 1, "inicio": "2027-03-01", "fin": "2027-07-15", "abierta": true, "enCurso": false}, {"clave": "2C-2027", "etiqueta": "2C 2027", "numero": 2, "inicio": "2027-08-01", "fin": "2027-11-30", "abierta": true, "enCurso": false}, {"clave": "1C-2028", "etiqueta": "1C 2028", "numero": 1, "inicio": "2028-03-01", "fin": "2028-07-15", "abierta": true, "enCurso": false}, {"clave": "2C-2028", "etiqueta": "2C 2028", "numero": 2, "inicio": "2028-08-01", "fin": "2028-11-30", "abierta": true, "enCurso": false}, {"clave": "1C-2029", "etiqueta": "1C 2029", "numero": 1, "inicio": "2029-03-01", "fin": "2029-07-15", "abierta": true, "enCurso": false}, {"clave": "2C-2029", "etiqueta": "2C 2029", "numero": 2, "inicio": "2029-08-01", "fin": "2029-11-30", "abierta": true, "enCurso": false}, {"clave": "1C-2030", "etiqueta": "1C 2030", "numero": 1, "inicio": "2030-03-01", "fin": "2030-07-15", "abierta": true, "enCurso": false}, {"clave": "2C-2030", "etiqueta": "2C 2030", "numero": 2, "inicio": "2030-08-01", "fin": "2030-11-30", "abierta": true, "enCurso": false}], "mesas": [{"clave": "dic-16-2026", "id": "dic-16", "desde": "2026-12-16", "hasta": "2026-12-16", "llamados": 1, "especial": false, "estimada": false, "candidatas": ["AM2"], "fechas": ["2026-12-16"]}, {"clave": "dic-22-2026", "id": "dic-22", "desde": "2026-12-22", "hasta": "2026-12-22", "llamados": 1, "especial": false, "estimada": false, "candidatas": ["AN"], "fechas": ["2026-12-22"]}, {"clave": "feb-mar-2027", "id": "feb-mar", "desde": "2027-02-10", "hasta": "2027-03-06", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2027-02-10", "2027-02-22", "2027-03-06"]}, {"clave": "abril-2027", "id": "abril", "desde": "2027-04-20", "hasta": "2027-04-24", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2027-04-20"]}, {"clave": "mayo-2027", "id": "mayo", "desde": "2027-05-19", "hasta": "2027-05-20", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2027-05-19"]}, {"clave": "jul-1-2027", "id": "jul-1", "desde": "2027-07-13", "hasta": "2027-07-18", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2027-07-13"]}, {"clave": "jul-2-2027", "id": "jul-2", "desde": "2027-07-27", "hasta": "2027-08-01", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2027-07-27"]}, {"clave": "sep-2027", "id": "sep", "desde": "2027-09-22", "hasta": "2027-09-23", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2027-09-22"]}, {"clave": "oct-2027", "id": "oct", "desde": "2027-10-26", "hasta": "2027-10-30", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2027-10-26"]}, {"clave": "dic-2027", "id": "dic", "desde": "2027-12-01", "hasta": "2027-12-22", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2027-12-01", "2027-12-11", "2027-12-22"]}, {"clave": "feb-mar-2028", "id": "feb-mar", "desde": "2028-02-10", "hasta": "2028-03-06", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2028-02-10", "2028-02-22", "2028-03-06"]}, {"clave": "abril-2028", "id": "abril", "desde": "2028-04-20", "hasta": "2028-04-24", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2028-04-20"]}, {"clave": "mayo-2028", "id": "mayo", "desde": "2028-05-19", "hasta": "2028-05-20", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2028-05-19"]}, {"clave": "jul-1-2028", "id": "jul-1", "desde": "2028-07-13", "hasta": "2028-07-18", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2028-07-13"]}, {"clave": "jul-2-2028", "id": "jul-2", "desde": "2028-07-27", "hasta": "2028-08-01", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2028-07-27"]}, {"clave": "sep-2028", "id": "sep", "desde": "2028-09-22", "hasta": "2028-09-23", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2028-09-22"]}, {"clave": "oct-2028", "id": "oct", "desde": "2028-10-26", "hasta": "2028-10-30", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2028-10-26"]}, {"clave": "dic-2028", "id": "dic", "desde": "2028-12-01", "hasta": "2028-12-22", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2028-12-01", "2028-12-11", "2028-12-22"]}, {"clave": "feb-mar-2029", "id": "feb-mar", "desde": "2029-02-10", "hasta": "2029-03-06", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2029-02-10", "2029-02-22", "2029-03-06"]}, {"clave": "abril-2029", "id": "abril", "desde": "2029-04-20", "hasta": "2029-04-24", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2029-04-20"]}, {"clave": "mayo-2029", "id": "mayo", "desde": "2029-05-19", "hasta": "2029-05-20", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2029-05-19"]}, {"clave": "jul-1-2029", "id": "jul-1", "desde": "2029-07-13", "hasta": "2029-07-18", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2029-07-13"]}, {"clave": "jul-2-2029", "id": "jul-2", "desde": "2029-07-27", "hasta": "2029-08-01", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2029-07-27"]}, {"clave": "sep-2029", "id": "sep", "desde": "2029-09-22", "hasta": "2029-09-23", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2029-09-22"]}, {"clave": "oct-2029", "id": "oct", "desde": "2029-10-26", "hasta": "2029-10-30", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2029-10-26"]}, {"clave": "dic-2029", "id": "dic", "desde": "2029-12-01", "hasta": "2029-12-22", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2029-12-01", "2029-12-11", "2029-12-22"]}, {"clave": "feb-mar-2030", "id": "feb-mar", "desde": "2030-02-10", "hasta": "2030-03-06", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2030-02-10", "2030-02-22", "2030-03-06"]}, {"clave": "abril-2030", "id": "abril", "desde": "2030-04-20", "hasta": "2030-04-24", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2030-04-20"]}, {"clave": "mayo-2030", "id": "mayo", "desde": "2030-05-19", "hasta": "2030-05-20", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2030-05-19"]}, {"clave": "jul-1-2030", "id": "jul-1", "desde": "2030-07-13", "hasta": "2030-07-18", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2030-07-13"]}, {"clave": "jul-2-2030", "id": "jul-2", "desde": "2030-07-27", "hasta": "2030-08-01", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2030-07-27"]}, {"clave": "sep-2030", "id": "sep", "desde": "2030-09-22", "hasta": "2030-09-23", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2030-09-22"]}, {"clave": "oct-2030", "id": "oct", "desde": "2030-10-26", "hasta": "2030-10-30", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2030-10-26"]}, {"clave": "dic-2030", "id": "dic", "desde": "2030-12-01", "hasta": "2030-12-22", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2030-12-01", "2030-12-11", "2030-12-22"]}], "parciales": [{"codigo": "AN", "nombre": "Análisis Numérico (último recuperatorio del 1P)", "numero": 1, "fecha": "2026-12-15"}], "sugerencia": {"cursadas": {"CD": "1C-2027", "Sim": "1C-2027", "IO": "1C-2027", "IyCS": "1C-2027", "SI": "1C-2027", "RD": "2C-2027", "TpA": "2C-2027", "IA": "2C-2027", "SG": "2C-2027", "PFinal": "1C-2028", "PPS": "1C-2028", "SSI": "1C-2028"}, "finales": {"AM2": "dic-16-2026", "AN": "dic-22-2026", "SySL": "feb-mar-2027", "AdC": "feb-mar-2027", "SSOO": "feb-mar-2027", "BD": "mayo-2027", "F2": "jul-1-2027", "CD": "jul-2-2027", "IyCS": "sep-2027", "RD": "dic-2027", "IO": "dic-2027", "Sim": "dic-2027", "IA": "feb-mar-2028", "SG": "feb-mar-2028", "TpA": "feb-mar-2028", "SI": "mayo-2028", "PPS": "jul-2-2028", "SSI": "sep-2028", "PFinal": "dic-2028"}}, "pins": {"generado": "2026-12-02", "cursadas": {"Sim": "2C-2027", "IA": "1C-2028", "SG": "2C-2028"}, "finales": {"AdC": "feb-mar-2027", "SySL": "feb-mar-2027", "BD": "feb-mar-2027", "IA": "dic-2028", "SG": "dic-2028"}, "promociones": [], "intentosFinal": {}, "maxMateriasPorCuatrimestre": null}};
+const DATOS = {"meta": {"plan": "K08 (Sistemas)", "carrera": "Ingeniería en Sistemas de Información", "hoy": "2026-12-02"}, "config": {"maxMaterias": 5, "anualArranca": 1, "intentosMaximo": 4, "intentosAvisoDesde": 2, "diasMinEntreFinales": 7, "parcialAntes": 5, "parcialDespues": 1}, "materias": [{"codigo": "SyPN", "nombre": "Sistemas y Procesos de Negocio", "nivel": 1, "estado": "aprobada", "nota": 7, "anio": 2020, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "AM1", "nombre": "Análisis Matemático I", "nivel": 1, "estado": "aprobada", "nota": 8, "anio": 2021, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "LyED", "nombre": "Lógica y Estructuras Discretas", "nivel": 1, "estado": "aprobada", "nota": 6, "anio": 2023, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "AyED", "nombre": "Algoritmos y Estructuras de Datos", "nivel": 1, "estado": "aprobada", "nota": 10, "anio": 2020, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "AdC", "nombre": "Arquitectura de Computadoras", "nivel": 1, "estado": "regularizada", "nota": null, "anio": 2020, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "AGA", "nombre": "Álgebra y Geometría Analítica", "nivel": 1, "estado": "aprobada", "nota": 8, "anio": 2019, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "F1", "nombre": "Física I", "nivel": 1, "estado": "aprobada", "nota": 9, "anio": 2020, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "Inglés1", "nombre": "Inglés I", "nivel": 1, "estado": "aprobada", "nota": 9, "anio": 2024, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 45.0, "prepDias": 18, "cierreActual": null}, {"codigo": "IngSoc", "nombre": "Ingeniería y Sociedad", "nivel": 2, "estado": "aprobada", "nota": 9, "anio": 2019, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "ASI", "nombre": "Análisis de Sistemas de Información", "nivel": 2, "estado": "aprobada", "nota": 8, "anio": 2021, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "AM2", "nombre": "Análisis Matemático II", "nivel": 2, "estado": "regularizada", "nota": null, "anio": 2026, "anual": false, "electiva": false, "slug": "analisis-matematico-2", "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "SySL", "nombre": "Sintaxis y Semántica de Lenguajes", "nivel": 2, "estado": "regularizada", "nota": null, "anio": 2021, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "PdP", "nombre": "Paradigmas de Programación", "nivel": 2, "estado": "aprobada", "nota": 8, "anio": 2021, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "F2", "nombre": "Física II", "nivel": 2, "estado": "regularizada", "nota": null, "anio": 2025, "anual": false, "electiva": false, "slug": "fisica-2", "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "SSOO", "nombre": "Sistemas Operativos", "nivel": 2, "estado": "regularizada", "nota": null, "anio": 2022, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "Inglés2", "nombre": "Inglés II", "nivel": 2, "estado": "aprobada", "nota": 10, "anio": 2025, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 40.0, "prepDias": 17, "cierreActual": null}, {"codigo": "DSI", "nombre": "Diseño de Sistemas de Información", "nivel": 3, "estado": "aprobada", "nota": 6, "anio": 2023, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "ECO", "nombre": "Economía", "nivel": 3, "estado": "aprobada", "nota": 9, "anio": 2023, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "DdS", "nombre": "Desarrollo de Software", "nivel": 3, "estado": "aprobada", "nota": 6, "anio": 2023, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "BD", "nombre": "Bases de Datos", "nivel": 3, "estado": "regularizada", "nota": null, "anio": 2023, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "SI", "nombre": "Seminario Integrador", "nivel": 3, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "CD", "nombre": "Comunicación de Datos", "nivel": 3, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "AN", "nombre": "Análisis Numérico", "nivel": 3, "estado": "cursando", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": "2026-11-30"}, {"codigo": "PyE", "nombre": "Probabilidad y Estadística", "nivel": 3, "estado": "aprobada", "nota": 8, "anio": 2024, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "ELEC_QA", "nombre": "Química Ambiental", "nivel": 3, "estado": "aprobada", "nota": 9, "anio": 2019, "anual": false, "electiva": true, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 35.0, "prepDias": 14, "cierreActual": null}, {"codigo": "RD", "nombre": "Redes de Datos", "nivel": 4, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "AdmSI", "nombre": "Administración de Sistemas de Información", "nivel": 4, "estado": "aprobada", "nota": 6, "anio": 2024, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "IyCS", "nombre": "Ingeniería y Calidad de Software", "nivel": 4, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "Sim", "nombre": "Simulación", "nivel": 4, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "Leg", "nombre": "Legislación", "nivel": 4, "estado": "aprobada", "nota": 9, "anio": 2025, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "IO", "nombre": "Investigación Operativa", "nivel": 4, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "TpA", "nombre": "Tecnología para la Automatización", "nivel": 4, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "ELEC_UX", "nombre": "UX/UI", "nivel": 4, "estado": "aprobada", "nota": 8, "anio": 2026, "anual": false, "electiva": true, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "ELEC_TH", "nombre": "Gestión Talento Humano", "nivel": 4, "estado": "aprobada", "nota": 9, "anio": 2022, "anual": false, "electiva": true, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 30.0, "prepDias": 12, "cierreActual": null}, {"codigo": "CdD", "nombre": "Ciencia de Datos", "nivel": 5, "estado": "aprobada", "nota": 6, "anio": 2024, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}, {"codigo": "PFinal", "nombre": "Proyecto Final", "nivel": 5, "estado": "bloqueada", "nota": null, "anio": null, "anual": true, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}, {"codigo": "IA", "nombre": "Inteligencia Artificial", "nivel": 5, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}, {"codigo": "GG", "nombre": "Gestión Gerencial", "nivel": 5, "estado": "aprobada", "nota": 10, "anio": 2026, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}, {"codigo": "SG", "nombre": "Sistemas de Gestión", "nivel": 5, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}, {"codigo": "SSI", "nombre": "Seguridad en los Sistemas de Información", "nivel": 5, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}, {"codigo": "PPS", "nombre": "Práctica Profesional Supervisada", "nivel": 5, "estado": "bloqueada", "nota": null, "anio": null, "anual": false, "electiva": false, "slug": null, "intentos": 0, "promocionable": null, "asumirPromocion": false, "horas": 25.0, "prepDias": 11, "cierreActual": null}], "correlativas": [{"codigo": "ASI", "reg": ["SyPN", "AyED"], "apr": []}, {"codigo": "AM2", "reg": ["AM1", "AGA"], "apr": []}, {"codigo": "SySL", "reg": ["LyED", "AyED"], "apr": []}, {"codigo": "PdP", "reg": ["LyED", "AyED"], "apr": []}, {"codigo": "F2", "reg": ["AM1", "F1"], "apr": []}, {"codigo": "SSOO", "reg": ["AdC"], "apr": []}, {"codigo": "Inglés2", "reg": ["Inglés1"], "apr": []}, {"codigo": "DSI", "reg": ["ASI", "PdP"], "apr": ["Inglés1", "AyED", "SyPN"]}, {"codigo": "ECO", "reg": [], "apr": ["AM1", "AGA"]}, {"codigo": "DdS", "reg": ["PdP", "ASI"], "apr": ["LyED", "AyED"]}, {"codigo": "BD", "reg": ["SySL", "ASI"], "apr": ["LyED", "AyED"]}, {"codigo": "SI", "reg": ["ASI"], "apr": ["SyPN", "AyED", "SySL", "PdP"]}, {"codigo": "CD", "reg": [], "apr": ["AdC", "F1"]}, {"codigo": "AN", "reg": ["AM2"], "apr": ["AM1", "AGA"]}, {"codigo": "PyE", "reg": ["AM1", "AGA"], "apr": []}, {"codigo": "RD", "reg": ["SSOO", "CD"], "apr": []}, {"codigo": "AdmSI", "reg": ["ECO", "DSI"], "apr": ["ASI"]}, {"codigo": "IyCS", "reg": ["BD", "DdS", "DSI"], "apr": ["SySL", "PdP"]}, {"codigo": "Sim", "reg": ["PyE"], "apr": ["AM2"]}, {"codigo": "Leg", "reg": ["IngSoc"], "apr": []}, {"codigo": "IO", "reg": ["PyE", "AN"], "apr": []}, {"codigo": "TpA", "reg": ["F2", "AN"], "apr": ["AM2"]}, {"codigo": "CdD", "reg": ["Sim"], "apr": ["PyE", "BD"]}, {"codigo": "PFinal", "reg": ["IyCS", "AdmSI", "RD"], "apr": ["Inglés2", "DdS", "DSI"]}, {"codigo": "IA", "reg": ["Sim"], "apr": ["PyE", "AN"]}, {"codigo": "GG", "reg": ["Leg", "AdmSI"], "apr": ["ECO"]}, {"codigo": "SG", "reg": ["ECO", "IO"], "apr": ["DSI"]}, {"codigo": "SSI", "reg": ["RD", "AdmSI"], "apr": ["DdS", "CD"]}, {"codigo": "PPS", "reg": ["IyCS", "AdmSI", "RD"], "apr": ["Inglés2", "DdS", "DSI"]}], "cuatrimestres": [{"clave": "2C-2026", "etiqueta": "2C 2026", "numero": 2, "inicio": "2026-08-01", "fin": "2026-11-30", "abierta": false, "enCurso": false, "cerrada": true, "actual": true}, {"clave": "1C-2027", "etiqueta": "1C 2027", "numero": 1, "inicio": "2027-03-01", "fin": "2027-07-15", "abierta": true, "enCurso": false, "cerrada": false, "actual": false}, {"clave": "2C-2027", "etiqueta": "2C 2027", "numero": 2, "inicio": "2027-08-01", "fin": "2027-11-30", "abierta": true, "enCurso": false, "cerrada": false, "actual": false}, {"clave": "1C-2028", "etiqueta": "1C 2028", "numero": 1, "inicio": "2028-03-01", "fin": "2028-07-15", "abierta": true, "enCurso": false, "cerrada": false, "actual": false}, {"clave": "2C-2028", "etiqueta": "2C 2028", "numero": 2, "inicio": "2028-08-01", "fin": "2028-11-30", "abierta": true, "enCurso": false, "cerrada": false, "actual": false}, {"clave": "1C-2029", "etiqueta": "1C 2029", "numero": 1, "inicio": "2029-03-01", "fin": "2029-07-15", "abierta": true, "enCurso": false, "cerrada": false, "actual": false}, {"clave": "2C-2029", "etiqueta": "2C 2029", "numero": 2, "inicio": "2029-08-01", "fin": "2029-11-30", "abierta": true, "enCurso": false, "cerrada": false, "actual": false}], "mesas": [{"clave": "dic-16-2026", "id": "dic-16", "desde": "2026-12-16", "hasta": "2026-12-16", "llamados": 1, "especial": false, "estimada": false, "candidatas": ["AM2"], "fechas": ["2026-12-16"], "cuatrimestre": "2C-2026"}, {"clave": "dic-22-2026", "id": "dic-22", "desde": "2026-12-22", "hasta": "2026-12-22", "llamados": 1, "especial": false, "estimada": false, "candidatas": ["AN"], "fechas": ["2026-12-22"], "cuatrimestre": "2C-2026"}, {"clave": "feb-mar-2027", "id": "feb-mar", "desde": "2027-02-10", "hasta": "2027-03-06", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2027-02-10", "2027-02-22", "2027-03-06"], "cuatrimestre": "2C-2026"}, {"clave": "abril-2027", "id": "abril", "desde": "2027-04-20", "hasta": "2027-04-24", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2027-04-20"], "cuatrimestre": "1C-2027"}, {"clave": "mayo-2027", "id": "mayo", "desde": "2027-05-19", "hasta": "2027-05-20", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2027-05-19"], "cuatrimestre": "1C-2027"}, {"clave": "jul-1-2027", "id": "jul-1", "desde": "2027-07-13", "hasta": "2027-07-18", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2027-07-13"], "cuatrimestre": "1C-2027"}, {"clave": "jul-2-2027", "id": "jul-2", "desde": "2027-07-27", "hasta": "2027-08-01", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2027-07-27"], "cuatrimestre": "1C-2027"}, {"clave": "sep-2027", "id": "sep", "desde": "2027-09-22", "hasta": "2027-09-23", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2027-09-22"], "cuatrimestre": "2C-2027"}, {"clave": "oct-2027", "id": "oct", "desde": "2027-10-26", "hasta": "2027-10-30", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2027-10-26"], "cuatrimestre": "2C-2027"}, {"clave": "dic-2027", "id": "dic", "desde": "2027-12-01", "hasta": "2027-12-22", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2027-12-01", "2027-12-11", "2027-12-22"], "cuatrimestre": "2C-2027"}, {"clave": "feb-mar-2028", "id": "feb-mar", "desde": "2028-02-10", "hasta": "2028-03-06", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2028-02-10", "2028-02-22", "2028-03-06"], "cuatrimestre": "2C-2027"}, {"clave": "abril-2028", "id": "abril", "desde": "2028-04-20", "hasta": "2028-04-24", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2028-04-20"], "cuatrimestre": "1C-2028"}, {"clave": "mayo-2028", "id": "mayo", "desde": "2028-05-19", "hasta": "2028-05-20", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2028-05-19"], "cuatrimestre": "1C-2028"}, {"clave": "jul-1-2028", "id": "jul-1", "desde": "2028-07-13", "hasta": "2028-07-18", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2028-07-13"], "cuatrimestre": "1C-2028"}, {"clave": "jul-2-2028", "id": "jul-2", "desde": "2028-07-27", "hasta": "2028-08-01", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2028-07-27"], "cuatrimestre": "1C-2028"}, {"clave": "sep-2028", "id": "sep", "desde": "2028-09-22", "hasta": "2028-09-23", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2028-09-22"], "cuatrimestre": "2C-2028"}, {"clave": "oct-2028", "id": "oct", "desde": "2028-10-26", "hasta": "2028-10-30", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2028-10-26"], "cuatrimestre": "2C-2028"}, {"clave": "dic-2028", "id": "dic", "desde": "2028-12-01", "hasta": "2028-12-22", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2028-12-01", "2028-12-11", "2028-12-22"], "cuatrimestre": "2C-2028"}, {"clave": "feb-mar-2029", "id": "feb-mar", "desde": "2029-02-10", "hasta": "2029-03-06", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2029-02-10", "2029-02-22", "2029-03-06"], "cuatrimestre": "2C-2028"}, {"clave": "abril-2029", "id": "abril", "desde": "2029-04-20", "hasta": "2029-04-24", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2029-04-20"], "cuatrimestre": "1C-2029"}, {"clave": "mayo-2029", "id": "mayo", "desde": "2029-05-19", "hasta": "2029-05-20", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2029-05-19"], "cuatrimestre": "1C-2029"}, {"clave": "jul-1-2029", "id": "jul-1", "desde": "2029-07-13", "hasta": "2029-07-18", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2029-07-13"], "cuatrimestre": "1C-2029"}, {"clave": "jul-2-2029", "id": "jul-2", "desde": "2029-07-27", "hasta": "2029-08-01", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2029-07-27"], "cuatrimestre": "1C-2029"}, {"clave": "sep-2029", "id": "sep", "desde": "2029-09-22", "hasta": "2029-09-23", "llamados": 1, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2029-09-22"], "cuatrimestre": "2C-2029"}, {"clave": "oct-2029", "id": "oct", "desde": "2029-10-26", "hasta": "2029-10-30", "llamados": 1, "especial": true, "estimada": true, "candidatas": [], "fechas": ["2029-10-26"], "cuatrimestre": "2C-2029"}, {"clave": "dic-2029", "id": "dic", "desde": "2029-12-01", "hasta": "2029-12-22", "llamados": 3, "especial": false, "estimada": true, "candidatas": [], "fechas": ["2029-12-01", "2029-12-11", "2029-12-22"], "cuatrimestre": "2C-2029"}], "parciales": [{"codigo": "AN", "nombre": "Análisis Numérico (último recuperatorio del 1P)", "numero": 1, "fecha": "2026-12-15"}], "plan": {"cursadas": {"CD": "1C-2027", "IO": "1C-2027", "IyCS": "1C-2027", "SI": "1C-2027", "TpA": "1C-2027", "Sim": "2C-2027", "RD": "2C-2027", "IA": "1C-2028", "PFinal": "1C-2028", "PPS": "1C-2028", "SSI": "1C-2028", "SG": "2C-2028"}, "finales": {"AM2": "dic-16-2026", "AN": "dic-22-2026", "AdC": "feb-mar-2027", "BD": "feb-mar-2027", "SySL": "feb-mar-2027", "SSOO": "mayo-2027", "F2": "jul-1-2027", "CD": "jul-2-2027", "IyCS": "sep-2027", "RD": "dic-2027", "IO": "dic-2027", "Sim": "dic-2027", "TpA": "feb-mar-2028", "SI": "feb-mar-2028", "PPS": "jul-2-2028", "SSI": "sep-2028", "IA": "dic-2028", "SG": "dic-2028", "PFinal": "dic-2028"}, "fechas": {"AM2": "2026-12-16", "AN": "2026-12-22", "AdC": "2027-02-10", "BD": "2027-02-22", "SySL": "2027-03-06", "SSOO": "2027-05-19", "F2": "2027-07-13", "CD": "2027-07-27", "IyCS": "2027-09-22", "RD": "2027-12-01", "IO": "2027-12-11", "Sim": "2027-12-22", "TpA": "2028-02-10", "SI": "2028-02-22", "PPS": "2028-07-27", "SSI": "2028-09-22", "IA": "2028-12-01", "SG": "2028-12-11", "PFinal": "2028-12-22"}}, "sugerencia": {"cursadas": {"CD": "1C-2027", "Sim": "1C-2027", "IO": "1C-2027", "IyCS": "1C-2027", "SI": "1C-2027", "RD": "2C-2027", "TpA": "2C-2027", "IA": "2C-2027", "SG": "2C-2027", "PFinal": "1C-2028", "PPS": "1C-2028", "SSI": "1C-2028"}, "finales": {"AM2": "dic-16-2026", "AN": "dic-22-2026", "SySL": "feb-mar-2027", "AdC": "feb-mar-2027", "SSOO": "feb-mar-2027", "BD": "mayo-2027", "F2": "jul-1-2027", "CD": "jul-2-2027", "IyCS": "sep-2027", "RD": "dic-2027", "IO": "dic-2027", "Sim": "dic-2027", "IA": "feb-mar-2028", "SG": "feb-mar-2028", "TpA": "feb-mar-2028", "SI": "mayo-2028", "PPS": "jul-2-2028", "SSI": "sep-2028", "PFinal": "dic-2028"}, "fechas": {"AM2": "2026-12-16", "AN": "2026-12-22", "SySL": "2027-02-10", "AdC": "2027-02-22", "SSOO": "2027-03-06", "BD": "2027-05-19", "F2": "2027-07-13", "CD": "2027-07-27", "IyCS": "2027-09-22", "RD": "2027-12-01", "IO": "2027-12-11", "Sim": "2027-12-22", "IA": "2028-02-10", "SG": "2028-02-22", "TpA": "2028-03-06", "SI": "2028-05-19", "PPS": "2028-07-27", "SSI": "2028-09-22", "PFinal": "2028-12-01"}}, "pins": {"generado": "2026-12-02", "cursadas": {"Sim": "2C-2027", "IA": "1C-2028", "SG": "2C-2028"}, "finales": {"AdC": "feb-mar-2027", "SySL": "feb-mar-2027", "BD": "feb-mar-2027", "IA": "dic-2028", "SG": "dic-2028"}, "promociones": [], "intentosFinal": {}, "maxMateriasPorCuatrimestre": null}};
 
-/* ---------------- estado ---------------- */
-const CLAVE_LS = "utnboost-tablero-v2";
+/* ---------------- índices ---------------- */
+const CLAVE_LS = "utnboost-tablero-v3";
+const CLAVE_UI = "utnboost-tablero-ui";
 const porCodigo = {};
 DATOS.materias.forEach(m => porCodigo[m.codigo] = m);
 const mesas = {};
@@ -223,31 +293,49 @@ const idxCuatri = {};
 cuatris.forEach((c, i) => idxCuatri[c.clave] = i);
 const correl = {};
 DATOS.correlativas.forEach(c => correl[c.codigo] = c);
+// codigo → materias que lo piden (lo que "destraba").
+const destraba = {};
+DATOS.correlativas.forEach(k => [...k.reg, ...k.apr].forEach(r => (destraba[r] = destraba[r] || new Set()).add(k.codigo)));
+const cursandoAhora = DATOS.materias.filter(m => m.estado === "cursando").map(m => m.codigo);
 
-// S = estado editable del tablero.
+/* ---------------- estado ---------------- */
+// S = estado editable del tablero (lo que se exporta). UI = preferencias de vista.
 let S = null;
+const UI = { especiales: false, avisos: false, abierta: null };
 
-function estadoInicial() {
+function estadoDesde(base, conPins) {
   const s = {
-    cursadas: {}, finales: {}, promociones: [], intentos: {},
-    fijadas: [], maxMaterias: DATOS.config.maxMaterias,
+    cursadas: { ...base.cursadas }, finales: { ...base.finales },
+    promociones: [], intentos: {}, fijadas: [], maxMaterias: DATOS.config.maxMaterias,
   };
-  Object.assign(s.cursadas, DATOS.sugerencia.cursadas);
-  Object.assign(s.finales, DATOS.sugerencia.finales);
   DATOS.materias.forEach(m => {
     if (m.intentos) s.intentos[m.codigo] = m.intentos;
     if (m.asumirPromocion) s.promociones.push(m.codigo);
   });
   const p = DATOS.pins;
   if (p) {
-    for (const [c, q] of Object.entries(p.cursadas || {})) { s.cursadas[c] = q; s.fijadas.push("c:" + c); }
-    for (const [c, v] of Object.entries(p.finales || {})) { s.finales[c] = v; s.fijadas.push("f:" + c); }
+    if (conPins) {
+      for (const [c, q] of Object.entries(p.cursadas || {})) { s.cursadas[c] = q; s.fijadas.push("c:" + c); }
+      for (const [c, v] of Object.entries(p.finales || {})) { s.finales[c] = v; s.fijadas.push("f:" + c); }
+    }
     (p.promociones || []).forEach(c => { if (!s.promociones.includes(c)) s.promociones.push(c); });
     Object.assign(s.intentos, p.intentosFinal || {});
     if (p.maxMateriasPorCuatrimestre) s.maxMaterias = p.maxMateriasPorCuatrimestre;
   }
   return s;
 }
+// El plan oficial (motor + pins): lo mismo que dice plan-carrera.md.
+const PLAN_BASE = DATOS.plan || DATOS.sugerencia;
+const estadoInicial = () => estadoDesde(PLAN_BASE, true);
+// Lo que arma el motor sin nada fijado.
+const estadoSugerido = () => estadoDesde(DATOS.sugerencia, false);
+
+function firmaDe(s) {
+  const ord = o => Object.entries(o).sort();
+  return JSON.stringify([ord(s.cursadas), ord(s.finales), [...s.promociones].sort(), ord(s.intentos), [...s.fijadas].sort(), s.maxMaterias]);
+}
+// Identifica contra qué plan generado se hizo un borrador: si /carrera regeneró, el borrador viejo no aplica.
+const BASE = JSON.stringify([DATOS.meta.hoy, DATOS.plan, DATOS.pins]);
 
 /* ---------------- helpers de fechas (ISO YYYY-MM-DD) ---------------- */
 function masDias(iso, n) {
@@ -257,7 +345,13 @@ function masDias(iso, n) {
 }
 function difDias(a, b) { return Math.round((new Date(a) - new Date(b)) / 864e5); }
 function fmt(iso) { if (!iso) return "—"; const [y, m, d] = iso.split("-"); return `${d}/${m}/${y}`; }
-function fmtCorto(iso) { const [, m, d] = iso.split("-"); return `${d}/${m}`; }
+function fmtCorto(iso) { const [, m, d] = iso.split("-"); return `${+d}/${+m}`; }
+// Columna (cuatrimestre) a la que pertenece una fecha: el último que ya arrancó.
+function columnaDeFecha(iso) {
+  let clave = cuatris[0].clave;
+  for (const q of cuatris) if (q.inicio <= iso) clave = q.clave;
+  return clave;
+}
 
 /* ---------------- semántica ---------------- */
 const esPromo = c => S.promociones.includes(c);
@@ -284,6 +378,11 @@ function cierreDeCursada(c, claveCuatri) {
   if (i == null) return null;
   if (m.anual) return cuatris[Math.min(i + 1, cuatris.length - 1)].fin;
   return cuatris[i].fin;
+}
+// ¿La cursada de `c` (anual) sigue en el cuatrimestre `q` habiendo arrancado en el anterior?
+function continuaEn(c, q) {
+  const i = idxCuatri[S.cursadas[c]];
+  return i != null && mat(c).anual && cuatris[i + 1] && cuatris[i + 1].clave === q.clave;
 }
 
 // Fecha (ISO) desde la que la materia cuenta como regularizada, según el tablero. null = nunca.
@@ -314,45 +413,67 @@ function recursadaCierra(c) {
   return null;
 }
 
-// Reparte los llamados de una mesa entre las tarjetas que cayeron en ella.
+// Finales que cayeron en una mesa, en el orden en que se reparten los llamados. Imita al motor:
+// primero lo fijado (alfabético), después el resto en el orden en que el motor los había puesto.
+let fechasMotor = {}; // codigo → fecha que le dio el motor en el plan del que partió el tablero
+function finalesEn(claveMesa) {
+  const mesa = mesas[claveMesa];
+  const clave = c => {
+    if (S.fijadas.includes("f:" + c)) return "0" + c;
+    const f = fechasMotor[c];
+    return "1" + (f && mesa.fechas.includes(f) ? f : "9999") + c;
+  };
+  return Object.keys(S.finales).filter(c => S.finales[c] === claveMesa && necesitaFinal(c))
+    .sort((a, b) => clave(a) < clave(b) ? -1 : 1);
+}
 function fechaDeLlamado(c, claveMesa) {
   const mesa = mesas[claveMesa];
-  const aca = Object.keys(S.finales).filter(x => S.finales[x] === claveMesa).sort();
-  const i = Math.min(aca.indexOf(c), mesa.fechas.length - 1);
+  const i = Math.min(finalesEn(claveMesa).indexOf(c), mesa.fechas.length - 1);
   return mesa.fechas[Math.max(0, i)];
+}
+// Para habilitar una CURSADA cuenta la mesa entera, igual que en el motor: un final rendido en una
+// mesa que abre antes del cuatrimestre sirve para inscribirse aunque el llamado caiga unos días después.
+function aprobadaParaCursar(c) {
+  if (mat(c).estado === "aprobada" || esPromo(c)) return aprobadaEn(c);
+  const clave = S.finales[c];
+  return clave && mesas[clave] ? mesas[clave].desde : null;
 }
 
 /* ---------------- validación ---------------- */
+// Cada aviso lleva `tipo` ("c" cursada / "f" final) para pintarlo solo en la tarjeta que lo causa.
 function validar() {
-  const errs = {};   // codigo → [ {nivel, msg} ]
+  const errs = {};   // codigo → [ {nivel, msg, tipo} ]
   const globales = [];
-  const marca = (c, nivel, msg) => { (errs[c] = errs[c] || []).push({ nivel, msg }); };
+  const marca = (c, nivel, msg, tipo) => { (errs[c] = errs[c] || []).push({ nivel, msg, tipo }); };
 
   // Cursadas ubicadas.
   for (const [c, q] of Object.entries(S.cursadas)) {
     if (!necesitaCursada(c)) continue;
     const i = idxCuatri[q];
-    if (i == null) { marca(c, "err", `el cuatrimestre ${q} no está en el horizonte`); continue; }
+    if (i == null) { marca(c, "err", `el cuatrimestre ${q} no está en el horizonte`, "c"); continue; }
     const bloque = cuatris[i];
-    if (!bloque.abierta) marca(c, "err", `${bloque.etiqueta} ya arrancó: no hay inscripción`);
+    if (!bloque.abierta) marca(c, "err", `${bloque.etiqueta} ya ${bloque.cerrada ? "cerró" : "arrancó"}: no hay inscripción`, "c");
     const m = mat(c);
     if (m.anual && bloque.numero !== DATOS.config.anualArranca)
-      marca(c, "err", `es anual: arranca en ${DATOS.config.anualArranca}C`);
+      marca(c, "err", `es anual: arranca en ${DATOS.config.anualArranca}C`, "c");
     const cc = correl[c] || { reg: [], apr: [] };
     if (m.estado === "bloqueada") {
       for (const req of cc.reg) {
         const rEn = regularizadaEn(req);
         if (!rEn || rEn > bloque.inicio) {
-          marca(c, "err", `necesita ${req} regularizada antes de ${bloque.etiqueta}` + (rEn ? ` (recién el ${fmt(rEn)})` : " (no está en el plan)"));
+          marca(c, "err", `necesita ${req} regularizada antes de ${bloque.etiqueta}` + (rEn ? ` (recién el ${fmt(rEn)})` : " (no está en el plan)"), "c");
           // Aviso espejo sobre la causa: que se vea desde la tarjeta que ubicaste tarde.
-          if (rEn) marca(req, "warn", `así ubicada bloquea a ${c} en ${bloque.etiqueta} (te necesita regularizada antes)`);
+          if (rEn) marca(req, "warn", `así ubicada bloquea a ${c} en ${bloque.etiqueta} (te necesita regularizada antes)`, "c");
         }
       }
       for (const req of cc.apr) {
+        const habilita = aprobadaParaCursar(req);
         const aEn = aprobadaEn(req);
-        if (!aEn || aEn > bloque.inicio) {
-          marca(c, "err", `necesita ${req} APROBADA antes de ${bloque.etiqueta}` + (aEn ? ` (recién el ${fmt(aEn)})` : " (no está en el plan)"));
-          if (aEn) marca(req, "warn", `así ubicado bloquea la cursada de ${c} en ${bloque.etiqueta} (te necesita aprobada antes)`);
+        if (!habilita || habilita >= bloque.inicio) {
+          marca(c, "err", `necesita ${req} APROBADA antes de ${bloque.etiqueta}` + (aEn ? ` (recién el ${fmt(aEn)})` : " (no está en el plan)"), "c");
+          if (aEn) marca(req, "warn", `así ubicado bloquea la cursada de ${c} en ${bloque.etiqueta} (te necesita aprobada antes)`, esPromo(req) ? "c" : "f");
+        } else if (aEn > bloque.inicio) {
+          marca(req, "warn", `rinde el ${fmt(aEn)}, con ${bloque.etiqueta} ya empezado: confirmá que llegás a inscribirte a ${c}`, "f");
         }
       }
     }
@@ -360,14 +481,10 @@ function validar() {
 
   // Cupos por cuatrimestre (cursando actuales + colocadas + anuales que continúan).
   for (const bloque of cuatris) {
-    let carga = DATOS.materias.filter(m => m.estado === "cursando" && bloque.enCurso).length;
+    let carga = bloque.actual ? cursandoAhora.length : 0;
     for (const [c, q] of Object.entries(S.cursadas)) {
       if (!necesitaCursada(c)) continue;
-      if (q === bloque.clave) carga++;
-      else {
-        const i = idxCuatri[q];
-        if (i != null && mat(c).anual && i + 1 < cuatris.length && cuatris[i + 1].clave === bloque.clave) carga++;
-      }
+      if (q === bloque.clave || continuaEn(c, bloque)) carga++;
     }
     bloque._carga = carga;
     if (carga > S.maxMaterias)
@@ -379,26 +496,26 @@ function validar() {
   for (const [c, clave] of Object.entries(S.finales)) {
     if (!necesitaFinal(c)) continue;
     const mesa = mesas[clave];
-    if (!mesa) { marca(c, "err", `la mesa ${clave} no existe en el horizonte`); continue; }
+    if (!mesa) { marca(c, "err", `la mesa ${clave} no existe en el horizonte`, "f"); continue; }
     const fecha = fechaDeLlamado(c, clave);
     colocados.push({ c, fecha, mesa });
     const rec = recursadaCierra(c);
     if (agotada(c) && !rec) {
-      marca(c, "err", `agotó los ${DATOS.config.intentosMaximo} intentos: hay que RECURSARLA (arrastrá su cursada a un cuatrimestre)`);
+      marca(c, "err", `agotó los ${DATOS.config.intentosMaximo} intentos: hay que RECURSARLA (arrastrá su cursada a un cuatrimestre)`, "f");
       continue;
     }
     const regDesde = rec || regularizadaEn(c);
-    if (!regDesde) marca(c, "err", "no llega regularizada: ubicá antes su cursada");
-    else if (regDesde > fecha) marca(c, "err", `la cursada cierra el ${fmt(regDesde)}, después de esta mesa`);
-    if (rec && fecha < rec) marca(c, "err", `recursada: recién puede rendir después del ${fmt(rec)}`);
-    if (mesa.especial) marca(c, "warn", "mesa especial: aplican pocas materias, confirmá que la tuya entra");
+    if (!regDesde) marca(c, "err", "no llega regularizada: ubicá antes su cursada", "f");
+    else if (regDesde > fecha) marca(c, "err", `la cursada cierra el ${fmt(regDesde)}, después de esta mesa`, "f");
+    if (rec && fecha < rec) marca(c, "err", `recursada: recién puede rendir después del ${fmt(rec)}`, "f");
+    if (mesa.especial) marca(c, "warn", "mesa especial: aplican pocas materias, confirmá que la tuya entra", "f");
     if (!agotada(c) && intentosDe(c) === DATOS.config.intentosMaximo - 1)
-      marca(c, "warn", "último intento disponible: si lo desaprobás, se recursa");
+      marca(c, "warn", "último intento disponible: si lo desaprobás, se recursa", "f");
     // Choque con parciales (preparación).
     const prepIni = masDias(fecha, -mat(c).prepDias);
     for (const p of DATOS.parciales) {
       if (masDias(p.fecha, -DATOS.config.parcialAntes) <= fecha && prepIni <= masDias(p.fecha, DATOS.config.parcialDespues))
-        marca(c, "warn", `su preparación pisa el parcial ${p.codigo} P${p.numero} (${fmt(p.fecha)})`);
+        marca(c, "warn", `su preparación pisa el parcial ${p.codigo} P${p.numero} (${fmt(p.fecha)})`, "f");
     }
   }
   // Finales demasiado pegados.
@@ -406,8 +523,8 @@ function validar() {
   for (let i = 1; i < colocados.length; i++) {
     const gap = difDias(colocados[i].fecha, colocados[i - 1].fecha);
     if (gap < DATOS.config.diasMinEntreFinales) {
-      marca(colocados[i].c, "warn", `queda a ${gap} días del final de ${colocados[i - 1].c}`);
-      marca(colocados[i - 1].c, "warn", `queda a ${gap} días del final de ${colocados[i].c}`);
+      marca(colocados[i].c, "warn", `queda a ${gap} días del final de ${colocados[i - 1].c}`, "f");
+      marca(colocados[i - 1].c, "warn", `queda a ${gap} días del final de ${colocados[i].c}`, "f");
     }
   }
 
@@ -426,15 +543,18 @@ function validar() {
 /* ---------------- render ---------------- */
 const $ = sel => document.querySelector(sel);
 let V = null; // última validación
+const avisosDe = (c, tipo) => (V.errs[c] || []).filter(e => e.tipo === tipo);
+const nivelDe = lista => lista.some(e => e.nivel === "err") ? "err" : lista.some(e => e.nivel === "warn") ? "warn" : "";
 
 function render() {
   V = validar();
   renderBarra();
   renderAvisos();
   renderPool();
-  renderTimeline();
-  guardarBorrador();
+  renderTablero();
 }
+// Todo cambio hecho por el usuario pasa por acá: queda como borrador local.
+function cambio() { guardarBorrador(); render(); }
 
 function renderBarra() {
   const grad = $("#statGrad");
@@ -442,10 +562,11 @@ function renderBarra() {
   else { grad.innerHTML = `🎓 plan incompleto`; grad.className = "stat"; }
   $("#statPend").innerHTML = V.pendientes.length
     ? `⏳ sin resolver: <b>${V.pendientes.length}</b> (${V.pendientes.slice(0, 4).join(", ")}${V.pendientes.length > 4 ? "…" : ""})`
-    : "✅ todo el plan ubicado";
-  const nErr = Object.values(V.errs).flat().filter(e => e.nivel === "err").length;
-  const nWarn = Object.values(V.errs).flat().filter(e => e.nivel === "warn").length + V.globales.length;
-  $("#statAvisos").innerHTML = `🔴 <b>${nErr}</b> · 🟡 <b>${nWarn}</b>`;
+    : "✅ todo ubicado";
+  const todos = Object.values(V.errs).flat();
+  const nErr = todos.filter(e => e.nivel === "err").length;
+  const nWarn = todos.filter(e => e.nivel === "warn").length + V.globales.length;
+  $("#statAvisos").innerHTML = `🔴 <b>${nErr}</b> · 🟡 <b>${nWarn}</b> ${UI.avisos ? "▴" : "▾"}`;
   $("#statAvisos").className = "stat" + (nErr ? " bad" : "");
 }
 
@@ -458,71 +579,120 @@ function renderAvisos() {
   items.sort((a, b) => a.nivel === b.nivel ? 0 : a.nivel === "err" ? -1 : 1);
   panel.innerHTML = items.map(i =>
     `<div class="aviso ${i.nivel === "err" ? "" : "warn"}">${i.nivel === "err" ? "🔴" : "🟡"} ${i.msg}</div>`).join("");
-  panel.className = "panelAvisos" + (items.length ? " visible" : "");
+  panel.className = "panelAvisos" + (UI.avisos && items.length ? " visible" : "");
+}
+
+// Bloque desplegable de una tarjeta (clic): avisos, correlativas y selector para moverla sin arrastrar.
+function detalle(c, tipo, avisos) {
+  const m = mat(c);
+  const div = document.createElement("div");
+  div.className = "detalle";
+  const cc = correl[c] || { reg: [], apr: [] };
+  const pide = [...cc.reg.map(r => `${r} reg.`), ...cc.apr.map(r => `${r} aprob.`)];
+  const abre = [...(destraba[c] || [])];
+  let html = `<span><b>${m.nombre}</b> · nivel ${m.nivel}</span>`;
+  avisos.forEach(e => html += `<span class="${e.nivel === "err" ? "d-err" : "d-warn"}">${e.nivel === "err" ? "🔴" : "🟡"} ${e.msg}</span>`);
+  if (tipo === "c" && pide.length) html += `<span>pide: ${pide.join(", ")}</span>`;
+  if (abre.length) html += `<span>destraba: ${abre.join(", ")}</span>`;
+  if (tipo === "f") {
+    const fechaF = S.finales[c] && mesas[S.finales[c]] ? fechaDeLlamado(c, S.finales[c]) : null;
+    html += `<span>${fechaF ? `rinde el <b>${fmt(fechaF)}</b> · preparar desde el <b>${fmt(masDias(fechaF, -m.prepDias))}</b> · ` : ""}~${m.horas} h</span>
+      <span class="intentos" title="Finales de esta materia que ya desaprobaste: al llegar a ${DATOS.config.intentosMaximo} hay que recursarla">desaprobados <button data-d="-1">−</button><b>${intentosDe(c)}</b><button data-d="1">+</button> de ${DATOS.config.intentosMaximo}</span>`;
+  }
+  div.innerHTML = html;
+  // Selector "mover a": la alternativa a arrastrar.
+  const sel = document.createElement("select");
+  const actual = (tipo === "c" ? S.cursadas : S.finales)[c] || "pool";
+  const op = (valor, texto) => { const o = document.createElement("option"); o.value = valor; o.textContent = texto; if (valor === actual) o.selected = true; return o; };
+  sel.appendChild(op("pool", "— sin ubicar —"));
+  if (tipo === "c") cuatris.forEach(q => sel.appendChild(op(q.clave, q.etiqueta + (q.abierta ? "" : " (cerrado)"))));
+  else cuatris.forEach(q => {
+    const propias = DATOS.mesas.filter(x => x.cuatrimestre === q.clave);
+    if (!propias.length) return;
+    const g = document.createElement("optgroup"); g.label = q.etiqueta;
+    propias.forEach(x => g.appendChild(op(x.clave, `${x.id} · ${rangoMesa(x)}${x.especial ? " (especial)" : ""}`)));
+    sel.appendChild(g);
+  });
+  sel.onchange = () => mover(c, tipo === "c" ? "cursada" : "final", sel.value);
+  const fila = document.createElement("span");
+  fila.textContent = "mover a ";
+  fila.appendChild(sel);
+  div.appendChild(fila);
+  div.querySelectorAll(".intentos button").forEach(b => b.onclick = () => setIntentos(c, intentosDe(c) + parseInt(b.dataset.d)));
+  div.onclick = ev => ev.stopPropagation();
+  div.draggable = false;
+  return div;
+}
+
+function armarTarjeta(c, tipo, clases, cuerpo, tip) {
+  const avisos = avisosDe(c, tipo);
+  const div = document.createElement("div");
+  div.className = `tarjeta ${clases} ${nivelDe(avisos)}`;
+  div.draggable = true;
+  div.dataset.codigo = c; div.dataset.tipo = tipo === "c" ? "cursada" : "final";
+  div.title = avisos.map(e => e.msg).join("\n") || tip;
+  div.innerHTML = cuerpo;
+  const primerError = avisos.find(e => e.nivel === "err");
+  if (primerError) div.insertAdjacentHTML("beforeend", `<span class="msg">${primerError.msg}</span>`);
+  const marcaUI = tipo + ":" + c;
+  if (UI.abierta === marcaUI) { div.appendChild(detalle(c, tipo, avisos)); div.title = ""; }
+  div.onclick = ev => {
+    if (ev.target.closest("button, select")) return;
+    UI.abierta = UI.abierta === marcaUI ? null : marcaUI;
+    render();
+  };
+  return div;
 }
 
 function tarjetaCursada(c) {
   const m = mat(c);
   const rec = m.estado === "regularizada";
   const fija = S.fijadas.includes("c:" + c);
-  const errores = V.errs[c] || [];
-  const nivel = errores.some(e => e.nivel === "err") ? "err" : errores.some(e => e.nivel === "warn") ? "warn" : "";
-  const div = document.createElement("div");
-  div.className = `tarjeta t-cursada ${rec ? "recursada" : ""} ${nivel}`;
-  div.draggable = true;
-  div.dataset.codigo = c; div.dataset.tipo = "cursada";
-  div.title = (errores.map(e => e.msg).join("\n")) || `${m.nombre} — nivel ${m.nivel}` + (m.anual ? " · ANUAL (2 cuatrimestres)" : "");
-  div.innerHTML = `
+  const div = armarTarjeta(c, "c", `t-cursada ${rec ? "recursada" : ""}`, `
     <div class="fila1">
       <span class="cod">${c}</span>
       ${m.anual ? '<span class="tag">anual</span>' : ""}
-      ${rec ? '<span class="tag" style="border-color:var(--rojo);color:var(--rojo)">recursar</span>' : ""}
+      ${rec ? '<span class="tag rojo">recursar</span>' : ""}
+      <span class="sep"></span>
       <button class="promobtn ${esPromo(c) ? "on" : ""}" title="Asumir promoción por parciales (sin final)">✨</button>
       <button class="pinbtn ${fija ? "on" : ""}" title="Fijada: va al export y el motor la respeta">📌</button>
     </div>
-    <span class="nom">${m.nombre}</span>`;
-  div.querySelector(".promobtn").onclick = ev => { ev.stopPropagation(); togglePromo(c); };
-  div.querySelector(".pinbtn").onclick = ev => { ev.stopPropagation(); toggleFija("c:" + c); };
+    <span class="nom">${m.nombre}</span>`,
+    `${m.nombre} — nivel ${m.nivel}` + (m.anual ? " · ANUAL (2 cuatrimestres)" : ""));
+  div.querySelector(".promobtn").onclick = () => togglePromo(c);
+  div.querySelector(".pinbtn").onclick = () => toggleFija("c:" + c);
   return div;
 }
 
 function tarjetaFinal(c) {
   const m = mat(c);
   const fija = S.fijadas.includes("f:" + c);
-  const errores = V.errs[c] || [];
-  const nivel = errores.some(e => e.nivel === "err") ? "err" : errores.some(e => e.nivel === "warn") ? "warn" : "";
   const clave = S.finales[c];
   const fecha = clave && mesas[clave] ? fechaDeLlamado(c, clave) : null;
   const prep = fecha ? masDias(fecha, -m.prepDias) : null;
   const usados = intentosDe(c);
-  const div = document.createElement("div");
-  div.className = `tarjeta t-final ${nivel}`;
-  div.draggable = true;
-  div.dataset.codigo = c; div.dataset.tipo = "final";
-  div.title = (errores.map(e => e.msg).join("\n")) || `Final de ${m.nombre} (~${m.horas} h de preparación)`;
-  div.innerHTML = `
+  const div = armarTarjeta(c, "f", "t-final", `
     <div class="fila1">
       <span class="cod">${c}</span>
-      ${fecha ? `<span class="extra">rinde <b>${fmtCorto(fecha)}</b></span>` : ""}
+      ${fecha ? `<span class="fecha">${fmtCorto(fecha)}</span><span class="prep">· prep. ${fmtCorto(prep)}</span>` : `<span class="nom">${m.nombre}</span>`}
+      ${usados ? `<span class="tag ${usados >= DATOS.config.intentosAvisoDesde ? "rojo" : ""}" title="Finales desaprobados de ${DATOS.config.intentosMaximo} posibles">${usados}/${DATOS.config.intentosMaximo}</span>` : ""}
+      <span class="sep"></span>
       <button class="pinbtn ${fija ? "on" : ""}" title="Fijado: va al export y el motor lo respeta">📌</button>
-    </div>
-    ${prep ? `<span class="extra">preparar desde <b>${fmtCorto(prep)}</b> (~${m.horas} h)</span>` : `<span class="nom">${m.nombre}</span>`}
-    <span class="intentos">intentos <button data-d="-1">−</button><b>${usados}</b><button data-d="1">+</button> de ${DATOS.config.intentosMaximo}</span>`;
-  div.querySelector(".pinbtn").onclick = ev => { ev.stopPropagation(); toggleFija("f:" + c); };
-  div.querySelectorAll(".intentos button").forEach(b => b.onclick = ev => {
-    ev.stopPropagation();
-    setIntentos(c, usados + parseInt(b.dataset.d));
-  });
+    </div>`,
+    `Final de ${m.nombre}` + (fecha ? `: rinde el ${fmt(fecha)}, preparar desde el ${fmt(prep)} (~${m.horas} h)` : ` (~${m.horas} h de preparación)`));
+  div.querySelector(".pinbtn").onclick = () => toggleFija("f:" + c);
   return div;
 }
 
 function tarjetaCursandoActual(c) {
   const m = mat(c);
+  const avisos = avisosDe(c, "c");
   const div = document.createElement("div");
-  div.className = "tarjeta t-cursada fija-actual bloqueada-drag";
-  div.title = `${m.nombre}: la estás cursando ahora (dato de estado.json, no se mueve desde acá)`;
+  div.className = `tarjeta t-cursada fija-actual bloqueada-drag ${nivelDe(avisos)}`;
+  div.dataset.codigo = c;
+  div.title = avisos.map(e => e.msg).join("\n") || `${m.nombre}: la estás cursando (dato de estado.json, no se mueve desde acá)`;
   div.innerHTML = `
-    <div class="fila1"><span class="cod">${c}</span><span class="tag">cursando 🔒</span>
+    <div class="fila1"><span class="cod">${c}</span><span class="tag">cursando 🔒</span><span class="sep"></span>
       <button class="promobtn ${esPromo(c) ? "on" : ""}" title="Asumir promoción por parciales (sin final)">✨</button>
     </div>
     <span class="nom">${m.nombre}</span>`;
@@ -531,8 +701,8 @@ function tarjetaCursandoActual(c) {
 }
 
 function renderPool() {
-  const zc = document.querySelector('.pool .zona[data-tipo="cursada"]');
-  const zf = document.querySelector('.pool .zona[data-tipo="final"]');
+  const zc = document.querySelector('.poolzona[data-tipo="cursada"] .lista');
+  const zf = document.querySelector('.poolzona[data-tipo="final"] .lista');
   zc.innerHTML = ""; zf.innerHTML = "";
   let nc = 0, nf = 0;
   for (const m of DATOS.materias) {
@@ -540,123 +710,148 @@ function renderPool() {
     if (necesitaCursada(c) && !S.cursadas[c]) { zc.appendChild(tarjetaCursada(c)); nc++; }
     if (necesitaFinal(c) && !S.finales[c]) { zf.appendChild(tarjetaFinal(c)); nf++; }
   }
-  if (!nc) zc.innerHTML = '<span class="vacia">todo ubicado — arrastrá acá para sacar algo del plan</span>';
-  if (!nf) zf.innerHTML = '<span class="vacia">todo ubicado — arrastrá acá para sacar algo del plan</span>';
+  if (!nc) zc.innerHTML = '<span class="vacia">todas ubicadas</span>';
+  if (!nf) zf.innerHTML = '<span class="vacia">todos ubicados</span>';
   $("#cntCursadas").textContent = nc ? `(${nc})` : "";
   $("#cntFinales").textContent = nf ? `(${nf})` : "";
 }
 
-function renderTimeline() {
-  const cont = $("#timeline");
-  cont.innerHTML = "";
-  const bloques = [];
-  cuatris.forEach(q => bloques.push({ tipo: "cuatri", fecha: q.inicio, q }));
-  DATOS.mesas.forEach(m => bloques.push({ tipo: "mesa", fecha: m.desde, m }));
-  bloques.sort((a, b) => a.fecha < b.fecha ? -1 : 1);
+function columnaOcupada(q) {
+  if (q.actual) return true;
+  for (const c of Object.keys(S.cursadas))
+    if (necesitaCursada(c) && (S.cursadas[c] === q.clave || continuaEn(c, q))) return true;
+  for (const [c, clave] of Object.entries(S.finales))
+    if (necesitaFinal(c) && mesas[clave] && mesas[clave].cuatrimestre === q.clave) return true;
+  return false;
+}
 
-  let anio = null;
-  for (const b of bloques) {
-    const y = b.fecha.slice(0, 4);
-    if (y !== anio) {
-      anio = y;
-      const sep = document.createElement("div");
-      sep.className = "anio-sep"; sep.textContent = y;
-      cont.appendChild(sep);
-    }
-    cont.appendChild(b.tipo === "cuatri" ? bloqueCuatri(b.q) : bloqueMesa(b.m));
+// Una columna por cuatrimestre: cabecera, banda de cursada y banda de finales. Se muestran
+// hasta la última columna con algo + una libre para poder correr cosas hacia adelante.
+function renderTablero() {
+  const cont = $("#tablero");
+  cont.innerHTML = "";
+  let ultimo = 0;
+  cuatris.forEach((q, i) => { if (columnaOcupada(q)) ultimo = i; });
+  for (const q of cuatris.slice(0, ultimo + 2)) {
+    cont.appendChild(cabecera(q));
+    cont.appendChild(celdaCursada(q));
+    cont.appendChild(celdaFinales(q));
   }
 }
 
-function bloqueCuatri(q) {
+function cabecera(q) {
   const div = document.createElement("div");
-  div.className = "bloque";
+  div.className = "col-cab" + (q.actual ? " actual" : "");
+  const estado = q.enCurso ? '<span class="tag hoy">en curso</span>'
+    : q.cerrada ? '<span class="tag hoy" title="La cursada ya cerró: quedan sus mesas de final">cerró</span>' : "";
+  div.innerHTML = `<span class="titulo">${q.etiqueta}</span><span class="fechas">${fmtCorto(q.inicio)} → ${fmtCorto(q.fin)}</span>${estado}`;
+  return div;
+}
+
+function celdaCursada(q) {
+  const div = document.createElement("div");
+  div.className = "col-cur soltable" + (q.abierta ? "" : " cerrada");
+  div.dataset.tipo = "cursada"; div.dataset.zona = q.clave;
   const carga = q._carga ?? 0;
-  const cupoMal = carga > S.maxMaterias;
-  div.innerHTML = `
-    <div class="cab">
-      <span class="titulo">🗓️ ${q.etiqueta}</span>
-      <span class="fechas">${fmtCorto(q.inicio)} → ${fmtCorto(q.fin)}</span>
-      ${q.enCurso ? '<span class="tag">en curso</span>' : ""}
-      <span class="tag ${cupoMal ? "cupo-mal" : ""}">${carga}/${S.maxMaterias}</span>
-    </div>`;
-  const zona = document.createElement("div");
-  zona.className = "zona"; zona.dataset.tipo = "cursada"; zona.dataset.zona = q.clave;
-  if (q.enCurso)
-    DATOS.materias.filter(m => m.estado === "cursando").forEach(m => zona.appendChild(tarjetaCursandoActual(m.codigo)));
-  for (const [c, clave] of Object.entries(S.cursadas)) {
-    if (clave === q.clave && necesitaCursada(c)) zona.appendChild(tarjetaCursada(c));
-    else {
-      const i = idxCuatri[clave];
-      if (i != null && mat(c).anual && cuatris[i + 1] && cuatris[i + 1].clave === q.clave && necesitaCursada(c)) {
-        const ghost = tarjetaCursada(c);
-        ghost.style.opacity = ".55"; ghost.draggable = false;
-        ghost.title = `${c} es anual: sigue de ${cuatris[i].etiqueta}`;
-        ghost.querySelector(".fila1").insertAdjacentHTML("beforeend", '<span class="tag">continúa</span>');
-        zona.appendChild(ghost);
-      }
+  div.innerHTML = `<div class="rot"><span>📚 Cursás</span>
+    <span class="tag ${carga > S.maxMaterias ? "cupo-mal" : ""}" title="Materias en el cuatrimestre / tope elegido">${carga}/${S.maxMaterias}</span></div>`;
+  const lista = document.createElement("div");
+  lista.className = "lista";
+  if (q.actual) cursandoAhora.forEach(c => lista.appendChild(tarjetaCursandoActual(c)));
+  for (const c of Object.keys(S.cursadas)) {
+    if (!necesitaCursada(c)) continue;
+    if (S.cursadas[c] === q.clave) lista.appendChild(tarjetaCursada(c));
+    else if (continuaEn(c, q)) {
+      const ghost = tarjetaCursada(c);
+      ghost.classList.add("fantasma"); ghost.draggable = false; ghost.onclick = null;
+      ghost.title = `${c} es anual: sigue desde ${cuatris[idxCuatri[S.cursadas[c]]].etiqueta}`;
+      ghost.querySelector(".sep").insertAdjacentHTML("beforebegin", '<span class="tag">continúa</span>');
+      ghost.querySelectorAll("button, .detalle").forEach(b => b.remove());
+      lista.appendChild(ghost);
     }
   }
-  if (!zona.children.length) zona.innerHTML = '<span class="vacia">soltá cursadas acá</span>';
-  div.appendChild(zona);
-  const parcialesAca = DATOS.parciales.filter(p => q.inicio <= p.fecha && p.fecha <= q.fin);
+  if (!lista.children.length) lista.innerHTML = `<span class="vacia">${q.abierta ? "soltá cursadas acá" : "sin cursadas"}</span>`;
+  div.appendChild(lista);
+  const parcialesAca = DATOS.parciales.filter(p => columnaDeFecha(p.fecha) === q.clave);
   if (parcialesAca.length)
     div.insertAdjacentHTML("beforeend",
-      `<div class="parciales">${parcialesAca.map(p => `<span class="parcial">📝 ${p.codigo} P${p.numero} · ${fmtCorto(p.fecha)}</span>`).join("")}</div>`);
+      `<div class="parciales">${parcialesAca.map(p => `<span class="parcial" title="${p.nombre}">📝 ${p.codigo} P${p.numero} · ${fmtCorto(p.fecha)}</span>`).join("")}</div>`);
   return div;
 }
 
-function bloqueMesa(m) {
+function rangoMesa(m) {
+  const rango = m.desde === m.hasta ? fmtCorto(m.desde) : `${fmtCorto(m.desde)} → ${fmtCorto(m.hasta)}`;
+  return (m.estimada ? "~" : "") + rango;
+}
+
+function celdaFinales(q) {
   const div = document.createElement("div");
-  div.className = "bloque mesa" + (m.especial ? " especial" : "");
-  div.innerHTML = `
-    <div class="cab">
-      <span class="titulo">🎓 Mesa ${m.id} ${m.clave.slice(-4)}</span>
-      <span class="fechas">${fmtCorto(m.desde)} → ${fmtCorto(m.hasta)} · ${m.llamados} llamado${m.llamados > 1 ? "s" : ""}</span>
-      ${m.especial ? '<span class="tag esp">especial</span>' : ""}
-      ${m.estimada ? '<span class="tag est" title="Fecha estimada por plantilla: confirmala cuando salga el calendario">est.</span>' : ""}
-    </div>`;
-  const zona = document.createElement("div");
-  zona.className = "zona"; zona.dataset.tipo = "final"; zona.dataset.zona = m.clave;
-  for (const [c, clave] of Object.entries(S.finales))
-    if (clave === m.clave && necesitaFinal(c)) zona.appendChild(tarjetaFinal(c));
-  if (!zona.children.length) zona.innerHTML = '<span class="vacia">soltá finales acá</span>';
-  div.appendChild(zona);
+  div.className = "col-fin";
+  const propias = DATOS.mesas.filter(m => m.cuatrimestre === q.clave);
+  const total = propias.reduce((n, m) => n + finalesEn(m.clave).length, 0);
+  div.innerHTML = `<div class="rot"><span>🎓 Rendís</span>
+    <span class="tag">${total} final${total === 1 ? "" : "es"}</span></div>`;
+  for (const m of propias) {
+    const codigos = finalesEn(m.clave);
+    if (m.especial && !UI.especiales && !codigos.length) continue;
+    div.appendChild(filaMesa(m, codigos));
+  }
+  if (!propias.length) div.insertAdjacentHTML("beforeend", '<span class="vacia">sin mesas en este tramo</span>');
   return div;
 }
+
+function filaMesa(m, codigos) {
+  const div = document.createElement("div");
+  div.className = "mesa soltable" + (m.especial ? " especial" : "") + (codigos.length ? "" : " vacia");
+  div.dataset.tipo = "final"; div.dataset.zona = m.clave;
+  const tip = `Mesa ${m.id}: ${m.llamados} llamado${m.llamados > 1 ? "s" : ""} (${m.fechas.map(fmtCorto).join(", ")})`
+    + (m.estimada ? " — fechas ESTIMADAS por plantilla: confirmalas cuando salga el calendario" : "")
+    + (m.especial ? " — mesa especial: aplican pocas materias" : "");
+  div.innerHTML = `<div class="mesa-cab" title="${tip}">
+      <b>${m.id}</b><span class="fechas">${rangoMesa(m)}${m.llamados > 1 ? ` · ×${m.llamados}` : ""}</span>
+      ${m.especial ? '<span class="tag esp">especial</span>' : ""}
+    </div>`;
+  const lista = document.createElement("div");
+  lista.className = "lista";
+  codigos.forEach(c => lista.appendChild(tarjetaFinal(c)));
+  div.appendChild(lista);
+  return div;
+}
+
+/* ---------------- relaciones al pasar el mouse ---------------- */
+let timerResaltado = null;
+function resaltar(c) {
+  const cc = correl[c] || { reg: [], apr: [] };
+  const pre = new Set([...cc.reg, ...cc.apr]);
+  const pos = destraba[c] || new Set();
+  document.querySelectorAll(".tarjeta").forEach(t => {
+    const x = t.dataset.codigo;
+    t.classList.toggle("rel-mismo", x === c);
+    t.classList.toggle("rel-pre", pre.has(x));
+    t.classList.toggle("rel-pos", pos.has(x));
+  });
+  document.body.classList.add("resaltando");
+}
+function limpiarResaltado() {
+  clearTimeout(timerResaltado);
+  document.body.classList.remove("resaltando");
+}
+document.addEventListener("mouseover", ev => {
+  const t = ev.target.closest?.(".tarjeta");
+  if (!t || arrastrando || t.contains(ev.relatedTarget)) return;
+  clearTimeout(timerResaltado);
+  timerResaltado = setTimeout(() => resaltar(t.dataset.codigo), 220);
+});
+document.addEventListener("mouseout", ev => {
+  const t = ev.target.closest?.(".tarjeta");
+  if (!t || t.contains(ev.relatedTarget)) return;
+  limpiarResaltado();
+});
 
 /* ---------------- interacciones ---------------- */
 let arrastrando = null;
 
-document.addEventListener("dragstart", ev => {
-  const t = ev.target.closest?.(".tarjeta");
-  if (!t || !t.draggable) return;
-  arrastrando = { codigo: t.dataset.codigo, tipo: t.dataset.tipo };
-  t.classList.add("arrastrando");
-  ev.dataTransfer.setData("text/plain", t.dataset.codigo);
-  ev.dataTransfer.effectAllowed = "move";
-});
-document.addEventListener("dragend", () => {
-  document.querySelectorAll(".arrastrando").forEach(e => e.classList.remove("arrastrando"));
-  document.querySelectorAll(".zona.sobre").forEach(e => e.classList.remove("sobre"));
-  arrastrando = null;
-});
-document.addEventListener("dragover", ev => {
-  const z = ev.target.closest?.(".zona");
-  if (!z || !arrastrando || z.dataset.tipo !== arrastrando.tipo) return;
-  ev.preventDefault();
-  ev.dataTransfer.dropEffect = "move";
-  z.classList.add("sobre");
-});
-document.addEventListener("dragleave", ev => {
-  const z = ev.target.closest?.(".zona");
-  if (z) z.classList.remove("sobre");
-});
-document.addEventListener("drop", ev => {
-  const z = ev.target.closest?.(".zona");
-  if (!z || !arrastrando || z.dataset.tipo !== arrastrando.tipo) return;
-  ev.preventDefault();
-  const { codigo, tipo } = arrastrando;
-  const destino = z.dataset.zona;
+function mover(codigo, tipo, destino) {
   const mapa = tipo === "cursada" ? S.cursadas : S.finales;
   const marca = (tipo === "cursada" ? "c:" : "f:") + codigo;
   if (destino === "pool") {
@@ -666,7 +861,48 @@ document.addEventListener("drop", ev => {
     mapa[codigo] = destino;
     if (!S.fijadas.includes(marca)) S.fijadas.push(marca);
   }
-  render();
+  cambio();
+}
+
+document.addEventListener("dragstart", ev => {
+  const t = ev.target.closest?.(".tarjeta");
+  if (!t || !t.draggable) return;
+  limpiarResaltado();
+  arrastrando = { codigo: t.dataset.codigo, tipo: t.dataset.tipo };
+  ev.dataTransfer.setData("text/plain", t.dataset.codigo);
+  ev.dataTransfer.effectAllowed = "move";
+  // Fuera del handler: tocar el layout acá adentro puede cancelar el arrastre.
+  setTimeout(() => {
+    if (!arrastrando) return; // el arrastre ya terminó
+    t.classList.add("arrastrando");
+    document.body.classList.add("drag-" + arrastrando.tipo);
+  }, 0);
+});
+document.addEventListener("dragend", () => {
+  document.querySelectorAll(".arrastrando").forEach(e => e.classList.remove("arrastrando"));
+  document.querySelectorAll(".soltable.sobre").forEach(e => e.classList.remove("sobre"));
+  document.body.classList.remove("drag-cursada", "drag-final");
+  arrastrando = null;
+});
+document.addEventListener("dragover", ev => {
+  const z = ev.target.closest?.(".soltable");
+  if (!z || !arrastrando || z.dataset.tipo !== arrastrando.tipo) return;
+  ev.preventDefault();
+  ev.dataTransfer.dropEffect = "move";
+  z.classList.add("sobre");
+});
+document.addEventListener("dragleave", ev => {
+  const z = ev.target.closest?.(".soltable");
+  if (z && !z.contains(ev.relatedTarget)) z.classList.remove("sobre");
+});
+document.addEventListener("drop", ev => {
+  const z = ev.target.closest?.(".soltable");
+  if (!z || !arrastrando || z.dataset.tipo !== arrastrando.tipo) return;
+  ev.preventDefault();
+  const { codigo, tipo } = arrastrando;
+  document.body.classList.remove("drag-cursada", "drag-final");
+  arrastrando = null;
+  mover(codigo, tipo, z.dataset.zona);
 });
 
 function togglePromo(c) {
@@ -676,22 +912,28 @@ function togglePromo(c) {
     delete S.finales[c];               // promocionar = no hay final que ubicar
     S.fijadas = S.fijadas.filter(f => f !== "f:" + c);
   }
-  render();
+  cambio();
 }
 function toggleFija(marca) {
   if (S.fijadas.includes(marca)) S.fijadas = S.fijadas.filter(f => f !== marca);
   else S.fijadas.push(marca);
-  render();
+  cambio();
 }
 function setIntentos(c, n) {
   n = Math.max(0, Math.min(DATOS.config.intentosMaximo, n));
   if (n === 0) delete S.intentos[c]; else S.intentos[c] = n;
-  render();
+  cambio();
 }
 
 /* ---------------- persistencia + export ---------------- */
+// localStorage puede no estar (modo privado, file:// restringido): el tablero funciona igual sin él.
+function leerLS(clave) { try { return localStorage.getItem(clave); } catch { return null; } }
+function escribirLS(clave, valor) { try { localStorage.setItem(clave, valor); } catch { /* sin almacenamiento */ } }
+function borrarLS(clave) { try { localStorage.removeItem(clave); } catch { /* sin almacenamiento */ } }
+
 function guardarBorrador() {
-  localStorage.setItem(CLAVE_LS, JSON.stringify({ ...S, ts: new Date().toISOString() }));
+  if (firmaDe(S) === firmaDe(estadoInicial())) { borrarLS(CLAVE_LS); return; }
+  escribirLS(CLAVE_LS, JSON.stringify({ ...S, base: BASE, ts: new Date().toISOString() }));
 }
 function planManual() {
   const fijas = k => Object.fromEntries(Object.entries(k.mapa).filter(([c]) => S.fijadas.includes(k.pref + c)));
@@ -721,17 +963,32 @@ $("#btnCopiar").onclick = async () => {
   ok.style.display = "inline";
   setTimeout(() => ok.style.display = "none", 1500);
 };
-$("#btnRestaurar").onclick = () => {
-  if (!confirm("¿Volver al plan sugerido por el motor? Se pierden los cambios de este tablero.")) return;
-  localStorage.removeItem(CLAVE_LS);
-  S = estadoInicial();
+function reemplazarEstado(nuevo, base) {
+  S = nuevo;
+  fechasMotor = base.fechas || {};
+  UI.abierta = null;
   $("#selMax").value = S.maxMaterias;
+  cambio();
+}
+$("#btnDeshacer").onclick = () => {
+  if (!confirm("¿Volver al plan generado por /carrera? Se pierden los cambios hechos en este tablero.")) return;
+  reemplazarEstado(estadoInicial(), PLAN_BASE);
+};
+$("#btnSoltar").onclick = () => {
+  if (!confirm("¿Soltar todo lo fijado (📌) y ver el plan que arma el motor solo? Las promociones e intentos se mantienen.")) return;
+  reemplazarEstado(estadoSugerido(), DATOS.sugerencia);
+};
+$("#statAvisos").onclick = () => { UI.avisos = !UI.avisos; render(); };
+$("#chkEspeciales").onchange = ev => {
+  UI.especiales = ev.target.checked;
+  escribirLS(CLAVE_UI, JSON.stringify({ especiales: UI.especiales }));
   render();
 };
 
 /* ---------------- arranque ---------------- */
 (function init() {
   S = estadoInicial();
+  fechasMotor = PLAN_BASE.fechas || {};
   const sel = $("#selMax");
   for (let n = 2; n <= 7; n++) {
     const o = document.createElement("option");
@@ -739,29 +996,38 @@ $("#btnRestaurar").onclick = () => {
     sel.appendChild(o);
   }
   sel.value = S.maxMaterias;
-  sel.onchange = () => { S.maxMaterias = parseInt(sel.value); render(); };
+  sel.onchange = () => { S.maxMaterias = parseInt(sel.value); cambio(); };
 
-  const crudo = localStorage.getItem(CLAVE_LS);
+  try { UI.especiales = !!JSON.parse(leerLS(CLAVE_UI) || "{}").especiales; } catch { /* preferencia ilegible */ }
+  $("#chkEspeciales").checked = UI.especiales;
+  borrarLS("utnboost-tablero-v2"); // borrador del tablero anterior: otro formato
+
+  // Borrador: solo se ofrece si es de ESTE plan generado y de verdad cambia algo.
+  const crudo = leerLS(CLAVE_LS);
   if (crudo) {
     try {
-      const borrador = JSON.parse(crudo);
-      $("#fechaBorrador").textContent = new Date(borrador.ts).toLocaleString("es-AR");
-      $("#bannerBorrador").style.display = "flex";
-      $("#btnUsarBorrador").onclick = () => {
-        S = {
-          cursadas: borrador.cursadas || {}, finales: borrador.finales || {},
-          promociones: borrador.promociones || [], intentos: borrador.intentos || {},
-          fijadas: borrador.fijadas || [], maxMaterias: borrador.maxMaterias || DATOS.config.maxMaterias,
+      const b = JSON.parse(crudo);
+      const delBorrador = {
+        cursadas: b.cursadas || {}, finales: b.finales || {},
+        promociones: b.promociones || [], intentos: b.intentos || {},
+        fijadas: b.fijadas || [], maxMaterias: b.maxMaterias || DATOS.config.maxMaterias,
+      };
+      if (b.base !== BASE || firmaDe(delBorrador) === firmaDe(S)) borrarLS(CLAVE_LS);
+      else {
+        $("#fechaBorrador").textContent = new Date(b.ts).toLocaleString("es-AR");
+        $("#bannerBorrador").style.display = "flex";
+        $("#btnUsarBorrador").onclick = () => {
+          S = delBorrador;
+          sel.value = S.maxMaterias;
+          $("#bannerBorrador").style.display = "none";
+          render();
         };
-        sel.value = S.maxMaterias;
-        $("#bannerBorrador").style.display = "none";
-        render();
-      };
-      $("#btnDescartarBorrador").onclick = () => {
-        localStorage.removeItem(CLAVE_LS);
-        $("#bannerBorrador").style.display = "none";
-      };
-    } catch { localStorage.removeItem(CLAVE_LS); }
+        $("#btnDescartarBorrador").onclick = () => {
+          borrarLS(CLAVE_LS);
+          $("#bannerBorrador").style.display = "none";
+        };
+      }
+    } catch { borrarLS(CLAVE_LS); }
   }
   render();
 })();

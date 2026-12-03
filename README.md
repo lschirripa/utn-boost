@@ -200,13 +200,15 @@ correlativas del plan, el calendario del cuatrimestre y tus objetivos) y corrés
 
 Y obtenés `carrera/plan-carrera.md` + exports con:
 
-- **El tablero arrastrable** (`exports/tablero.html`) — la estrella: un board
-  con todos los cuatrimestres y todas las mesas de finales de acá a tu
-  graduación (las 8 mesas reales del año: feb/mar, abril esp., mayo, julio 1º y
-  2º, septiembre, octubre esp., diciembre). La sugerencia del motor ya viene
-  puesta; vos arrastrás cursadas entre cuatrimestres y finales entre mesas, y
-  el tablero valida en vivo: correlativas (con el motivo exacto), cupos,
-  promociones ✨, intentos de final. Lo que acomodás se exporta como
+- **El tablero arrastrable** (`exports/tablero.html`) — la estrella: una
+  columna por cuatrimestre de acá a tu graduación, con lo que cursás arriba y
+  las mesas de final de ese tramo abajo (las 8 mesas reales del año: feb/mar,
+  abril esp., mayo, julio 1º y 2º, septiembre, octubre esp., diciembre), todo
+  en una pantalla. Abre con el plan vigente; vos arrastrás cursadas entre
+  columnas y finales entre mesas, y el tablero valida en vivo: correlativas
+  (con el motivo exacto), cupos, promociones ✨, intentos de final. Al pasar el
+  mouse resalta qué necesita y qué destraba cada materia. Lo que acomodás se
+  exporta como
   `plan-manual.json` → lo guardás en `carrera/datos/` → `/carrera`, y el motor
   respeta tus decisiones y completa el resto.
 - **Plan de finales por mesa:** qué rendir en cada llamado y desde qué fecha

@@ -202,7 +202,7 @@ class TestTablero(CasoConDatos):
         cls.payload = construir_payload(cls.resultado)
 
     def test_payload_completo(self):
-        claves = {"meta", "config", "materias", "correlativas", "cuatrimestres", "mesas", "parciales", "sugerencia", "pins"}
+        claves = {"meta", "config", "materias", "correlativas", "cuatrimestres", "mesas", "parciales", "plan", "sugerencia", "pins"}
         self.assertTrue(claves.issubset(self.payload))
         self.assertEqual(len(self.payload["materias"]), 41)
 
@@ -229,6 +229,52 @@ class TestTablero(CasoConDatos):
     def test_payload_es_json_serializable(self):
         texto = json.dumps(self.payload, ensure_ascii=False)
         self.assertIn("sep-2026", texto)
+
+    def test_cada_mesa_cuelga_de_una_columna(self):
+        """El tablero dibuja una columna por cuatrimestre: cada mesa va en la del
+        último cuatrimestre que ya arrancó (feb/mar cuelga del 2C anterior)."""
+        columnas = {c["clave"] for c in self.payload["cuatrimestres"]}
+        por_clave = {m["clave"]: m for m in self.payload["mesas"]}
+        for mesa in por_clave.values():
+            self.assertIn(mesa["cuatrimestre"], columnas)
+        for clave in ("sep-2026", "oct-2026", "dic-2026", "feb-mar-2027"):
+            self.assertEqual(por_clave[clave]["cuatrimestre"], "2C-2026")
+        for clave in ("abril-2027", "mayo-2027", "jul-1-2027", "jul-2-2027"):
+            self.assertEqual(por_clave[clave]["cuatrimestre"], "1C-2027")
+        self.assertEqual(por_clave["sep-2027"]["cuatrimestre"], "2C-2027")
+
+    def test_la_columna_actual_es_la_primera(self):
+        primera, *resto = self.payload["cuatrimestres"]
+        self.assertEqual(primera["clave"], "2C-2026")
+        self.assertTrue(primera["actual"])
+        self.assertTrue(primera["enCurso"])
+        self.assertFalse(primera["cerrada"])
+        self.assertFalse(any(c["actual"] for c in resto))
+
+    def test_horizonte_un_anio_despues_de_la_graduacion(self):
+        """Antes ofrecía 4 años fijos: columnas y mesas vacías hasta 2030."""
+        graduacion = self.resultado.proyeccion.graduacion
+        self.assertIsNotNone(graduacion)
+        self.assertEqual(self.payload["cuatrimestres"][-1]["clave"], f"2C-{graduacion.year + 1}")
+        self.assertTrue(all(m["desde"][:4] <= str(graduacion.year + 1) for m in self.payload["mesas"]))
+
+    def test_abre_con_el_plan_oficial_no_con_la_sugerencia(self):
+        """Con pins, el tablero arranca con lo mismo que dice plan-carrera.md."""
+        datos = con_plan_manual(self.datos, finales={"SySL": "feb-mar-2027"}, cursadas={"Sim": "2C-2027"})
+        resultado = correr(datos)
+        payload = construir_payload(resultado)
+        self.assertEqual(payload["plan"]["finales"]["SySL"], "feb-mar-2027")
+        self.assertEqual(payload["plan"]["cursadas"]["Sim"], "2C-2027")
+        oficiales = {}
+        for final in resultado.proyeccion.finales:
+            oficiales.setdefault(final.codigo, final.fecha.isoformat())
+        self.assertEqual(payload["plan"]["fechas"], oficiales)
+        self.assertEqual(set(payload["sugerencia"]), {"cursadas", "finales", "fechas"})
+
+    def test_plantilla_en_columnas(self):
+        html = a_tablero_html(self.resultado)
+        self.assertIn('id="tablero"', html)
+        self.assertIn("m.cuatrimestre === q.clave", html)
 
 
 class TestDeterminismoConPins(CasoConDatos):

@@ -5,6 +5,10 @@ donde se arrastran cursadas a cuatrimestres y finales a mesas. El tablero
 valida en vivo correlativas, cupos, promociones e intentos, y exporta
 `plan-manual.json` para que el motor respete lo fijado en la próxima corrida.
 
+Se dibuja como UNA COLUMNA POR CUATRIMESTRE: arriba lo que se cursa, abajo las
+mesas de final que caen entre ese cuatrimestre y el siguiente. Por eso cada
+mesa viaja con el cuatrimestre al que pertenece (`mesas[].cuatrimestre`).
+
 La plantilla vive en `plantilla_tablero.html` (mismo directorio); acá solo se
 arma el payload de datos y se inyecta. Toda la información sale del motor:
 el JS del tablero re-valida las mismas reglas para dar feedback inmediato,
@@ -20,7 +24,7 @@ from pathlib import Path
 from .modelo import Cuatrimestre, DatosCarrera
 from .proyeccion import Proyeccion, proyectar
 from .reglas import (
-    cuatrimestre_de,
+    cuatrimestre_de_cursada,
     fin_cuatrimestre,
     horas_esfuerzo,
     inicio_cuatrimestre,
@@ -32,13 +36,32 @@ from .salidas import Resultado
 PLANTILLA = Path(__file__).parent / "plantilla_tablero.html"
 
 
-def _horizonte(datos: DatosCarrera, sugerencia: Proyeccion) -> date:
-    """Hasta cuándo mostrar cuatrimestres y mesas en el tablero."""
-    hoy = datos.calendario.hoy
-    tope = date(hoy.year + 4, 12, 31)
-    if sugerencia.graduacion:
-        tope = max(tope, date(sugerencia.graduacion.year + 1, 12, 31))
-    return tope
+def _horizonte(datos: DatosCarrera, *proyecciones: Proyeccion) -> date:
+    """Hasta cuándo ofrecer cuatrimestres y mesas en el tablero.
+
+    Un año más allá de la graduación más tardía (para poder correr cosas hacia
+    adelante); si ninguna proyección termina la carrera, cuatro años desde hoy.
+    El tablero igual esconde las columnas vacías del final.
+    """
+    graduaciones = [p.graduacion for p in proyecciones if p.graduacion]
+    if graduaciones:
+        return date(max(graduaciones).year + 1, 12, 31)
+    return date(datos.calendario.hoy.year + 4, 12, 31)
+
+
+def _ubicaciones(proyeccion: Proyeccion) -> dict[str, dict[str, str]]:
+    """De una proyección, dónde quedó cada cursada (cuatrimestre) y cada final (mesa)."""
+    cursadas: dict[str, str] = {}
+    finales: dict[str, str] = {}
+    fechas: dict[str, str] = {}  # llamado exacto: el tablero reparte los llamados igual
+    for periodo in proyeccion.periodos:
+        for codigo in periodo.nuevas:
+            cursadas.setdefault(codigo, periodo.cuatrimestre.clave)
+        for final in periodo.finales:
+            if final.codigo not in finales:
+                finales[final.codigo] = final.ventana_clave
+                fechas[final.codigo] = final.fecha.isoformat()
+    return {"cursadas": cursadas, "finales": finales, "fechas": fechas}
 
 
 def construir_payload(resultado: Resultado) -> dict:
@@ -47,12 +70,16 @@ def construir_payload(resultado: Resultado) -> dict:
     config = datos.config
     hoy = datos.calendario.hoy
 
-    # La sugerencia es el plan del motor SIN pins: es el estado "restaurar".
+    # El tablero abre con el plan OFICIAL (el del motor respetando los pins: lo
+    # mismo que dice plan-carrera.md). La sugerencia es el plan SIN pins: el
+    # estado al que se vuelve con "Soltar pins".
     sugerencia = proyectar(datos, resultado.grafo, usar_pins=False)
-    tope_fecha = _horizonte(datos, sugerencia)
+    tope_fecha = _horizonte(datos, sugerencia, resultado.proyeccion)
 
     # -- cuatrimestres del horizonte --------------------------------------
-    actual, _ = cuatrimestre_de(hoy, config)
+    # Arranca en el cuatrimestre de lo que figura `cursando`: en el hueco entre
+    # cuatrimestres es el que ACABA de cerrar (sus finales todavía se rinden).
+    actual = cuatrimestre_de_cursada(hoy, config)
     cuatrimestres = []
     cursor: Cuatrimestre = actual
     while inicio_cuatrimestre(cursor, config) <= tope_fecha:
@@ -67,26 +94,43 @@ def construir_payload(resultado: Resultado) -> dict:
                 "fin": fin.isoformat(),
                 "abierta": inicio >= hoy,
                 "enCurso": inicio <= hoy <= fin,
+                "cerrada": fin < hoy,
+                "actual": cursor == actual,
             }
         )
         cursor = cursor.siguiente()
 
+    def columna_de(desde: date) -> str:
+        """Cuatrimestre (columna) al que pertenece una mesa que abre en `desde`:
+        el último que ya arrancó para esa fecha. Así feb/mar cuelga del 2C anterior."""
+        clave = cuatrimestres[0]["clave"]
+        for cuatri in cuatrimestres:
+            if cuatri["inicio"] <= desde.isoformat():
+                clave = cuatri["clave"]
+        return clave
+
     # -- mesas (declaradas + estimadas) -----------------------------------
-    mesas = [
-        {
-            "clave": v.clave,
-            "id": v.id,
-            "desde": v.desde.isoformat(),
-            "hasta": v.hasta.isoformat(),
-            "llamados": v.llamados,
-            "especial": v.especial,
-            "estimada": v.estimada,
-            "candidatas": list(v.candidatas),
-            "fechas": [f.isoformat() for f in v.fechas_de_llamados()],
-        }
-        for v in ventanas_efectivas(datos.calendario, config, tope_fecha)
-        if v.hasta >= hoy
-    ]
+    # Solo llamados que todavía se pueden rendir: una mesa abierta cuyos llamados
+    # ya pasaron no se ofrece (el motor tampoco le asigna nada).
+    mesas = []
+    for v in ventanas_efectivas(datos.calendario, config, tope_fecha):
+        fechas = [f for f in v.fechas_de_llamados() if f >= hoy]
+        if not fechas:
+            continue
+        mesas.append(
+            {
+                "clave": v.clave,
+                "id": v.id,
+                "desde": v.desde.isoformat(),
+                "hasta": v.hasta.isoformat(),
+                "llamados": len(fechas),
+                "especial": v.especial,
+                "estimada": v.estimada,
+                "candidatas": list(v.candidatas),
+                "fechas": [f.isoformat() for f in fechas],
+                "cuatrimestre": columna_de(v.desde),
+            }
+        )
 
     # -- materias ---------------------------------------------------------
     cierre_actual = fin_cuatrimestre(actual, config).isoformat()
@@ -113,15 +157,6 @@ def construir_payload(resultado: Resultado) -> dict:
                 "cierreActual": cierre_actual if m.estado == "cursando" else None,
             }
         )
-
-    # -- sugerencia del motor ---------------------------------------------
-    sugerencia_cursadas: dict[str, str] = {}
-    sugerencia_finales: dict[str, str] = {}
-    for periodo in sugerencia.periodos:
-        for codigo in periodo.nuevas:
-            sugerencia_cursadas.setdefault(codigo, periodo.cuatrimestre.clave)
-        for final in periodo.finales:
-            sugerencia_finales.setdefault(final.codigo, final.ventana_clave)
 
     return {
         "meta": {
@@ -153,7 +188,8 @@ def construir_payload(resultado: Resultado) -> dict:
             {"codigo": p.codigo, "nombre": p.nombre, "numero": p.numero, "fecha": p.fecha.isoformat()}
             for p in datos.calendario.parciales
         ],
-        "sugerencia": {"cursadas": sugerencia_cursadas, "finales": sugerencia_finales},
+        "plan": _ubicaciones(resultado.proyeccion),
+        "sugerencia": _ubicaciones(sugerencia),
         "pins": None if datos.plan_manual.vacio else datos.plan_manual.a_dict(),
     }
 

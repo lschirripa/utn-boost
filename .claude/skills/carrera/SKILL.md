@@ -83,10 +83,12 @@ Invocación: `/carrera [subcomando] [texto libre]`
 
 5. **Ofrecer el tablero cuando toque.** Si el usuario quiere decidir/mover cosas
    ("¿y si rindo X en diciembre?", "quiero acomodar el plan"), en vez de
-   iterar JSONs a mano: mandale `carrera/exports/tablero.html` (SendUserFile,
-   display render) y explicá el circuito en una línea — arrastrar → Exportar →
-   guardar como `carrera/datos/plan-manual.json` → `/carrera`. El tablero ya
-   trae la sugerencia del motor puesta.
+   iterar JSONs a mano: pasale el link a `carrera/exports/tablero.html` y el
+   comando `open carrera/exports/tablero.html` (hay que abrirlo en el navegador:
+   la vista previa de la app no ejecuta el JS del tablero) y explicá el circuito
+   en una línea — arrastrar → Exportar → guardar como
+   `carrera/datos/plan-manual.json` → `/carrera`. El tablero abre con el plan
+   vigente: una columna por cuatrimestre, cursada arriba y mesas de final abajo.
 
 6. **Tender el puente con las materias.** Si un final planificado tiene `slug`
    (carpeta en `materias/`), recordar el circuito: `/estrategia` → `/plan` en esa
