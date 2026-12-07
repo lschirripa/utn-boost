@@ -12,6 +12,7 @@ body {
   line-height: 1.65; max-width: 820px; margin: 2.5rem auto; padding: 0 1.25rem;
   color: #1a1a1a; background: #fff;
 }
+img { max-width: 100%; height: auto; }
 h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
 h1 { border-bottom: 2px solid currentColor; padding-bottom: .3rem; }
 h2 { border-bottom: 1px solid #ddd; padding-bottom: .25rem; }
@@ -47,6 +48,7 @@ tbody tr:nth-child(even) { background: #f8f9fa; }
   th { background: #ececec; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   tbody tr:nth-child(even) { background: #f5f5f5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
 </style>
 </head>
 <body>
@@ -200,7 +202,7 @@ en la columna "qué entrena" está lo que tenés que decidir **antes** de escrib
 | C | `2026-02-10 P2` | **Directo por una gráfica con $y$ despejada**, $y=g(x,z)$ | La normal $(-g_x,\,1,\,-g_z)$ y su signo; el dominio en $(x,z)$ | `2026-02-10_resuelto-sylvina.pdf` y `2026-02-10_resuelto-fotos/` |
 | D | `2025-02-11 P2` | Gauss con tapa **obligado**: el campo sólo se conoce sobre la tapa | Leer "solenoidal" como $\operatorname{div}=0$ y darse cuenta de que el dato en $z=0$ es la tapa | `2025-02-11_resuelto.pdf` |
 | E | `2024-03-05 P3` | **Plantear** (sin calcular) por Gauss sobre un poliedro | Límites de una integral triple; por qué Gauss ahorra 5 caras | `2024-03-05_resuelto.pdf` |
-| F | `2024-07-30 P3` | **Flujo de un rotor** = circulación por el borde (Stokes al revés) | Reconocer que "flujo de $\operatorname{rot}F$" no es un flujo: es Stokes; cerrar el borde con un segmento | manuscrita en `2024-07-30_Final.pdf` |
+| F | `2024-07-23 P3` | **Flujo de un rotor** = circulación por el borde (Stokes al revés) | Reconocer que "flujo de $\operatorname{rot}F$" no es un flujo: es Stokes; cerrar el borde con un segmento | manuscrita en `2024-07-30_Final.pdf` |
 
 Orden sugerido si no llegás a los seis: **D → C → B → A → F → E** (E sólo el planteo, 10 min).
 
@@ -225,7 +227,7 @@ e indicar el versor normal utilizado.
 $\varphi=2x^2-4yz^2$, a través de la frontera de $W:\ 2x+y\le4,\ x+z\le2$, en el primer
 octante.
 
-**F · `2024-07-30 P3`.** Sea $F=(yz+2,\ g(x,y,z),\ z)$ con $g\in C^2(\mathbb{R}^3)$. Se sabe que
+**F · `2024-07-23 P3`.** Sea $F=(yz+2,\ g(x,y,z),\ z)$ con $g\in C^2(\mathbb{R}^3)$. Se sabe que
 la circulación de $F$ a lo largo de $r(t)=(\cos t,\ \operatorname{sen}t,\ \operatorname{sen}t)$,
 $t\in[0,\pi]$, es 1. Calcular el flujo de $\operatorname{rot}F$ a través de la porción del plano
 $y=z$ con $x^2+y^2\le1$, $y\ge0$, con normal de componente $z$ positiva.
@@ -311,7 +313,7 @@ $$\Phi=\int_{0}^{2}\int_{0}^{4-2x}\int_{0}^{2-x}(4-8y)\,dz\,dy\,dx$$
 5. Si querés el valor: $\int_0^2(2-x)\left[4(4-2x)-4(4-2x)^2\right]dx$; con $u=4-2x$ queda
    $\int_0^4(u^2-u^3)\,du=\tfrac{64}{3}-64=-\tfrac{128}{3}$.
 
-### F · `2024-07-30 P3` → $5$
+### F · `2024-07-23 P3` → $5$
 
 1. **No es un flujo, es Stokes.** "Flujo de $\operatorname{rot}F$ por una superficie" es
    exactamente el lado derecho de Stokes: $\iint_S\operatorname{rot}F\cdot\hat n\,dS=\oint_{\partial S}F\cdot ds$.
@@ -349,6 +351,7 @@ _Generado el 2026-09-26 · fuentes: `examenes/INDICE.md`, `estrategia.md` §4, `
       katexOptions: { throwOnError: false },
     });
   document.getElementById("content").innerHTML = md.render(source);
+
 </script>
 </body>
 </html>

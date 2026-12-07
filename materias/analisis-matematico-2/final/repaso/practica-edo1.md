@@ -81,7 +81,7 @@ Sea $y_p$ la solución de $y'=2x$ con $y(1)=4$. Sabiendo que $\nabla F(1,0)=(1,-
 
 ### K · Hallar $h$ por Green — `2026-02-24 P2`
 
-Sea $f(x,y)=\left(y\,h(x),\;h'(x)+2h(x)\right)$ con $f(0,1)=(2,2)$. Determiná $h(x)$ para que la circulación de $f$ en sentido positivo por la frontera de cualquier región $D$ sea $4\cdot\text{área}(D)$.
+Sea $f(x,y)=\left(y\,h'(x),\;h'(x)+2h(x)\right)$ con $f(0,1)=(2,2)$. Determiná $h(x)$ para que la circulación de $f$ en sentido positivo por la frontera de cualquier región $D$ sea $4\cdot\text{área}(D)$.
 
 ### L · Línea equipotencial — `2025-12-09 T2b`
 
@@ -105,7 +105,7 @@ $$\boxed{\;y=x^2\;}$$
 
 ### B · `2026-02-24 T1b`
 
-**Falso.** Si $y=x^2+3x$, entonces $y'=2x+3$ y $x\,y'-y=2x^2+3x-x^2-3x=x^2\ne x^3$. No es solución (sí pasa por $(1,3)$, pero eso no alcanza). Para saber cuál es: $y'-\frac{y}{x}=x^2$, $\mu=1/x$, $(y/x)'=x$, $y=\frac{x^3}{2}+Cx$; con $(1,3)$, $C=\frac52$.
+**Falso.** Si $y=x^2+3x$, entonces $y'=2x+3$ y $x\,y'-y=2x^2+3x-x^2-3x=x^2\ne x^3$. No es solución (y tampoco pasa por $(1,3)$: $y(1)=4$). Para saber cuál es: $y'-\frac{y}{x}=x^2$, $\mu=1/x$, $(y/x)'=x$, $y=\frac{x^3}{2}+Cx$; con $(1,3)$, $C=\frac52$.
 
 $$\boxed{\;\text{Falso: la solución por }(1,3)\text{ es }y=\tfrac{x^3}{2}+\tfrac{5}{2}x\;}$$
 
@@ -189,15 +189,19 @@ $$\boxed{\;G\approx2{,}06\;}$$
 
 ### K · `2026-02-24 P2`
 
-Circulación $=4\cdot$área para toda $D$ ⇔ $Q_x-P_y\equiv4$: $h''(x)+2h'(x)-h(x)=4$. Es de 2º orden con $r^2+2r-1=0$, $r=-1\pm\sqrt2$, y particular $h_p=-4$:
+Circulación $=4\cdot$área para toda $D$ ⇔ $Q_x-P_y\equiv4$. Con $P=y\,h'(x)$ y $Q=h'(x)+2h(x)$: $Q_x-P_y=h''+2h'-h'$, o sea
 
-$$h(x)=-4+Ae^{(-1+\sqrt2)x}+Be^{(-1-\sqrt2)x}.$$
+$$h''(x)+h'(x)=4.$$
 
-Datos: $P(0,1)=h(0)=2\Rightarrow A+B=6$; $Q(0,1)=h'(0)+2h(0)=2\Rightarrow h'(0)=-2$, y $h'(0)=-(A+B)+\sqrt2(A-B)=-6+\sqrt2(A-B)=-2\Rightarrow A-B=2\sqrt2$.
+Es de 2º orden con $r^2+r=0$, $r=0$ y $r=-1$. Como $r=0$ es raíz, la particular lleva una $x$: $h_p=4x$.
 
-$$\boxed{\;h(x)=-4+(3+\sqrt2)\,e^{(\sqrt2-1)x}+(3-\sqrt2)\,e^{-(\sqrt2+1)x}\;}$$
+$$h(x)=A+Be^{-x}+4x.$$
 
-Los números son feos porque el enunciado viene de un escaneo y puede tener un detalle distinto. Lo que vale de este ejercicio es el **método**: condición → $Q_x-P_y\equiv k$ → EDO en $h$ → constantes con $f(0,1)$. Si en el examen te queda algo así, seguí igual; no es señal de error.
+Datos: $P(0,1)=h'(0)=2\Rightarrow -B+4=2\Rightarrow B=2$; $Q(0,1)=h'(0)+2h(0)=2\Rightarrow h(0)=0\Rightarrow A=-2$.
+
+$$\boxed{\;h(x)=4x-2+2e^{-x}\;}$$
+
+Control: $h'=4-2e^{-x}$, $h''=2e^{-x}$, $h''+h'=4$ ✓. _(Corregido el 2026-12-07: la versión anterior usaba $P=y\,h(x)$, una mala transcripción del enunciado que daba raíces $-1\pm\sqrt2$.)_
 
 ### L · `2025-12-09 T2b`
 

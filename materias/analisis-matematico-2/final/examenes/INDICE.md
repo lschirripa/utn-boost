@@ -58,7 +58,7 @@ límites sin calcular).
 - **T1a)** V/F: la circulación de `f = (y² − g(y−x), y² + g(y−x))`, `g ∈ C¹`, por la frontera de `D: x ≥ y² , x ≤ 2 − y²` recorrida en sentido negativo, es `3√2`. → #Circulacion #Green #VoF
 - **T1b)** V/F: `2z² + xyz − xy² − x³ = 0` define `z = f(x,y)` cerca de `(−12, 12√3, 24√3)`; con `Hf = ((√3/2, 0), (0, √3/2))`, `f` alcanza extremo local en `(x₀,y₀)`. → #DerivacionImplicita #Extremos #VoF
 - **T2a)** Demostrar que si `φ: S ⊆ R³ → R` es `C¹(S)`, entonces `∫_C ∇φ·ds = φ(Q) − φ(P)`. → #Conservativo #Demostracion
-- **T2b)** ¿Admite plano tangente en el origen `g(x,y) = xy/√(x²+y²)` (0 en el origen)? → #Diferenciabilidad #PlanoTangente
+- **T2b)** ¿Admite plano tangente en el origen `g(x,y) = x|y|/√(x²+y²)` (0 en el origen; «≈»: el valor absoluto se lee en la hoja resuelta)? → #Diferenciabilidad #PlanoTangente
 - **P1)** Área del trozo de superficie `z = √(x²+y²)` con `x² + y² ≤ 4y`. → #AreaSuperficie
 - **P2)** Líneas de campo de `F(x,y) = (x − y, x + y)`; hallar la que pasa por `(1,−1)`. → #LineasCampo #EDOPrimerOrden
 - **P3)** Plantear (sin calcular) el flujo de `∇φ`, `φ = 2x² − 4yz²`, por la frontera de `W: 2x + y ≤ 4 , x + z ≤ 2 , 1er octante`. → #Flujo #Divergencia #PlantearIntegral
@@ -123,7 +123,7 @@ límites sin calcular).
 - **T1b)** V/F: `z = f(x,y)` definida por `zx + ln(z+y) = 0` verifica `z'_x = z(y+z) z'_y`. → #DerivacionImplicita #VoF
 - **T2a)** Definir campo de gradiente. **Demostrar** la independencia de la trayectoria en las integrales de línea. → #Conservativo #Demostracion
 - **T2b)** Comprobar que `∮_C (x f(x²+y²) i + y f(x²+y²) j)·dr = 0` para `C` plana cerrada suave orientada positivamente. → #Circulacion #Conservativo
-- **P1)** Plantear el flujo saliente de `f ∈ C¹(R³)` por la frontera de `H: 0 ≤ z ≤ √(x²+y²)`, `x²+y² ≤ 4`, `x²+y²−2y ≤ 0`, `x ≥ 0`, `y ≥ 0`, con `Df` dada. → #Flujo #Divergencia #PlantearIntegral
+- **P1)** Plantear el flujo saliente de `f ∈ C¹(R³)` por la frontera de `H: 0 ≤ z ≤ √(x²+y²)`, `x²+y² ≤ 4`, `x²+y²−2y ≤ 0`, `x ≥ 0`, `y ≥ 0`, sabiendo que `Df(x,y,z) = ((0, 5, 1), (0, y, 1), (−2y, −2x, 0))` en todo `R³` (⇒ `div f = y`). _Los signos `≤`/`≥` no salen en la capa de texto del PDF: «≈»; tal como está, `x²+y² ≤ 4` queda redundante._ → #Flujo #Divergencia #PlantearIntegral
 - **P2)** `f ∈ C³`; `P(x,y) = 2 − x − 3y + 3x² + ½y²` es el Taylor de grado 2 en `(1,1)`. Hallar `a, b` de `g = f − 3ax + by` para que el plano tangente en `A = (1,1,g(1,1))` sea `20x − 10y + 2z = D`. → #Taylor #PlanoTangente
 - **P3)** Trabajo de `f ∈ C¹` por `C: x + z = 3 ∩ x² + y² = 1`, sabiendo que `rot f = (z, y, x)`; indicar el sentido. → #Trabajo #Stokes #Rotor
 - **P4)** Plantear el área de `z = y³` con `4 − x² ≥ y ∧ y ≥ y_p`, 1er octante, hallando antes `y_p` solución de `y'' − y = −3x`, `y(0)=0`, `y'(0)=3`. → #AreaSuperficie #EDOSegundoOrden #PlantearIntegral
@@ -178,14 +178,14 @@ límites sin calcular).
 - **T1b)** Hallar `a` tal que `f(x,y) = (1+y²)(x³ − 2ax² + 10)` tenga plano tangente horizontal en `(2,0,f(2,0))`; clasificar el extremo. → #Extremos #PlanoTangente
 - **T2a)** V/F: `(3,0,0)` es punto regular y simple de `C: (x,y,z) = (2t+1, t²−t, t²−1)`, `−4 < t < 4`. → #CurvaEspacio #PuntoRegular #VoF
 - **T2b)** V/F: con `g > 0`, `g ∈ C¹`, la circulación de `f = (y g(x), y², z²)` por el borde de `S: x+y+z = 4` (1er octante) orientado `(4,0,0)→(0,0,4)→(0,4,0)` es positiva. → #Circulacion #Stokes #VoF
-- **P1)** Recta normal a la superficie de nivel 2 de `h` en `x₀ = (1,3,4)`, con `h = f ∘ g`, `w = f(u,v)` definida por `2v + u e^{w−2} − w = −1` y `Dg(1,3,4) = ((2,2,4), (−1,2,0))`. → #Gradiente #ReglaCadena #DerivacionImplicita #PlanoTangente
+- **P1)** Recta normal a la superficie de nivel 2 de `h` en `x₀ = (1,3,4)`, con `h = f ∘ g`, `w = f(u,v)` definida implícitamente por `2v + u e^{w−2} − w = −1` en un entorno de `(−1, 1, w₀)`, y `g: U ⊂ R³ → R²` de clase `C¹` con `g(1,3,4) = (−1,1)` y `Dg(1,3,4) = ((2,2,4), (−1,2,0))`. → #Gradiente #ReglaCadena #DerivacionImplicita #PlanoTangente
 - **P2)** Área de `D = {x² + 2y² ≤ 4, 0 ≤ 2y ≤ x}`. → #AreaRegion #CambioVariables
 - **P3)** Flujo de `f = (x g(xz), y², 1 − z g(xz))`, `g ∈ C¹`, por `Σ: y = x² + z²`, `y ≤ 4`; indicar la orientación. → #Flujo
 - **P4)** Solución de `y'' + y' − 2y = 9eˣ` con `y(0)=0`, `y'(0)=3`. → #EDOSegundoOrden
 
 ## 2025-07-15 · `2025-07-15_Final.pdf`
 
-- **T1a)** V/F: la derivada direccional de `h(x,y) = f(xy, x−y)` en `(1,2)` hacia `(3,5)`, con `Df(u,v) = ((2u+v, u), (1,1))`, es `−11/5`. → #DerivadaDireccional #ReglaCadena #VoF
+- **T1a)** V/F: la derivada direccional de `h(x,y) = f(xy, x−y)` en `(1,2)` hacia `(3,5)`, con matriz jacobiana `Df(u,v) = (2u+v, u)`, es `−11/5`. → #DerivadaDireccional #ReglaCadena #VoF
 - **T1b)** V/F: `f(x,y) = (x²+y⁴)√(xy)` admite en `(0,0)` un mínimo global en `U`. → #Extremos #VoF
 - **T2a)** Definir **función potencial** de un campo vectorial. → #FuncionPotencial #Demostracion
 - **T2b)** Comprobar que `F(x,y) = (2x, 2y)/(x²+y²)` admite potencial `φ` en `R²∖{(0,0)}`; con `φ(1,0) = 3`, hallar la línea equipotencial por `(1,0)`. → #FuncionPotencial #LineasCampo
@@ -267,7 +267,7 @@ límites sin calcular).
 - **T2a)** Enunciar el **teorema de Gauss** con todas sus hipótesis y dar un ejemplo donde se note su practicidad. → #Divergencia #Demostracion
 - **T2b)** Inventar un campo `f(x,y,z)` tal que el flujo por cualquier superficie cerrada sea `3·vol` del cuerpo encerrado; justificar. → #Divergencia #Flujo
 - **P1)** Parametrizar `x² + (y−1)² = 9` y obtener la recta tangente en `(−3,1)`, justificando. → #CurvaEspacio #PuntoRegular
-- **P2)** `f(x,y) = (y h(x), h'(x) + 2h(x))` con `f(0,1) = (2,2)`: determinar `h(x)` por Green para que la circulación en sentido positivo por la frontera de `D` sea `4·área(D)`. → #Green #Circulacion #EDOPrimerOrden
+- **P2)** `f ∈ C¹`, `f(x,y) = (y h'(x), h'(x) + 2h(x))` con `f(0,1) = (2,2)`: determinar `h(x)` por Green para que la circulación en sentido positivo por la frontera de una región `D` sea `4·área(D)`. _(Queda `h'' + h' = 4`. Corregido el 2026-12-07: la primera componente es `y h'(x)`; la capa de texto del PDF pierde las primas.)_ → #Green #Circulacion #EDOSegundoOrden
 - **P3)** Integral de línea de `F = (yz, zx, xy + 2z)` de `P₀ = (0,2,z₀)` a `P₁ = (1,1,z₁)` por `z = x − y ∩ y = 2 − x²`. → #Trabajo #Circulacion #Conservativo
 - **P4)** `f(x,y) = x + y g(x,y)`, `g` diferenciable, `g(1,−2) = 0`, `∇g(1,−2) = (2,5)`: recta normal a la curva de nivel 1 de `f` por `(1,−2)`. → #Gradiente
 
@@ -302,7 +302,7 @@ límites sin calcular).
 - **P1)** Todos los puntos `X₀` de `S: 2x² + 2y² + z² = 10` donde el plano tangente es paralelo a `4x + 4y + 2z = 25`. → #PlanoTangente #Gradiente
 - **P2)** Flujo saliente de `f = (x + y⁹, z¹⁰ − y, x⁵ + 2z)` por la frontera de la parte de `V: x²+y² ≤ z ≤ 5` contenida en el 1er octante. → #Flujo #Divergencia
 - **P3)** `h ∈ C¹`, `f = (x² − y², h(y))`: circulación por `C: y = 4x − x²`, `y ≥ 0`, de `(4,0)` a `(0,0)`. → #Circulacion #Green
-- **P4)** Hallar `g` tal que `f = (y² + 4y g(x), 2xy − 4x² + g'(x))` sea conservativo y `f(0,1) = (13,4)`. → #Conservativo #FuncionPotencial #EDOPrimerOrden
+- **P4)** Hallar `g` tal que `f = (y² + 4y g(x), 2xy − 4x² + g'(x))` sea conservativo y `f(0,1) = (13,4)`. _(queda `g'' − 4g = 8x`)_ → #Conservativo #FuncionPotencial #EDOSegundoOrden
 
 ## 2026-07-28 · `2026-07-28_Final.pdf`
 
@@ -343,14 +343,14 @@ límites sin calcular).
 
 | Tag | # ítems | Fechas |
 |---|---|---|
-| `#Flujo` | **29** | 2024-03-05 P3 · 2024-05-10 P3 · 2024-07-23 T1a,P3 · 2024-07-30 P2 · 2024-10-09 P1,P2 · 2024-12-03 P3 · 2024-12-10 P1 · 2025-02-11 P2 · 2025-02-18 T1b · 2025-02-25 P4 · 2025-05-20 P3 · 2025-07-15 P4 · 2025-07-29 P4 · 2025-09-25 P2 · 2025-12-02 P4 · 2025-12-09 P1,P2 · 2025-12-16 P3 · 2026-02-10 T1a,T1b,P2 · 2026-02-24 T2b · 2026-03-03 P4 · 2026-05-19 P3 · 2026-07-14 P2 · 2026-07-28 P1 · **2026-09-29 P3** · **2026-12-01 T2b,P3** |
+| `#Flujo` | **31** | 2024-03-05 P3 · 2024-05-10 P3 · 2024-07-23 T1a,P3 · 2024-07-30 P2 · 2024-10-09 P1,P2 · 2024-12-03 P3 · 2024-12-10 P1 · 2025-02-11 P2 · 2025-02-18 T1b · 2025-02-25 P4 · 2025-05-20 P3 · 2025-07-15 P4 · 2025-07-29 P4 · 2025-09-25 P2 · 2025-12-02 P4 · 2025-12-09 P1,P2 · 2025-12-16 P3 · 2026-02-10 T1a,T1b,P2 · 2026-02-24 T2b · 2026-03-03 P4 · 2026-05-19 P3 · 2026-07-14 P2 · 2026-07-28 P1 · **2026-09-29 P3** · **2026-12-01 T2b,P3** |
 | `#Circulacion` | **29** | 2024-03-05 T1a,P4 · 2024-07-23 P3 · 2024-12-03 T2b · 2024-12-10 T2b · 2024-12-17 P2 · 2025-02-25 T1b · 2025-05-20 T2b · 2025-07-15 P1 · 2025-07-29 P1 · 2025-09-25 T1b,P4 · 2025-12-02 T1b,P2 · 2025-12-09 P3 · 2025-12-16 T1b,P2 · 2026-02-10 T2b,P3 · 2026-02-24 P2,P3 · 2026-03-03 T1b · 2026-05-19 T1b,P1 · 2026-07-14 T1b,P3 · 2026-07-28 T2b,P2 · **2026-09-29 P4** · **2026-12-01 P2,P4** |
 | `#Demostracion` | **27** | en **los 26 exámenes** (T1 o T2 siempre pide enunciar/definir/demostrar) |
 | `#Stokes` | **16** | 2024-03-05 P4 · 2024-07-23 P3 · 2024-12-10 P3 · 2024-12-17 P2 · 2025-02-25 T1a,T1b · 2025-05-20 T2b · 2025-07-15 P1 · 2025-07-29 P1 · 2025-09-25 P4 · 2025-12-02 P2 · 2025-12-16 P2 · 2026-05-19 P1 · 2026-07-14 T1a,T1b · 2026-07-28 T2a,T2b · **2026-12-01 P2** |
-| `#Divergencia` | **17** | 2024-03-05 P3 · 2024-07-23 T1a · 2024-07-30 P2 · 2024-10-09 P2 · 2024-12-10 P1 · 2025-02-11 P2 · 2025-02-18 T1a,T1b · 2025-02-25 P4 · 2025-07-29 P4 · 2026-02-10 T1a,T1b · 2026-02-24 T2a,T2b · 2026-05-19 P3 · 2026-07-14 P2 · 2026-07-28 P1 · **2026-09-29 P3** · **2026-12-01 P3** |
+| `#Divergencia` | **19** | 2024-03-05 P3 · 2024-07-23 T1a · 2024-07-30 P2 · 2024-10-09 P2 · 2024-12-10 P1 · 2025-02-11 P2 · 2025-02-18 T1a,T1b · 2025-02-25 P4 · 2025-07-29 P4 · 2026-02-10 T1a,T1b · 2026-02-24 T2a,T2b · 2026-05-19 P3 · 2026-07-14 P2 · 2026-07-28 P1 · **2026-09-29 P3** · **2026-12-01 P3** |
 | `#Green` | **17** | 2024-03-05 T1a · 2024-05-10 P1 · 2024-12-03 T2a,T2b · 2024-12-17 P1 · 2025-02-25 P1 · 2025-09-25 T1b · 2025-12-09 P3 · 2025-12-16 T1b · 2026-02-10 T2a,P3 · 2026-02-24 P2 · 2026-03-03 T1a,T1b · 2026-05-19 T1a,T1b · 2026-07-14 P3 · 2026-07-28 P2 · **2026-09-29 P4** · **2026-12-01 P4** |
 | `#Extremos` | **15** | 2024-03-05 T1b · 2024-07-23 T1b,T2a,T2b · 2024-07-30 T1a,T1b · 2024-12-17 T1a,T1b · 2025-02-11 P1 · 2025-02-25 T2a,T2b · 2025-05-20 T1a,T1b · 2025-07-15 T1b · 2025-07-29 T1b,P2 · 2025-12-16 P4 · 2026-05-19 P4 · 2026-07-14 T2a |
-| `#EDOSegundoOrden` | **14** | 2024-10-09 P4 · 2024-12-03 P4 · 2024-12-10 P4 · 2024-12-17 P1 · 2025-02-18 P1 · 2025-02-25 P3 · 2025-05-20 P4 · 2025-07-15 P2 · 2025-07-29 P2 · 2025-12-09 P4 · 2026-07-28 P3 · **2026-09-29 P4** |
+| `#EDOSegundoOrden` | **16** | 2024-10-09 P4 · 2024-12-03 P4 · 2024-12-10 P4 · 2024-12-17 P1 · 2025-02-18 P1 · 2025-02-25 P3 · 2025-05-20 P4 · 2025-07-15 P2 · 2025-07-29 P2 · 2025-12-09 P4 · 2026-07-28 P3 · **2026-09-29 P4** · **2026-02-24 P2** · **2026-07-14 P4** |
 | `#PlanoTangente` | **16** | 2024-03-05 T2b · 2024-05-10 P2 · 2024-07-23 T1b · 2024-10-09 P1 · 2024-12-03 P2 · 2024-12-10 P2 · 2025-02-11 T1b · 2025-05-20 T1b,P1 · 2025-07-29 T1a · 2025-12-02 P3 · 2025-12-09 P1 · 2025-12-16 T2b · 2026-02-10 P4 · 2026-03-03 P2 · 2026-05-19 T2a · 2026-07-14 P1 · **2026-09-29 T2a,P1** · **2026-12-01 P1** |
 | `#DerivacionImplicita` | **15** | 2024-03-05 T1b · 2024-05-10 P2 · 2024-10-09 P3 · 2024-12-03 P2 · 2024-12-10 T1b · 2024-12-17 P3 · 2025-02-18 T2b · 2025-05-20 P1 · 2025-07-29 T1a · 2025-12-09 P1 · 2026-02-10 P4 · 2026-03-03 P2 · 2026-07-28 P4 · **2026-12-01 T1a,T1b** |
 | `#Conservativo` | **14** | 2024-03-05 T2a · 2024-05-10 T1 · 2024-07-30 T2a,P4 · 2024-12-10 T2a,T2b · 2024-12-17 P1 · 2025-02-18 P2 · 2025-02-25 P4 · 2025-09-25 T1a,T1b · 2025-12-02 T1a,T1b · 2025-12-16 T1b,P3 · 2026-02-24 P3 · 2026-07-14 P4 · 2026-07-28 T2b · **2026-09-29 T2b** |
@@ -358,7 +358,7 @@ límites sin calcular).
 | `#Gradiente` | **16** | 2024-10-09 P3 · 2024-12-17 P3 · 2025-02-18 T2a,T2b · 2025-02-25 P3 · 2025-05-20 P1 · 2025-09-25 P1 · 2025-12-09 T1a,T1b · 2026-02-24 P4 · 2026-07-14 P1 · 2026-07-28 T1a,P4 · **2026-09-29 T1a,T2a,P1** · **2026-12-01 T1b** |
 | `#DerivadaDireccional` | **14** | 2024-07-23 P1 · 2024-07-30 P3 · 2024-10-09 P3 · 2024-12-17 P3 · 2025-07-15 T1a · 2025-07-29 T2a,T2b · 2025-09-25 P1 · 2026-07-28 T1a · **2026-09-29 T1a,T1b,P1** · **2026-12-01 T1b** |
 | `#CambioVariables` | **12** | 2024-10-09 T2b · 2024-12-17 T2a,T2b · 2025-02-11 T2a,T2b · 2025-05-20 P2 · 2025-09-25 T2a,T2b · 2025-12-16 T1a · 2026-03-03 T2a,T2b · 2026-07-14 T2b · **2026-09-29 P2** |
-| `#EDOPrimerOrden` | **12** | 2024-03-05 P2 · 2024-05-10 P1 · 2024-07-23 P4 · 2024-07-30 T2b · 2025-02-11 P3 · 2025-12-16 P4 · 2026-02-10 P1 · 2026-02-24 T1b,P2 · 2026-07-14 P4 · **2026-12-01 T2a,P4** |
+| `#EDOPrimerOrden` | **10** | 2024-03-05 P2 · 2024-05-10 P1 · 2024-07-23 P4 · 2024-07-30 T2b · 2025-02-11 P3 · 2025-12-16 P4 · 2026-02-10 P1 · 2026-02-24 T1b · **2026-12-01 T2a,P4** |
 | `#AreaSuperficie` | **9** | 2024-03-05 P1 · 2024-07-30 P1 · 2024-12-10 P4 · 2025-02-18 P3 · 2025-07-29 P3 · 2025-12-02 P1 · 2026-05-19 P2 |
 | `#PlantearIntegral` | **13** | 2024-03-05 P3 · 2024-05-10 P4 · 2024-07-23 P2 · 2024-12-03 P1 · 2024-12-10 P1,P4 · 2024-12-17 P2,P4 · 2025-02-11 P4 · 2025-02-18 P4 · 2026-03-03 T2b,P1 |
 | `#MasaCuerpo` | **8** | 2024-12-03 P1 · 2025-02-11 P4 · 2025-02-18 P4 · 2025-12-16 P1 · 2026-03-03 P1 · **2026-09-29 P2** |
@@ -433,4 +433,4 @@ Practicar uno sirve por todos los de su grupo:
 
 ---
 
-_Índice generado el 2026-09-09 a partir de la capa de texto de 20 PDFs y la lectura con visión de 4 escaneos; ampliado el 2026-12-07 con los finales del 2026-09-29 y 2026-12-01 (2 PDFs tipeados bajados de la página de exámenes tipo de la UDB Matemática); el mismo día se corrigieron cuatro transcripciones (`2024-05-10 P4`, `2024-07-30 T1b`, `2025-02-11 P4`, `2026-02-10 P1`) al contrastarlas con las resoluciones mientras se armaban las guías._
+_Índice generado el 2026-09-09 a partir de la capa de texto de 20 PDFs y la lectura con visión de 4 escaneos; ampliado el 2026-12-07 con los finales del 2026-09-29 y 2026-12-01 (2 PDFs tipeados bajados de la página de exámenes tipo de la UDB Matemática); el mismo día se corrigieron nueve transcripciones (`2024-03-05 T2b`, `2024-05-10 P4`, `2024-07-30 T1b`, `2024-12-10 P1`, `2025-02-11 P4`, `2025-05-20 P1`, `2025-07-15 T1a`, `2026-02-10 P1`, `2026-02-24 P2`) y dos tags (`2026-02-24 P2` y `2026-07-14 P4` son EDO de 2º orden) al contrastarlas con las resoluciones mientras se armaban las guías._
