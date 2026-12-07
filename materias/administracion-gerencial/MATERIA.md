@@ -1,7 +1,7 @@
 # Administración Gerencial (AG)
 
 - **Slug:** `administracion-gerencial`
-- **Estado:** cursando
+- **Estado:** promocionada (nota 10, 2026-12; en carrera figura como GG — Gestión Gerencial)
 - **Año/cuatrimestre:** 2026 · 2do cuatrimestre
 - **Carrera/facultad:** Ingeniería en Sistemas de Información · UTN.BA (docentes que aparecen en los exámenes viejos: Daniel Texido, Gastón Paccor)
 
@@ -11,8 +11,8 @@
 |---|---|---|---|
 | Primer parcial | `primer-parcial/` | 2026-09-28 | rendido |
 | TP cuatrimestral | `tp-cuatrimestral/` | 2026-11-08 (entrega) | entregado |
-| Segundo parcial | `segundo-parcial/` | **2026-11-16** | **próximo** |
-| Final | `final/` | _(a definir)_ | pendiente |
+| Segundo parcial | `segundo-parcial/` | 2026-11-16 | rendido |
+| Final | `final/` | — | no corresponde: **promocionada con 10** |
 
 > Ojo con el calendario: `analisis-numerico` (2P el **2026-11-24**) y `analisis-matematico-2`
 > (final en la mesa del **2026-12-01 al 04**) también figuran `cursando`, y el **2026-12-01**

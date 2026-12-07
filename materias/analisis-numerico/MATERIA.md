@@ -11,8 +11,8 @@
 |---|---|---|---|
 | Primer parcial | `primer-parcial/` | 2026-10-06 | rendido |
 | Segundo parcial | `segundo-parcial/` | 2026-11-24 | rendido (aprobado) |
-| 1er recuperatorio (1P y 2P) | carpeta del parcial | **2026-12-01** (Lucho rinde el del **1P**; el 2P quedó aprobado) | **próximo** |
-| 2do recuperatorio (1P y 2P) | carpeta del parcial | _(a definir, finales de febrero 2027)_ | pendiente |
+| 1er recuperatorio (1P y 2P) | carpeta del parcial | 2026-12-01 (rindió el del **1P**; el 2P quedó aprobado) | rendido (**desaprobado**) |
+| 2do recuperatorio del 1P | `primer-parcial/` | **2026-12-15** (último: si no aprueba, recursa AN; un día antes del final de AM2) | **próximo** |
 | Final | `final/` | _(a definir)_ | pendiente |
 
 > Fechas del cronograma oficial 2026-2C (`fuentes/cronograma-2026-2C.pdf`): repaso del
