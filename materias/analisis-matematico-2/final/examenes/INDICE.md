@@ -71,7 +71,7 @@ límites sin calcular).
 - **P1)** Circulación `∮ F·dr` con `F(x,y) = (x + 2y, g(y) − x)`, `g ∈ C¹`, siendo `C_F` la frontera de la región limitada por `y = 2x + 1` y la curva solución de `2xy dx − y dy = 0` con recta tangente `y = 2x` en `(1, y₀)`. → #Circulacion #Green #EDOPrimerOrden
 - **P2)** `z = f(x,y)` definida por `xz + z + y + ln(z − xy) = 10`. Recta normal al gráfico en `(2, 1, f(2,1))`; ¿corta a `x + y² = 7`? → #DerivacionImplicita #PlanoTangente
 - **P3)** Flujo de `f = (g(y,z), h(x,z), z)` por la superficie abierta `z = 1 + x² + y²`, `z ≤ 2`, normal con tercera componente positiva. → #Flujo
-- **P4)** Plantear el volumen del cuerpo limitado por `z = 0`, `x ≤ y²` y el plano normal a `C` en `(3,3,6)`, con `C: y = 3 ∩ x + 1 = (z − 4)²`. → #Volumen #CurvaEspacio #PlantearIntegral
+- **P4)** Plantear el volumen del cuerpo limitado por `z = 0`, `x = y²` («≈»: el escaneo nítido dice `x = y²`; la primera lectura fue `x ≤ y²`) y el plano normal a `C` en `(3,3,6)`, con `C: y = 3 ∩ x + 1 = (z − 4)²`. → #Volumen #CurvaEspacio #PlantearIntegral
 
 ## 2024-07-23 · `resueltos/2024-07-23_respuestas-oficiales.pdf` (tipeado + respuestas oficiales de cátedra)
 
@@ -87,7 +87,7 @@ límites sin calcular).
 ## 2024-07-30 · `2024-07-30_Final.pdf` (escaneo, con resolución manuscrita en págs. 2-5)
 
 - **T1a)** Para `f: U ⊆ Rⁿ → R`, definir máximo local y mínimo global. → #Extremos #Demostracion
-- **T1b)** Puntos de máximo local y de silla de `f(x,y) = x² − cos(y)` en `D: π/2 < y < 3π/2`. → #Extremos
+- **T1b)** Puntos de máximo, de máximo local y de silla de `f(x,y) = x² − cos(y)` en `D: π/2 < y < 3π/2`. → #Extremos
 - **T2a)** Definir líneas de campo de un campo conservativo `F: A ⊆ R² → R²` e indicar su relación con las líneas equipotenciales. → #LineasCampo #Conservativo #Demostracion
 - **T2b)** Determinar las líneas de campo de `F(x,y) = (−x, 2y − 4x²)`. → #LineasCampo #EDOPrimerOrden
 - **P1)** Masa de una chapa con forma de la superficie `S: 4z² = x² + y²`, `0 ≤ z ≤ 1`, `0 ≤ x ≤ y`, densidad ∝ distancia al plano `xy`. → #MasaChapa #AreaSuperficie
@@ -148,7 +148,7 @@ límites sin calcular).
 - **P1)** `T(x,y) = x²y + y² + x²`: analizar y clasificar extremos locales. → #Extremos
 - **P2)** `f` solenoidal (div nula) con `f(x,y,0) = (x, y−2, y²)`: flujo por `Σ: z = √(4 − x² − y²)`; indicar el versor normal. → #Flujo #Divergencia
 - **P3)** Curva ortogonal a la familia `xy = K` que pasa por `(5,3)`; parametrizarla para `x, y > 0`. → #TrayectoriasOrtogonales #EDOPrimerOrden
-- **P4)** Masa de `z ≥ √(x²+y²)`, `x²+y² ≤ 4`, `z ≤ 4`, densidad ∝ distancia al plano `xy`. → #MasaCuerpo
+- **P4)** **Expresar** (el verbo del enunciado es «exprese», no «calcule») la masa de `z ≥ √(x²+y²)`, `x²+y² ≤ 4`, `z ≤ 4`, densidad ∝ distancia al plano `xy`. → #MasaCuerpo #PlantearIntegral
 
 ## 2025-02-18 · `2025-02-18_Final.pdf` (resolución en `resueltos/2025-02-18_resuelto.pdf`)
 
@@ -255,7 +255,7 @@ límites sin calcular).
 - **T1b)** ¿Es nulo el flujo de `f = (2x, z²+y, z−8)` por una esfera de radio 2? → #Divergencia #Flujo
 - **T2a)** Dos ejemplos de campos que permitan calcular área por circulación; qué teorema y cómo se construyen. → #Green #AreaRegion #Demostracion
 - **T2b)** V/F: la circulación de `f = (y, −x)` por la semicircunferencia de radio 3, `y ≥ 0`, es `24π`. → #Circulacion #VoF
-- **P1)** `y_p` solución de `y' = 2x` con `y(1) = 4`. Con `∇F(1,0) = (1,−1)`, `F(1,0) = 0.5` y `G = y_p − 4F`, calcular `G(1.01, 2.02)` por aproximación lineal. → #AproximacionLineal #EDOPrimerOrden
+- **P1)** `y_p` solución de `y' = 2x` con `y(1) = 4`. Con `∇F(1,0) = (1,−1)`, `F(1,0) = 0.5` y `G = y_p − 4F`, calcular `G(1.01, 2.02)` por aproximación lineal. ⚠ _En la copia corregida de `resueltos/2026-02-10_resuelto-fotos/` el `2.02` impreso está corregido a mano a `0.02` y así lo resuelven las dos resoluciones: se resuelve con `G(1.01, 0.02) ≈ 2.06`._ → #AproximacionLineal #EDOPrimerOrden
 - **P2)** Flujo de `F = (x, y, x + 2y + xz)` por `S: y = x²` con `0 ≤ z ≤ 9 − x²`, normal de segunda componente negativa. → #Flujo
 - **P3)** `Df = ((g(xy,y), h(x,y)), (3x, x))`. Si la integral de línea de `f` de `(2,0)` a `(−2,0)` por el eje `x` vale `−1/3`, calcularla entre los mismos puntos por `y = 4 − x²` con la misma orientación. → #Circulacion #Green
 - **P4)** `w = u² ln(2x−1)` con `u = f(x,y)` definida por `uy + e^{u−x} = 2`: plano tangente a `w = h(x,y)` en `(1,1,w₀)`. → #ReglaCadena #DerivacionImplicita #PlanoTangente
@@ -360,7 +360,7 @@ límites sin calcular).
 | `#CambioVariables` | **12** | 2024-10-09 T2b · 2024-12-17 T2a,T2b · 2025-02-11 T2a,T2b · 2025-05-20 P2 · 2025-09-25 T2a,T2b · 2025-12-16 T1a · 2026-03-03 T2a,T2b · 2026-07-14 T2b · **2026-09-29 P2** |
 | `#EDOPrimerOrden` | **12** | 2024-03-05 P2 · 2024-05-10 P1 · 2024-07-23 P4 · 2024-07-30 T2b · 2025-02-11 P3 · 2025-12-16 P4 · 2026-02-10 P1 · 2026-02-24 T1b,P2 · 2026-07-14 P4 · **2026-12-01 T2a,P4** |
 | `#AreaSuperficie` | **9** | 2024-03-05 P1 · 2024-07-30 P1 · 2024-12-10 P4 · 2025-02-18 P3 · 2025-07-29 P3 · 2025-12-02 P1 · 2026-05-19 P2 |
-| `#PlantearIntegral` | **12** | 2024-03-05 P3 · 2024-05-10 P4 · 2024-07-23 P2 · 2024-12-03 P1 · 2024-12-10 P1,P4 · 2024-12-17 P2,P4 · 2025-02-18 P4 · 2026-03-03 T2b,P1 |
+| `#PlantearIntegral` | **13** | 2024-03-05 P3 · 2024-05-10 P4 · 2024-07-23 P2 · 2024-12-03 P1 · 2024-12-10 P1,P4 · 2024-12-17 P2,P4 · 2025-02-11 P4 · 2025-02-18 P4 · 2026-03-03 T2b,P1 |
 | `#MasaCuerpo` | **8** | 2024-12-03 P1 · 2025-02-11 P4 · 2025-02-18 P4 · 2025-12-16 P1 · 2026-03-03 P1 · **2026-09-29 P2** |
 | `#FuncionPotencial` | **9** | 2024-05-10 T1 · 2025-02-18 P2 · 2025-07-15 T2a,T2b · 2025-09-25 T1b · 2025-12-09 T2a,T2b · 2026-07-14 P4 · **2026-09-29 T2b** |
 | `#CurvaEspacio` | **9** | 2024-05-10 P4 · 2024-10-09 T1a,T1b · 2024-12-03 P2 · 2025-02-18 P1 · 2025-02-25 P2 · 2025-05-20 T2a · 2026-02-24 P1 · 2026-05-19 T2a · **2026-12-01 P1** |
@@ -433,4 +433,4 @@ Practicar uno sirve por todos los de su grupo:
 
 ---
 
-_Índice generado el 2026-09-09 a partir de la capa de texto de 20 PDFs y la lectura con visión de 4 escaneos; ampliado el 2026-12-07 con los finales del 2026-09-29 y 2026-12-01 (2 PDFs tipeados bajados de la página de exámenes tipo de la UDB Matemática)._
+_Índice generado el 2026-09-09 a partir de la capa de texto de 20 PDFs y la lectura con visión de 4 escaneos; ampliado el 2026-12-07 con los finales del 2026-09-29 y 2026-12-01 (2 PDFs tipeados bajados de la página de exámenes tipo de la UDB Matemática); el mismo día se corrigieron cuatro transcripciones (`2024-05-10 P4`, `2024-07-30 T1b`, `2025-02-11 P4`, `2026-02-10 P1`) al contrastarlas con las resoluciones mientras se armaban las guías._
