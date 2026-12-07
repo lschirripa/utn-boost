@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de estudio — Final AM2 · examen **miércoles 2026-12-16**</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { color-scheme: light; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65; max-width: 820px; margin: 2.5rem auto; padding: 0 1.25rem;
+  color: #1a1a1a; background: #fff;
+}
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+h1 { border-bottom: 2px solid currentColor; padding-bottom: .3rem; }
+h2 { border-bottom: 1px solid #ddd; padding-bottom: .25rem; }
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid #ddd; color: #555; }
+code { background: #f3f4f6; padding: .12em .35em; border-radius: 4px; font-size: .9em; }
+details {
+  border: 1px solid #e1e4e8; border-radius: 8px; padding: 0 1rem; margin: .8rem 0;
+  background: #fafbfc;
+}
+details[open] { padding-bottom: .6rem; }
+summary {
+  cursor: pointer; font-weight: 600; padding: .7rem 1rem; margin: 0 -1rem;
+  background: #f1f3f5; border-radius: 8px; user-select: none;
+}
+details details { margin-left: .2rem; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
+.katex-error { color: #d1242f; }
+table { border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid #c9ccd1; padding: .35rem .65rem; text-align: left; vertical-align: top; }
+th { background: #f1f3f5; }
+tbody tr:nth-child(even) { background: #f8f9fa; }
+@media print {
+  body { margin: 1.2cm; max-width: none; color: #000; background: #fff; }
+  summary { background: none; margin: 0; padding: .2rem 0; }
+  details { border-color: #ccc; background: #fff; padding: 0; }
+  a { color: #000; }
+  tr, blockquote, .katex-display { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  h1, h2, h3 { page-break-after: avoid; }
+  th, td { border-color: #999; }
+  th { background: #ececec; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tbody tr:nth-child(even) { background: #f5f5f5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div id="content">Renderizando…</div>
+
+<script type="text/markdown" id="md-source">
+# Plan de estudio — Final AM2 · examen **miércoles 2026-12-16**
+
+> Examen: **2026-12-16** · Hoy: 2026-12-07 · **9 días restantes** (7 plenos + 2 recortados).
+> **Restricciones declaradas:** 2–3 h por día para AM2; el **martes 15/12 rendís el recuperatorio
+> del 1P de Análisis Numérico**, así que el lunes 14 y el martes 15 quedan recortados.
+> **Supuesto:** 2½ h de AM2 por día de martes 8 a domingo 13; 1 h el lunes 14; 45 min el martes 15
+> a la noche. Si son menos, ver «Si tenés menos horas».
+> **Punto de partida:** final del 2026-09-29 rendido y **desaprobado** (sin detalle de qué ítems).
+> En septiembre habías hecho 4 flujos, 5 circulaciones y 3 EDO (todos 🟡), ningún teórico escrito
+> y nada de varias variables.
+> **Fuentes:** [`estrategia.md`](estrategia.md) · [`examenes/INDICE.md`](examenes/INDICE.md) ·
+> [`registro.md`](registro.md) · guías en `apuntes/html/` (abrí el `.html`, no el `.md`).
+
+---
+
+## ⚠️ No entra todo
+
+Son ~17 horas de AM2 y las 7 guías enteras llevan más del doble. Triaje, con el porqué:
+
+| Decisión | Qué | Por qué |
+|---|---|---|
+| **Se hace entero (ruta corta de la guía + los ítems citados abajo)** | 01 Flujo · 02 Circulación · 03 EDO · 04 Varias variables · 07 Teóricos | Flujo, circulación y EDO dan los 2 prácticos (25/26, 24/26, 24/26). Varias variables y teóricos son lo que tomaron de teórico en las dos últimas mesas y lo que no tenías en septiembre. |
+| **Se reduce a «fórmula + un ejemplo»** | 06 Integrales múltiples: sólo cómo elegir coordenadas y poner límites + `2026-09-29 P2` | La masa/volumen suelta cae 1 de cada 3 mesas y es el práctico que podés dejar en blanco; pero los límites en cilíndricas y esféricas los necesitás igual para cerrar un flujo por Gauss. |
+| **Se cae** | 05 Extremos y Taylor; área de superficie (media guía 06) | Extremos no apareció en ninguna de las últimas 3 mesas y Taylor en ninguna de las últimas 8. Si te sobra un rato el sábado, leé sólo el «Resumen en una página» de la 05: te deja un teórico de respaldo («defina extremo local / punto silla»). |
+| **Se cae** | Releer los 19 apuntes del 2P; hacer los 4 prácticos de un simulacro | Las guías ya traen lo necesario; el examen se aprueba con 2 de 4. |
+
+**Lo que esto implica:** vas con dos prácticos fuertes (flujo y circulación, con EDO como
+herramienta), un tercero posible (EDO suelta o varias variables) y cinco teóricos escribibles.
+Si el tercer práctico de la mesa es masa o extremos, lo dejás en blanco y está bien.
+
+---
+
+## Plan día por día
+
+Cada día: **ruta corta** de la guía (está al principio de cada una, en «0. Qué te toman») y
+después los ítems reales de la columna de la derecha, **en papel y sin mirar la resolución**
+hasta terminar. Los ítems con ★ son los de las dos últimas mesas.
+
+| Día | Foco | Entregable del día |
+|---|---|---|
+| **Lun 2026-12-07** (hoy, 45 min) | Autopsia del 29/9 | Con el enunciado del `2026-09-29` adelante (está en `INDICE.md`), anotá qué 3 ítems elegiste y qué pasó en cada uno, y pasámelo para `/registrar`. Después leé `estrategia.md` §0–§2. |
+| **Mar 2026-12-08** (feriado) | 🔴 **Flujo** — guía 01 | ★`2026-09-29 P3` (semiesfera abierta: tapa + Gauss; es el que te tomaron) · ★`2026-12-01 P3` (esfera ∩ cono, 1er octante) · `2026-07-28 P1` (lo tenías 🟡) · ★`2026-12-01 T2b` (V/F de signo, flujo directo por un plano). Antes: 20 min de guía 06, sólo coordenadas y límites. |
+| **Mié 2026-12-09** | 🔴 **Circulación I: conservativo y Green** — guía 02 | `2026-07-28 P2` (Green, cuarto de elipse) · `2026-07-14 P3` (Green con curva abierta) · ★`2026-09-29 T2b` (V/F conservativo en `R² − {0}`) · `2026-07-14 P4` (hallar `g`: quedó pendiente desde septiembre). |
+| **Jue 2026-12-10** | 🔴 **EDO** — guía 03, y los dos Green que la traen adentro | `2026-07-28 P3` (2º orden) · ★`2026-09-29 P4` **completo** (EDO de 2º orden con condiciones → región → Green) · ★`2026-12-01 P4` **completo** (haz ortogonal a `y² = Cx⁴` → región → Green) · ★`2026-12-01 T2a` (V/F: ecuación diferencial de una familia). |
+| **Vie 2026-12-11** | 🔴 **Varias variables** — guía 04 | ★`2026-09-29 T1` (definir derivada direccional + calcularla por definición) · ★`2026-12-01 T1` (función implícita: condiciones, verificar, direccional máxima) · ★`2026-09-29 P1` (composición + plano tangente dado) · ★`2026-12-01 P1` (plano tangente ⊥ recta tangente) · ★`2026-09-29 T2a` (V/F plano tangente). |
+| **Sáb 2026-12-12** | 🔴 **Teóricos + Stokes** — guía 07 y guía 02 (Stokes) | **En papel, de memoria, comparando con la guía 07:** derivada direccional (definición + demostración de `f'(X₀,ǔ) = ∇f·ǔ`), función implícita (condiciones), Green (+ fórmula del área), Stokes, Gauss (+ por qué no va directo en una abierta). Después Stokes: ★`2026-12-01 P2` · `2026-07-14 T1b`. Si sobra: «Resumen en una página» de la guía 05. |
+| **Dom 2026-12-13** | 🔴 **Simulacro cronometrado** | 2 h exactas, eligiendo **1 T + 2 P en los primeros 10 minutos** y dejando los otros tres en blanco. Pedime `/simulacro` (sale uno nuevo con el esqueleto de septiembre/diciembre: T1 de varias variables, T2 doble V/F, Green con EDO). Corregir 30 min y `/registrar` con errores concretos. |
+| **Lun 2026-12-14** (víspera de AN, 1 h) | 🟠 Huecos del simulacro | Rehacer **sólo** lo que falló el domingo. Si salió todo: `2026-09-29 P2` (masa, guía 06). |
+| **Mar 2026-12-15** (rendís AN; 45 min a la noche) | 🟡 Repaso liviano | Los cinco enunciados del sábado escritos de memoria, una vez. «Resumen en una página» de las guías 01, 02 y 03. **Nada nuevo.** Dormir. |
+| **Mié 2026-12-16** | **Examen** | Ver abajo. |
+
+---
+
+## Si tenés menos horas
+
+- **2 h/día:** de cada día se cae el último ítem de la lista (queda para el lunes 14). El
+  simulacro del domingo y los teóricos del sábado **no se tocan**.
+- **Perdés un día entero:** se funden miércoles y jueves (Green + EDO en un solo día: `2026-07-28 P2`,
+  `2026-09-29 P4` completo, `2026-12-01 T2a`) y lo demás corre un día.
+- **Perdés dos días:** corré `/plan`. El mínimo para presentarte con chances: flujo (martes),
+  `2026-09-29 P4` completo, los cinco enunciados escritos dos veces y un simulacro corregido.
+- **Nunca se saltean:** el viernes (varias variables) y el sábado (teóricos). En septiembre el
+  examen se definió ahí.
+
+## El día del examen
+
+1. Leer los 6 enunciados. 10 minutos. Marcar 1 T + 2 P.
+2. **Teórico:** si T1 pide definir/enunciar algo de tu lista de cinco, ese. Si T2 son dos V/F y
+   uno es de un tema que no manejás, andá a T1 aunque el inciso (b) sea más largo.
+3. **Prácticos:** el flujo y la circulación. Si la circulación es Green con una EDO adentro,
+   resolvé primero la EDO y **verificá la solución derivando** antes de armar la región.
+4. Antes de cada práctico, escribir en una línea el camino elegido, las hipótesis del teorema y
+   la orientación. «Todas las respuestas deben ser justificadas» es consigna del examen.
+5. No tocar los otros 3 hasta tener los 3 elegidos pasados en limpio.
+
+## Qué cambió respecto del plan anterior (2026-09-23)
+
+- **Fecha:** del 2026-09-29 (rendido, desaprobado) al 2026-12-16.
+- **Entra varias variables** (un día entero) — antes estaba afuera; es lo que tomaron de teórico
+  en septiembre y diciembre.
+- **Teóricos:** de cuatro (independencia de la trayectoria, Green, Stokes, Gauss) a cinco, con
+  derivada direccional y función implícita primero; independencia de la trayectoria baja a lectura.
+- **EDO sube** de «tercer práctico de respaldo» a día propio, pegada a Green.
+- **Material:** se estudia desde las 7 guías nuevas en vez de machete + apuntes del 2P.
+- **Un simulacro en vez de dos**, por horas.
+
+---
+
+*Generado el 2026-12-07 con: MATERIA.md (examen 2026-12-16), estrategia.md (actualizada
+2026-12-07, 26 finales), registro.md (final del 2026-09-29 desaprobado, sin detalle; sesiones de
+septiembre en 🟡), que-saltear.md (no existe), input del usuario (2–3 h/día; rinde AN el 15/12;
+el final lo arma el jefe de cátedra).*
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it-texmath@1.0.0/texmath.js"></script>
+<script>
+  const source = document.getElementById("md-source").textContent;
+  const md = window.markdownit({ html: true, linkify: true })
+    .use(window.texmath, {
+      engine: window.katex,
+      delimiters: "dollars",
+      katexOptions: { throwOnError: false },
+    });
+  document.getElementById("content").innerHTML = md.render(source);
+
+</script>
+</body>
+</html>

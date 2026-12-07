@@ -13,12 +13,16 @@
 | Segundo parcial | `segundo-parcial/` | 2026-07-08 | rendido |
 | Recuperatorio 1er parcial | `primer-parcial/` | 2026-07-17 | rendido |
 | Recuperatorio 2do parcial | `segundo-parcial/` | 2026-07-17 | rendido |
-| Recuperatorio 2do parcial (2ª instancia) | `segundo-parcial/` | **2026-07-31** | **próximo** |
-| Final | `final/` | **2026-09-29** _(movido del 22)_ | **próximo** |
+| Recuperatorio 2do parcial (2ª instancia) | `segundo-parcial/` | 2026-07-31 | rendido (materia regularizada) |
+| Final (1er intento) | `final/` | 2026-09-29 | **desaprobado** |
+| Final (2º intento) | `final/` | **2026-12-16** | **próximo** |
 
 > Los recuperatorios se preparan en la **carpeta de su parcial** (mismo temario, mismos
-> apuntes y mismo dataset de exámenes). El próximo (2026-07-31) es **solo del segundo
-> parcial**, con dedicación exclusiva: el final de Física II del 29/7 no se rinde.
+> apuntes y mismo dataset de exámenes).
+>
+> **El final lo arma el jefe de cátedra, no el profesor de la cursada** (dicho por Lucho el
+> 2026-12-07). Por eso todo el material del final se guía por los enunciados de final y por las
+> resoluciones y respuestas de cátedra, y **no** por el material del aula virtual del curso.
 
 ## Estructura del examen
 
@@ -42,14 +46,18 @@
 - **Recuperatorio 2ª instancia (2026-07-31):** solo temario del **2º parcial**; se
   asume la estructura estándar del 2P (4 prácticos + 2 teóricos, 2 h).
 - **Final:** 4 problemas prácticos (P1–P4) + 2 teóricos (T1, T2), 2 horas. Estructura
-  constante en los 24 finales del dataset (2024-03 → 2026-07). **Condición de aprobación
+  constante en los 26 finales del dataset (2024-03 → 2026-12). **Condición de aprobación
   (6 puntos): tres ejercicios correctamente resueltos, uno de T1 o T2 y dos de P1–P4.**
   A diferencia de los parciales, el orden por posición NO es rígido: el mismo tema cae en
   cualquier P según la fecha. El final **integra 1P y 2P**: casi la mitad de los ítems son
   de varias variables (implícita, plano tangente, gradiente, extremos, direccional). Temas
-  con presencia dominante: flujo (96%), circulación/trabajo (92%), EDO (92%) y enunciado de
-  los teoremas integrales (83%). Nunca cayeron baricentro, longitud de curva, momento de
-  inercia ni superposición. Detalle en `final/estrategia.md`.
+  con presencia dominante: flujo (25/26), circulación/trabajo (24/26), EDO (24/26) y enunciado de
+  los teoremas integrales (20/26). Nunca cayeron baricentro, longitud de curva, momento de
+  inercia ni superposición. **Cambio en las dos últimas mesas (2026-09-29 y 2026-12-01):** el
+  teórico T1 pasó a ser de varias variables (definir derivada direccional; condiciones del
+  teorema de la función implícita), T2 son dos V/F de temas distintos, y Green viene con el
+  borde de la región saliendo de una EDO o de una trayectoria ortogonal. Detalle en
+  `final/estrategia.md`.
 
 ## Temario por evaluación
 
@@ -83,10 +91,17 @@
   tomado el 2026-07-08) en `segundo-parcial/examenes/`. Primer parcial: **16 exámenes
   reales de contenido distinto** (+ 2 simulacros de cátedra, 2017–2026) indexados en
   `primer-parcial/examenes/INDICE.md`, con `resueltos/` (11 resoluciones de cátedra +
-  compilación) y `duplicados/` aparte. **Final: 24 exámenes distintos** (2024-03-05 →
-  2026-07-28) indexados en `final/examenes/INDICE.md`, con `resueltos/` (12 resoluciones
-  + respuestas oficiales del 2024-07-23) y `duplicados/` aparte. 20 de los PDFs tienen
+  compilación) y `duplicados/` aparte. **Final: 26 exámenes distintos** (2024-03-05 →
+  2026-12-01; los dos últimos bajados el 2026-12-07 de la página de exámenes tipo de la UDB
+  Matemática, `frba.utn.edu.ar/udb_matematica/examenes-tipo-analisis-matematico-ii/`, que
+  publica cada mesa nueva) indexados en `final/examenes/INDICE.md`, con `resueltos/` (12 resoluciones
+  + respuestas oficiales del 2024-07-23) y `duplicados/` aparte. 22 de los PDFs tienen
   capa de texto; sólo 4 son escaneos que requirieron visión.
+- **Aula virtual (MCP `utn`):** el curso `Análisis Matemático II - Z2064 - 2024` (`/curso/151`,
+  Prof. Stefanini) tiene apunte por unidad, 23 actividades resueltas y las clases en YouTube.
+  **Decisión de Lucho (2026-12-07): no se usa para el final**, porque el final es del jefe de
+  cátedra. No hay tabla "Fuentes del aula por tema" para esta materia: las guías del final
+  salen de los finales indexados, sus resoluciones y el material ya generado en el repo.
 
 ## Leyenda de tags (para `examenes/INDICE.md`)
 
@@ -115,4 +130,4 @@ calcular).
 |---|---|---|---|---|---|---|---|---|---|
 | Segundo parcial (+recu) | ✅ 19 | ✅ 17 exámenes distintos | ✅ | ✅ | ✅ (recu 2ª inst. 2026-07-31) | ✅ (vacío, listo para usar) | ✅ 61 cartas | ✅ | ✅ 1 |
 | Primer parcial (+recu) | — | ✅ 16 reales + 2 sim. | ✅ | — | _(viejo, del 17/7)_ | — | — | ✅ | — |
-| **Final (2026-09-29)** | — (usa los del 2P + ambos machetes) | ✅ **24 finales** + 12 resueltos | ✅ | — | ✅ (recalculado 2026-09-20) | ✅ | ✅ 26 cartas | ✅ unificado 1P+2P | — |
+| **Final (2026-12-16, 2º intento)** | 🟡 **guías "desde cero" en curso** (al 2026-12-07 sólo está terminada y revisada la `05`; las `01–04`, `06` y `07` se estaban generando y hay que verificarlas antes de darlas por buenas) (`final/apuntes/md/01–07`: flujo, circulación, EDO, varias variables, extremos y Taylor, integrales múltiples, teóricos; organizadas por familia de ejercicio de final, con todos los ítems reales como "tu turno") | ✅ **26 finales** + 12 resueltos | ✅ (actualizada 2026-12-07) | — | ✅ (recalculado 2026-12-07, 9 días) | ✅ (final del 29/9 desaprobado, sin detalle) | ✅ 26 cartas | ✅ unificado 1P+2P (sobre 24 finales) | ✅ 3 (2026-09) |

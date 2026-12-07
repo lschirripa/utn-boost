@@ -15,6 +15,7 @@
 | #Stokes | (parte de las 5) | 🟡 | → |
 | #EDOSegundoOrden | 3× | 🟡 | → |
 | Teóricos T-A…T-D | 0× | — | — |
+| **Final real 2026-09-29** | 1× (rendido) | ❌ desaprobado | — |
 
 **Errores recurrentes detectados:** _(sin detalle: las sesiones del 20 al 22 se informaron sólo con cantidades)_
 
@@ -23,6 +24,14 @@
 ---
 
 ## Sesiones
+
+## 2026-09-29 — Final rendido: **desaprobado** (informado el 2026-12-07)
+
+- **Material:** el final real del 2026-09-29 (indexado el 2026-12-07 en `examenes/INDICE.md`). Lo que tomaron: **T1** definir derivada direccional + relación con el gradiente, y calcularla por definición en `x³/(x²+y²)`; **T2** dos V/F (plano tangente paralelo al `xy`; campo conservativo en `R² − {(0,0)}`); **P1** composición + plano tangente dado → dirección de derivada direccional máxima; **P2** masa entre paraboloide y cono (1er cuadrante en `x,y`); **P3** flujo por la semiesfera abierta `z = √(4 − x² − y²)` (Gauss con tapa); **P4** Green sobre una región cuyo borde es la solución de una EDO de 2º orden.
+- **Temas:** #DerivadaDireccional #Gradiente #PlanoTangente #Conservativo #ReglaCadena #MasaCuerpo #Flujo #Divergencia #Circulacion #Green #EDOSegundoOrden
+- **Resultado:** ❌ desaprobado. **Sin detalle** de qué ítems se intentaron ni dónde falló cada uno.
+- **Errores puntuales:** no especificados. _Pendiente: anotar con `/registrar` qué 3 ítems se eligieron y qué pasó en cada uno; es el dato que más reordena el plan de diciembre._
+- **Nota:** lectura sobre el enunciado (no sobre la hoja de Lucho): el teórico **no** fue ninguno de los cuatro preparados (independencia de la trayectoria, Green, Stokes, Gauss) sino del bloque de varias variables, que el plan de septiembre había dejado afuera. Es el primer final desaprobado de AM2 (`intentosFinal: 1` en `carrera/datos/estado.json`). Próxima mesa: **2026-12-16**.
 
 ## 2026-09-20 a 2026-09-22 — Circulación, un flujo más y EDO (informado el 2026-09-23)
 
