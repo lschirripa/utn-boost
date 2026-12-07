@@ -21,7 +21,7 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 | Materia | Cursada en | Hace | Intentos de final | Situación |
 |---|---|---|---|---|
 | AdC | 2020 | ~6 años | 0 de 4 | 🟠 contenido de hace 6 años: refrescar antes de rendir |
-| AM2 | 2026 | ~0 años | 0 de 4 | 🟢 |
+| AM2 | 2026 | ~0 años | 1 de 4 | 🟢 |
 | SySL | 2021 | ~5 años | 0 de 4 | 🟠 contenido de hace 5 años: refrescar antes de rendir |
 | F2 | 2025 | ~1 años | 0 de 4 | 🟢 |
 | SSOO | 2022 | ~4 años | 0 de 4 | 🟠 contenido de hace 4 años: refrescar antes de rendir |
@@ -31,7 +31,7 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 
 | Ventana | Fecha | Materia | Prepará desde | Carga | Score | Origen |
 |---|---|---|---|---|---|---|
-| dic-16 2026 | **2026-12-16** | AM2 — Análisis Matemático II | 2026-11-29 | 40 h (~17 días) | 59.9 | declarado |
+| dic-16 2026 | **2026-12-16** | AM2 — Análisis Matemático II | 2026-11-29 | 40 h (~17 días) | 68.2 | declarado |
 | dic-22 2026 | **2026-12-22** | AN — Análisis Numérico | 2026-12-08 | 35 h (~14 días) | 67.7 | declarado |
 
 - Sin ventana asignada todavía: AdC, BD, F2, SSOO, SySL (cargá más ventanas en `calendario.json` o entran en la proyección).
@@ -53,15 +53,22 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 
 | # | Materia | Score | Urgencia | Impacto | Proximidad | Esfuerzo |
 |---|---|---|---|---|---|---|
-| 1 | **AN** | **61.6** | 5 | 26.8 | 23.6 | 6.2 |
-| 2 | **SySL** | **60.8** | 20.8 | 35 | 0 | 5 |
-| 3 | **AM2** | **59.9** | 0 | 30.9 | 24 | 5 |
+| 1 | **AM2** | **68.2** | 8.3 | 30.9 | 24 | 5 |
+| 2 | **AN** | **61.6** | 5 | 26.8 | 23.6 | 6.2 |
+| 3 | **SySL** | **60.8** | 20.8 | 35 | 0 | 5 |
 | 4 | **AdC** | **55.6** | 25 | 26.8 | 0 | 3.8 |
 | 5 | **SSOO** | **34.1** | 16.7 | 12.4 | 0 | 5 |
 | 6 | **BD** | **29** | 12.5 | 10.3 | 0 | 6.2 |
 | 7 | **F2** | **15.4** | 4.2 | 6.2 | 0 | 5 |
 
 <details><summary>Desglose completo de cada score</summary>
+
+**AM2** → 68.2/100
+
+- urgencia (peso 0.25): sin intentos usados (4 disponibles) → aporta 8.3
+- impacto (peso 0.35): 1 inmediatas, 3 directas, 6 aguas abajo → Sim → aporta 30.9
+- proximidad (peso 0.25): final el 2026-12-16 (en 14 días) → aporta 24
+- esfuerzo (peso 0.15): 40 h estimadas (default por nivel 2 (config.json)) → aporta 5
 
 **AN** → 61.6/100
 
@@ -75,13 +82,6 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 - urgencia (peso 0.25): regularizada hace ~5 años (2021): contenido a refrescar → aporta 20.8
 - impacto (peso 0.35): 2 inmediatas, 3 directas, 5 aguas abajo → IyCS, SI → aporta 35
 - proximidad (peso 0.25): sin ventana asignada → aporta 0
-- esfuerzo (peso 0.15): 40 h estimadas (default por nivel 2 (config.json)) → aporta 5
-
-**AM2** → 59.9/100
-
-- urgencia (peso 0.25): regularizada hace ~0 años (2026): contenido a refrescar → aporta 0
-- impacto (peso 0.35): 1 inmediatas, 3 directas, 6 aguas abajo → Sim → aporta 30.9
-- proximidad (peso 0.25): final el 2026-12-16 (en 14 días) → aporta 24
 - esfuerzo (peso 0.15): 40 h estimadas (default por nivel 2 (config.json)) → aporta 5
 
 **AdC** → 55.6/100

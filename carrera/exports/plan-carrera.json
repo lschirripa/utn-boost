@@ -103,9 +103,9 @@
     },
     {
       "codigo": "AM2",
-      "usados": 0,
+      "usados": 1,
       "maximo": 4,
-      "restantes": 4,
+      "restantes": 3,
       "situacion": "ok",
       "mensaje": "sin intentos usados (4 disponibles)"
     },
@@ -216,15 +216,15 @@
         },
         "score": {
           "codigo": "AM2",
-          "total": 59.9,
-          "explicacion": "59.9/100 = urgencia 0 + impacto 30.9 + proximidad 24 + esfuerzo 5",
+          "total": 68.2,
+          "explicacion": "68.2/100 = urgencia 8.3 + impacto 30.9 + proximidad 24 + esfuerzo 5",
           "componentes": [
             {
               "nombre": "urgencia",
-              "crudo": "regularizada hace ~0 años (2026): contenido a refrescar",
-              "normalizado": 0.0,
+              "crudo": "sin intentos usados (4 disponibles)",
+              "normalizado": 0.333,
               "peso": 0.25,
-              "aporte": 0.0
+              "aporte": 8.3
             },
             {
               "nombre": "impacto",
@@ -258,9 +258,9 @@
         },
         "intentos": {
           "codigo": "AM2",
-          "usados": 0,
+          "usados": 1,
           "maximo": 4,
-          "restantes": 4,
+          "restantes": 3,
           "situacion": "ok",
           "mensaje": "sin intentos usados (4 disponibles)"
         },
@@ -400,6 +400,41 @@
   },
   "ranking": [
     {
+      "codigo": "AM2",
+      "total": 68.2,
+      "explicacion": "68.2/100 = urgencia 8.3 + impacto 30.9 + proximidad 24 + esfuerzo 5",
+      "componentes": [
+        {
+          "nombre": "urgencia",
+          "crudo": "sin intentos usados (4 disponibles)",
+          "normalizado": 0.333,
+          "peso": 0.25,
+          "aporte": 8.3
+        },
+        {
+          "nombre": "impacto",
+          "crudo": "1 inmediatas, 3 directas, 6 aguas abajo → Sim",
+          "normalizado": 0.882,
+          "peso": 0.35,
+          "aporte": 30.9
+        },
+        {
+          "nombre": "proximidad",
+          "crudo": "final el 2026-12-16 (en 14 días)",
+          "normalizado": 0.962,
+          "peso": 0.25,
+          "aporte": 24.0
+        },
+        {
+          "nombre": "esfuerzo",
+          "crudo": "40 h estimadas (default por nivel 2 (config.json))",
+          "normalizado": 0.333,
+          "peso": 0.15,
+          "aporte": 5.0
+        }
+      ]
+    },
+    {
       "codigo": "AN",
       "total": 61.6,
       "explicacion": "61.6/100 = urgencia 5 + impacto 26.8 + proximidad 23.6 + esfuerzo 6.2",
@@ -459,41 +494,6 @@
           "normalizado": 0.0,
           "peso": 0.25,
           "aporte": 0.0
-        },
-        {
-          "nombre": "esfuerzo",
-          "crudo": "40 h estimadas (default por nivel 2 (config.json))",
-          "normalizado": 0.333,
-          "peso": 0.15,
-          "aporte": 5.0
-        }
-      ]
-    },
-    {
-      "codigo": "AM2",
-      "total": 59.9,
-      "explicacion": "59.9/100 = urgencia 0 + impacto 30.9 + proximidad 24 + esfuerzo 5",
-      "componentes": [
-        {
-          "nombre": "urgencia",
-          "crudo": "regularizada hace ~0 años (2026): contenido a refrescar",
-          "normalizado": 0.0,
-          "peso": 0.25,
-          "aporte": 0.0
-        },
-        {
-          "nombre": "impacto",
-          "crudo": "1 inmediatas, 3 directas, 6 aguas abajo → Sim",
-          "normalizado": 0.882,
-          "peso": 0.35,
-          "aporte": 30.9
-        },
-        {
-          "nombre": "proximidad",
-          "crudo": "final el 2026-12-16 (en 14 días)",
-          "normalizado": 0.962,
-          "peso": 0.25,
-          "aporte": 24.0
         },
         {
           "nombre": "esfuerzo",
@@ -704,15 +704,15 @@
             },
             "score": {
               "codigo": "AM2",
-              "total": 64.0,
-              "explicacion": "64/100 = urgencia 0 + impacto 35 + proximidad 24 + esfuerzo 5",
+              "total": 72.3,
+              "explicacion": "72.3/100 = urgencia 8.3 + impacto 35 + proximidad 24 + esfuerzo 5",
               "componentes": [
                 {
                   "nombre": "urgencia",
-                  "crudo": "regularizada hace ~0 años (2026): contenido a refrescar",
-                  "normalizado": 0.0,
+                  "crudo": "sin intentos usados (4 disponibles)",
+                  "normalizado": 0.333,
                   "peso": 0.25,
-                  "aporte": 0.0
+                  "aporte": 8.3
                 },
                 {
                   "nombre": "impacto",
@@ -746,9 +746,9 @@
             },
             "intentos": {
               "codigo": "AM2",
-              "usados": 0,
+              "usados": 1,
               "maximo": 4,
-              "restantes": 4,
+              "restantes": 3,
               "situacion": "ok",
               "mensaje": "sin intentos usados (4 disponibles)"
             },

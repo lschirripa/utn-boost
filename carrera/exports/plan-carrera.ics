@@ -9,7 +9,7 @@ DTSTAMP:20261202T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:🎓 Final AM2 — Análisis Matemático II
-DESCRIPTION:Ventana dic-16 2026. Score 59.9. 59.9/100 = urgencia 0 + impacto 30.9 + proximidad 24 + esfuerzo 5
+DESCRIPTION:Ventana dic-16 2026. Score 68.2. 68.2/100 = urgencia 8.3 + impacto 30.9 + proximidad 24 + esfuerzo 5
 END:VEVENT
 BEGIN:VEVENT
 UID:utn-boost-am2-2026-12-16-prep
