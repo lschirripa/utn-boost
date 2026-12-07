@@ -257,7 +257,7 @@ límites sin calcular).
 - **T2b)** V/F: la circulación de `f = (y, −x)` por la semicircunferencia de radio 3, `y ≥ 0`, es `24π`. → #Circulacion #VoF
 - **P1)** `y_p` solución de `y' = 2x` con `y(1) = 4`. Con `∇F(1,0) = (1,−1)`, `F(1,0) = 0.5` y `G = y_p − 4F`, calcular `G(1.01, 2.02)` por aproximación lineal. ⚠ _En la copia corregida de `resueltos/2026-02-10_resuelto-fotos/` el `2.02` impreso está corregido a mano a `0.02` y así lo resuelven las dos resoluciones: se resuelve con `G(1.01, 0.02) ≈ 2.06`._ → #AproximacionLineal #EDOPrimerOrden
 - **P2)** Flujo de `F = (x, y, x + 2y + xz)` por `S: y = x²` con `0 ≤ z ≤ 9 − x²`, normal de segunda componente negativa. → #Flujo
-- **P3)** `Df = ((g(xy,y), h(x,y)), (3x, x))`. Si la integral de línea de `f` de `(2,0)` a `(−2,0)` por el eje `x` vale `−1/3`, calcularla entre los mismos puntos por `y = 4 − x²` con la misma orientación. → #Circulacion #Green
+- **P3)** `f ∈ C¹` en `R²` con matriz jacobiana `Df(x,y) = ((g(x,y), 3x), (y, h(x,y)))`. Si la integral de línea de `f` desde `(2,0)` hasta `(−2,0)` a lo largo del eje `x` vale `−1/3`, calcularla entre los mismos puntos por la curva `y = √(4 − x²)` con la misma orientación. _(Corregido el 2026-12-07 contra el PDF: la capa de texto mezcla las filas de la matriz y pierde la raíz.)_ → #Circulacion #Green
 - **P4)** `w = u² ln(2x−1)` con `u = f(x,y)` definida por `uy + e^{u−x} = 2`: plano tangente a `w = h(x,y)` en `(1,1,w₀)`. → #ReglaCadena #DerivacionImplicita #PlanoTangente
 
 ## 2026-02-24 · `2026-02-24_Final.pdf` ⚠ el encabezado trae `17/02/2026` **y** `24/02/2026`
@@ -433,4 +433,4 @@ Practicar uno sirve por todos los de su grupo:
 
 ---
 
-_Índice generado el 2026-09-09 a partir de la capa de texto de 20 PDFs y la lectura con visión de 4 escaneos; ampliado el 2026-12-07 con los finales del 2026-09-29 y 2026-12-01 (2 PDFs tipeados bajados de la página de exámenes tipo de la UDB Matemática); el mismo día se corrigieron nueve transcripciones (`2024-03-05 T2b`, `2024-05-10 P4`, `2024-07-30 T1b`, `2024-12-10 P1`, `2025-02-11 P4`, `2025-05-20 P1`, `2025-07-15 T1a`, `2026-02-10 P1`, `2026-02-24 P2`) y dos tags (`2026-02-24 P2` y `2026-07-14 P4` son EDO de 2º orden) al contrastarlas con las resoluciones mientras se armaban las guías._
+_Índice generado el 2026-09-09 a partir de la capa de texto de 20 PDFs y la lectura con visión de 4 escaneos; ampliado el 2026-12-07 con los finales del 2026-09-29 y 2026-12-01 (2 PDFs tipeados bajados de la página de exámenes tipo de la UDB Matemática); el mismo día se corrigieron diez transcripciones (`2024-03-05 T2b`, `2024-05-10 P4`, `2024-07-30 T1b`, `2024-12-10 P1`, `2025-02-11 P4`, `2025-05-20 P1`, `2025-07-15 T1a`, `2026-02-10 P1`, `2026-02-10 P3`, `2026-02-24 P2`) y dos tags (`2026-02-24 P2` y `2026-07-14 P4` son EDO de 2º orden) al contrastarlas con las resoluciones mientras se armaban las guías._
