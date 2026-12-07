@@ -1,10 +1,12 @@
 # Plan de estudio — Final AM2 · examen **miércoles 2026-12-16**
 
-> Examen: **2026-12-16** · Hoy: 2026-12-07 · **9 días restantes** (7 plenos + 2 recortados).
-> **Restricciones declaradas:** 2–3 h por día para AM2; el **martes 15/12 rendís el recuperatorio
-> del 1P de Análisis Numérico**, así que el lunes 14 y el martes 15 quedan recortados.
-> **Supuesto:** 2½ h de AM2 por día de martes 8 a domingo 13; 1 h el lunes 14; 45 min el martes 15
-> a la noche. Si son menos, ver «Si tenés menos horas».
+> Examen: **2026-12-16** · Hoy: 2026-12-07 · **9 días restantes** (7 útiles con horas repartidas + 2 recortados).
+> **Restricciones declaradas (2026-12-07):** desde el martes 8 tenés **unas 4 h por día en total**,
+> a repartir entre AM2 y Análisis Numérico; el **martes 15/12 rendís el 2º recuperatorio del 1P de
+> AN** y al día siguiente este final.
+> **Horas de AM2 que usa este plan:** 2½ h de martes 8 a viernes 11; 2 h el sábado 12 y el domingo
+> 13; ½ h el lunes 14; hasta 1½ h el martes 15 después de rendir AN. Total ≈ 16 h. El detalle y el
+> lado de AN están en «Reparto de horas con AN».
 > **Punto de partida:** final del 2026-09-29 rendido y **desaprobado** (sin detalle de qué ítems).
 > En septiembre habías hecho 4 flujos, 5 circulaciones y 3 EDO (todos 🟡), ningún teórico escrito
 > y nada de varias variables.
@@ -13,9 +15,39 @@
 
 ---
 
+## Reparto de horas con AN (tabla compartida entre las dos sesiones)
+
+Esta tabla es **la única fuente** del reparto: el plan de AN
+(`materias/analisis-numerico/primer-parcial/plan.md`) tiene que usar las mismas horas y turnos. Si
+una de las dos materias necesita mover algo, se cambia acá primero y se avisa a la otra sesión.
+
+| Día | 1er turno | 2º turno | AM2 | AN |
+|---|---|---|---|---|
+| Lun 2026-12-07 (hoy) | AM2 (45 min, si podés) | — | ¾ h | — |
+| Mar 2026-12-08 (feriado) | AM2 | AN | 2½ h | 1½ h |
+| Mié 2026-12-09 | AM2 | AN | 2½ h | 1½ h |
+| Jue 2026-12-10 | AM2 | AN | 2½ h | 1½ h |
+| Vie 2026-12-11 | AM2 | AN | 2½ h | 1½ h |
+| Sáb 2026-12-12 | AM2 | AN | 2 h | 2 h |
+| Dom 2026-12-13 | AM2 (simulacro, 2 h de corrido) | AN | 2 h | 2 h |
+| Lun 2026-12-14 (víspera de AN) | AN | AM2 (cierre) | ½ h | 3½ h |
+| Mar 2026-12-15 | **Rendís AN** | AM2, después del examen | hasta 1½ h | examen |
+| Mié 2026-12-16 | **Final de AM2** | — | examen | — |
+| **Total** | | | **≈ 16 h** | **13½ h** |
+
+- **Turnos:** hasta el domingo AM2 va primero (es material nuevo y el simulacro necesita 2 h sin
+  cortes); el lunes se invierte porque al otro día rendís AN. Si a AN le sirve otro orden un día,
+  se cambia el orden pero no las horas.
+- **Regla de choque (propuesta, falta tu OK):** si un día no llegás a las 4 h, el recorte sale de
+  AM2 el domingo 13 y el lunes 14 (AN es el último recuperatorio: si no lo aprobás, recursás la
+  materia; el final de AM2 tiene más mesas), y sale de AN de martes 8 a sábado 12 (ahí AM2 está
+  viendo por primera vez lo que definió el examen de septiembre).
+
+---
+
 ## ⚠️ No entra todo
 
-Son ~17 horas de AM2 y las 7 guías enteras llevan más del doble. Triaje, con el porqué:
+Son ~16 horas de AM2 y las 7 guías enteras llevan más del doble. Triaje, con el porqué:
 
 | Decisión | Qué | Por qué |
 |---|---|---|
@@ -39,22 +71,22 @@ hasta terminar. Los ítems con ★ son los de las dos últimas mesas.
 | Día | Foco | Entregable del día |
 |---|---|---|
 | **Lun 2026-12-07** (hoy, 45 min) | Autopsia del 29/9 | Con el enunciado del `2026-09-29` adelante (está en `INDICE.md`), anotá qué 3 ítems elegiste y qué pasó en cada uno, y pasámelo para `/registrar`. Después leé `estrategia.md` §0–§2. |
-| **Mar 2026-12-08** (feriado) | 🔴 **Flujo** — guía 01 | ★`2026-09-29 P3` (semiesfera abierta: tapa + Gauss; es el que te tomaron) · ★`2026-12-01 P3` (esfera ∩ cono, 1er octante) · `2026-07-28 P1` (lo tenías 🟡) · ★`2026-12-01 T2b` (V/F de signo, flujo directo por un plano). Antes: 20 min de guía 06, sólo coordenadas y límites. |
-| **Mié 2026-12-09** | 🔴 **Circulación I: conservativo y Green** — guía 02 | `2026-07-28 P2` (Green, cuarto de elipse) · `2026-07-14 P3` (Green con curva abierta) · ★`2026-09-29 T2b` (V/F conservativo en `R² − {0}`) · `2026-07-14 P4` (hallar `g`: quedó pendiente desde septiembre). |
-| **Jue 2026-12-10** | 🔴 **EDO** — guía 03, y los dos Green que la traen adentro | `2026-07-28 P3` (2º orden) · ★`2026-09-29 P4` **completo** (EDO de 2º orden con condiciones → región → Green) · ★`2026-12-01 P4` **completo** (haz ortogonal a `y² = Cx⁴` → región → Green) · ★`2026-12-01 T2a` (V/F: ecuación diferencial de una familia). |
-| **Vie 2026-12-11** | 🔴 **Varias variables** — guía 04 | ★`2026-09-29 T1` (definir derivada direccional + calcularla por definición) · ★`2026-12-01 T1` (función implícita: condiciones, verificar, direccional máxima) · ★`2026-09-29 P1` (composición + plano tangente dado) · ★`2026-12-01 P1` (plano tangente ⊥ recta tangente) · ★`2026-09-29 T2a` (V/F plano tangente). |
-| **Sáb 2026-12-12** | 🔴 **Teóricos + Stokes** — guía 07 y guía 02 (Stokes) | **En papel, de memoria, comparando con la guía 07:** derivada direccional (definición + demostración de `f'(X₀,ǔ) = ∇f·ǔ`), función implícita (condiciones), Green (+ fórmula del área), Stokes, Gauss (+ por qué no va directo en una abierta). Después Stokes: ★`2026-12-01 P2` · `2026-07-14 T1b`. Si sobra: «Resumen en una página» de la guía 05. |
-| **Dom 2026-12-13** | 🔴 **Simulacro cronometrado** | 2 h exactas, eligiendo **1 T + 2 P en los primeros 10 minutos** y dejando los otros tres en blanco. Pedime `/simulacro` (sale uno nuevo con el esqueleto de septiembre/diciembre: T1 de varias variables, T2 doble V/F, Green con EDO). Corregir 30 min y `/registrar` con errores concretos. |
-| **Lun 2026-12-14** (víspera de AN, 1 h) | 🟠 Huecos del simulacro | Rehacer **sólo** lo que falló el domingo. Si salió todo: `2026-09-29 P2` (masa, guía 06). |
-| **Mar 2026-12-15** (rendís AN; 45 min a la noche) | 🟡 Repaso liviano | Los cinco enunciados del sábado escritos de memoria, una vez. «Resumen en una página» de las guías 01, 02 y 03. **Nada nuevo.** Dormir. |
+| **Mar 2026-12-08** (feriado, 2½ h) | 🔴 **Flujo** — guía 01 | ★`2026-09-29 P3` (semiesfera abierta: tapa + Gauss; es el que te tomaron) · ★`2026-12-01 P3` (esfera ∩ cono, 1er octante) · `2026-07-28 P1` (lo tenías 🟡) · ★`2026-12-01 T2b` (V/F de signo, flujo directo por un plano). Antes: 20 min de guía 06, sólo coordenadas y límites. |
+| **Mié 2026-12-09** (2½ h) | 🔴 **Circulación I: conservativo y Green** — guía 02 | `2026-07-28 P2` (Green, cuarto de elipse) · `2026-07-14 P3` (Green con curva abierta) · ★`2026-09-29 T2b` (V/F conservativo en `R² − {0}`) · `2026-07-14 P4` (hallar `g`: quedó pendiente desde septiembre). |
+| **Jue 2026-12-10** (2½ h) | 🔴 **EDO** — guía 03, y los dos Green que la traen adentro | `2026-07-28 P3` (2º orden) · ★`2026-09-29 P4` **completo** (EDO de 2º orden con condiciones → región → Green) · ★`2026-12-01 P4` **completo** (haz ortogonal a `y² = Cx⁴` → región → Green) · ★`2026-12-01 T2a` (V/F: ecuación diferencial de una familia). |
+| **Vie 2026-12-11** (2½ h) | 🔴 **Varias variables** — guía 04 | ★`2026-09-29 T1` (definir derivada direccional + calcularla por definición) · ★`2026-12-01 T1` (función implícita: condiciones, verificar, direccional máxima) · ★`2026-09-29 P1` (composición + plano tangente dado) · ★`2026-12-01 P1` (plano tangente ⊥ recta tangente) · ★`2026-09-29 T2a` (V/F plano tangente). |
+| **Sáb 2026-12-12** (2 h) | 🔴 **Teóricos + Stokes** — guía 07 y guía 02 (Stokes) | **En papel, de memoria, comparando con la guía 07:** derivada direccional (definición + demostración de `f'(X₀,ǔ) = ∇f·ǔ`), función implícita (condiciones), Green (+ fórmula del área), Stokes, Gauss (+ por qué no va directo en una abierta). Después Stokes: ★`2026-12-01 P2`. Si sobra: `2026-07-14 T1b` y el «Resumen en una página» de la guía 05. |
+| **Dom 2026-12-13** (2 h, de corrido) | 🔴 **Simulacro cronometrado** | 2 h exactas, eligiendo **1 T + 2 P en los primeros 10 minutos** y dejando los otros tres en blanco. Pedime `/simulacro` antes (sale uno nuevo con el esqueleto de septiembre/diciembre: T1 de varias variables, T2 doble V/F, Green con EDO). **No se corrige hoy:** guardá las hojas para el lunes. |
+| **Lun 2026-12-14** (víspera de AN, ½ h al final del día) | 🟠 Corrección del simulacro | Corregir los 3 ítems del domingo contra la resolución, marcar qué falló y pasármelo para `/registrar`. Nada más: el día es de AN. |
+| **Mar 2026-12-15** (rendís AN; después, hasta 1½ h) | 🟡 Huecos + repaso liviano | Rehacer **sólo** lo que falló en el simulacro (hasta 45 min). Los cinco enunciados del sábado escritos de memoria, una vez. «Resumen en una página» de las guías 01, 02 y 03. **Nada nuevo.** Dormir. |
 | **Mié 2026-12-16** | **Examen** | Ver abajo. |
 
 ---
 
 ## Si tenés menos horas
 
-- **2 h/día:** de cada día se cae el último ítem de la lista (queda para el lunes 14). El
-  simulacro del domingo y los teóricos del sábado **no se tocan**.
+- **Un día AM2 queda en 2 h (martes a viernes):** se cae el último ítem de la lista de ese día
+  y no se recupera. El simulacro del domingo y los teóricos del sábado **no se tocan**.
 - **Perdés un día entero:** se funden miércoles y jueves (Green + EDO en un solo día: `2026-07-28 P2`,
   `2026-09-29 P4` completo, `2026-12-01 T2a`) y lo demás corre un día.
 - **Perdés dos días:** corré `/plan`. El mínimo para presentarte con chances: flujo (martes),
@@ -73,20 +105,25 @@ hasta terminar. Los ítems con ★ son los de las dos últimas mesas.
    la orientación. «Todas las respuestas deben ser justificadas» es consigna del examen.
 5. No tocar los otros 3 hasta tener los 3 elegidos pasados en limpio.
 
-## Qué cambió respecto del plan anterior (2026-09-23)
+## Qué cambió respecto del plan anterior (2026-12-07, a la mañana)
 
-- **Fecha:** del 2026-09-29 (rendido, desaprobado) al 2026-12-16.
-- **Entra varias variables** (un día entero) — antes estaba afuera; es lo que tomaron de teórico
-  en septiembre y diciembre.
-- **Teóricos:** de cuatro (independencia de la trayectoria, Green, Stokes, Gauss) a cinco, con
-  derivada direccional y función implícita primero; independencia de la trayectoria baja a lectura.
-- **EDO sube** de «tercer práctico de respaldo» a día propio, pegada a Green.
-- **Material:** se estudia desde las 7 guías nuevas en vez de machete + apuntes del 2P.
-- **Un simulacro en vez de dos**, por horas.
+- **Horas:** de «2–3 h por día para AM2» a **4 h totales por día compartidas con AN** desde el
+  martes 8 (dato tuyo). AM2 queda en ≈ 16 h (antes ≈ 17 h): casi lo mismo, pero ahora con el
+  lado de AN escrito.
+- **Sábado 12:** baja de 2½ h a 2 h para que AN tenga 2 h; `2026-07-14 T1b` (Stokes) pasa a «si
+  sobra».
+- **Simulacro del domingo 13:** se mantiene entero (2 h), pero la corrección pasa al lunes 14.
+- **Lunes 14:** de 1 h de huecos a ½ h de corrección; el resto del día es de AN.
+- **Martes 15:** los huecos del simulacro se rehacen después de rendir AN (antes eran sólo 45 min
+  de enunciados).
+- **Sección nueva:** «Reparto de horas con AN», que es la tabla que comparten las dos sesiones.
+- Los temas, las guías y los ítems de cada día **no cambian**.
 
 ---
 
 *Generado el 2026-12-07 con: MATERIA.md (examen 2026-12-16), estrategia.md (actualizada
-2026-12-07, 26 finales), registro.md (final del 2026-09-29 desaprobado, sin detalle; sesiones de
-septiembre en 🟡), que-saltear.md (no existe), input del usuario (2–3 h/día; rinde AN el 15/12;
-el final lo arma el jefe de cátedra).*
+2026-12-07, 26 finales; ya no quedan finales a ciegas, el simulacro se genera), registro.md (final
+del 2026-09-29 desaprobado, sin detalle; sesiones de septiembre en 🟡), que-saltear.md (no existe),
+input del usuario (unas 4 h por día en total desde el martes 8, compartidas con AN; rinde el 2º
+recuperatorio de AN el 2026-12-15; la preparación de AN se ve en su propia sesión; el final lo
+arma el jefe de cátedra).*
