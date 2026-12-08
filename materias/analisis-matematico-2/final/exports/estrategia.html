@@ -320,10 +320,75 @@ El plan vivo está en [`plan.md`](plan.md) (recalculado el 2026-12-07). Esquelet
 
 ---
 
+## Anexo C — ¿Se puede predecir la mesa del 2026-12-16? (análisis de patrones, 2026-12-07)
+
+Se probaron las hipótesis una por una sobre los 26 finales del `INDICE.md` (similitud de tags
+entre pares de exámenes, comparada contra el parecido promedio entre dos finales cualquiera, que
+es 0,31). Con 26 exámenes sólo se detectan patrones fuertes: lo marcado «sugerente» puede ser azar.
+
+### Lo que NO predice
+
+| Hipótesis | Resultado |
+|---|---|
+| Los finales del mismo mes se parecen entre años (diciembre con diciembre) | **No.** Parecido 0,32 contra 0,31 de base. Ningún tema cae más en diciembre de forma confiable. |
+| La 3ª mesa de diciembre se parece a la 3ª de diciembre del año anterior | **No.** 0,33 contra 0,31. |
+| El final se parece al inmediatamente anterior | **No.** 0,30 contra 0,31. Lo que cayó en la mesa pasada no es ni más ni menos probable. |
+| «Hace mucho que no cae, entonces toca» | **Casi nunca.** Los intervalos entre apariciones son irregulares en casi todos los temas. Excepciones: área de superficie (cada 3–4 mesas: van 4 sin caer) y el práctico de integrales múltiples (nunca faltó 3 mesas seguidas; faltó en la última). |
+| Rachas del tipo de flujo o de la herramienta de circulación | **No.** El siguiente repite el tipo 44 % (flujo) y 28 % (circulación); por azar sería 41 % y 26 %. |
+
+### Lo que SÍ predice
+
+1. **Cupos fijos.** En los últimos 10 finales hubo siempre flujo, circulación, EDO y cálculo
+   diferencial (10 de 10 cada uno). Es la base del plan y no cambia.
+2. **2026 es más predecible que antes.** Los finales de 2026 se parecen entre sí 0,38; los de
+   2024 y 2025, 0,28. Los más parecidos a las dos últimas mesas son `2026-07-14`, `2026-07-28` y
+   `2026-05-19`. Practicar con finales de 2026 rinde más que con los viejos.
+3. **Formato de los teóricos.** En las últimas 5 mesas el T2 trae V/F (en 2026 hubo V/F en 7 de 8
+   finales; antes, en 6 de 18). El T1 fue «definir o enunciar + aplicar» en 7 de 8.
+4. **Los enunciados teóricos de 2026 salen de una lista corta.** De los 12 que se pidieron en
+   2026, 10 son Green (3), Gauss (2), Stokes (2), derivada direccional (2) y función implícita (1).
+   Los otros dos: jacobiano de polares y «diferenciable ⇒ derivable». No hubo extremos, punto
+   regular ni independencia de la trayectoria. Son los cinco del sábado 12.
+5. **Teórico y práctico no repiten tema dentro del mismo examen** (el patrón más firme: 21
+   coincidencias contra 35 esperadas, p ≈ 0,0001). Sirve el día del examen:
+   - Green en el teórico → el práctico de circulación fue Stokes o no hubo (5 de 6).
+   - Stokes en el teórico → el práctico fue Green o no hubo (4 de 4).
+   - Gauss en el teórico → el práctico de flujo no fue por Gauss (4 de 4).
+6. **Sugerente (4 casos): la 3ª mesa de un turno reusa moldes de la 1ª.** Parecido 0,36 contra
+   0,31, y subiendo (0,33 en dic-2025; 0,54 en feb-2026). En dic-2025: Stokes con plano ∩ cilindro
+   en P2 las dos veces, «definir + función partida» en T2 las dos veces. En feb-2026: Green +
+   área, flujo por superficie abierta, implícita + plano tangente y aproximación lineal. Para el
+   16: `2026-12-01` es el final a rehacer entero.
+7. **Sugerente (4 casos): los teóricos de la 2ª y la 3ª mesa de un turno nunca compartieron tema**
+   (por azar pasa 1 de cada 60 veces). Cuando se publique la 2ª mesa de diciembre de 2026, sus
+   teóricos son los menos probables para el 16.
+
+### Final esperado para el 16/12
+
+Las probabilidades son frecuencias de 2026 (8 finales): orientan, no garantizan.
+
+| Ítem | Lo más probable | Frecuencia en 2026 |
+|---|---|---|
+| T1 | Enunciar o definir + aplicar, de la lista de cinco | 7 de 8 con ese formato; 10 de 12 enunciados de la lista |
+| T2 | Dos V/F de cuentas cortas (plano tangente, ED de una familia, conservativo, signo de un flujo, límites en cilíndricas) | 5 de las últimas 5 |
+| Práctico de flujo | Por Gauss (cerrada, o abierta + tapa) | flujo 7 de 8; por Gauss las últimas 5 |
+| Práctico de circulación | Green; con una EDO o un haz ortogonal adentro | Green 6 de 8; con EDO adentro 4 de 8 (3 de las últimas 4) |
+| Práctico de cálculo diferencial | Plano tangente paralelo/perpendicular, o dirección de máxima con implícita o composición | 7 de 8 |
+| Cuarto práctico (comodín) | Masa, volumen o área de superficie; si no, EDO suelta, Stokes o extremos | integrales múltiples 3 de 8 |
+
+- **Si el T1 sigue en cálculo diferencial** (lo fue en las últimas 3 mesas), los enunciados de ese
+  bloque que todavía no salieron en esta racha son diferenciabilidad (guía 07 §3) y gradiente
+  perpendicular al conjunto de nivel (guía 07 §9). Es una apuesta, no un patrón medido: leerlos
+  sólo si sobra tiempo el sábado.
+- **Cada una de las dos últimas mesas trajo un ítem que no estaba en el dataset.** Va a haber
+  alguno imposible de anticipar; para eso está la regla de elegir 3 de 6.
+
+---
+
 _Generado el 2026-09-09 y actualizado el 2026-12-07 (26 finales, intento del 2026-09-29
 desaprobado, 7 guías nuevas) · Fuentes: `examenes/INDICE.md` (26 finales), `apuntes/md/` (7 guías),
 `registro.md`, `repaso/machete.md`, `segundo-parcial/apuntes/md/` (19 apuntes),
-`carrera/datos/calendario.json`._
+`carrera/datos/calendario.json`. Anexo C: análisis de patrones del 2026-12-07 sobre `examenes/INDICE.md`._
 
 </script>
 
