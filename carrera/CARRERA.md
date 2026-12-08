@@ -90,6 +90,13 @@ acomodás. Se abre en cualquier navegador, sin internet ni servidor.
   Para habilitar una cursada cuenta la mesa entera, igual que en el motor: si el
   llamado cae con el cuatrimestre ya empezado queda un aviso para confirmar la
   inscripción.
+- **Finales sin cursar**: con `vista.finales_de_materias_sin_cursar: false` en
+  `config.json` el tablero abre mostrando solo los finales que adeudás (materias
+  regularizadas o en curso). Los de materias todavía sin cursar no se dibujan:
+  se acomodan solos en la primera mesa libre después del cierre de su cursada
+  (si movés la cursada, el final la sigue) y siguen contando para la fecha de
+  graduación. El tilde "finales sin cursar" de la barra los muestra para
+  espiarlos o moverlos a mano; no se guarda: manda `config.json`.
 - **✨ promoción**: marcás una cursada como "promociono por parciales" y su final
   desaparece del plan. **Desaprobados**: contador por final (a los 4, la materia
   pide recursada y el tablero te hace arrastrar su cursada de nuevo).
@@ -124,7 +131,7 @@ acomodás. Se abre en cualquier navegador, sin internet ni servidor.
       "duration": "cuatrimestral", // opcional: "anual" para PFinal (default cuatrimestral)
       "slug": "analisis-matematico-2", // opcional: carpeta en materias/ (enlaza las skills)
       "intentosFinal": 0,          // opcional: finales ya desaprobados de esta materia
-      "promocionable": true,       // opcional: la cátedra ofrece promoción (solo informativo)
+      "promocionable": true,       // opcional: la cátedra ofrece promoción (solo informativo: NO saca el final del plan)
       "asumirPromocion": false,    // opcional: el plan asume que promocionás (sin final)
       "regularidadHasta": "2027-03-01" // opcional: solo se usa si vigencia modo "anios"
     }
@@ -266,6 +273,7 @@ condiciones explícitas) / ❌ inalcanzable (con qué haría falta cambiar).
 | `scoring` | `pesos` | 0.25/0.35/0.25/0.15 | urgencia/impacto/proximidad/esfuerzo |
 | | `horizonte_antiguedad_anios` | 6 | A cuántos años de cursada la urgencia por olvido es máxima |
 | `horizonte` | `max_cuatrimestres` | 24 | Techo de la simulación |
+| `vista` | `finales_de_materias_sin_cursar` | true | false = plan-carrera.md/html y el tablero muestran solo los finales adeudados (regularizadas o en curso); el cálculo no cambia |
 | `objetivos` | `horas_por_dia_tope` | 8 | Más que esto = target inalcanzable |
 
 ## Qué NO hace (a propósito)

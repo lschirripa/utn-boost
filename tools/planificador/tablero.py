@@ -172,6 +172,8 @@ def construir_payload(resultado: Resultado) -> dict:
             "diasMinEntreFinales": int(config.finales["dias_minimos_entre_finales"]),
             "parcialAntes": int(config.finales["bloqueo_parcial_dias_antes"]),
             "parcialDespues": int(config.finales["bloqueo_parcial_dias_despues"]),
+            # false = el tablero abre sin los finales de materias todavía sin cursar.
+            "mostrarFinalesSinCursar": config.mostrar_finales_sin_cursar,
         },
         "materias": materias,
         "correlativas": [

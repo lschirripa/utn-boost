@@ -10,7 +10,7 @@ from __future__ import annotations
 import html
 from datetime import date, timedelta
 
-from .salidas import Resultado
+from .salidas import Resultado, finales_a_mostrar, finales_ocultos
 
 # Paleta por estado (claro, oscuro se ajusta con CSS vars).
 COLORES = {
@@ -294,7 +294,7 @@ def _semestres(resultado: Resultado) -> str:
             f'<div class="final">🎓 <b>{_esc(f.codigo)}</b> {f.fecha.strftime("%d/%m/%Y")}'
             + (" <i>(est.)</i>" if f.ventana_estimada else "")
             + "</div>"
-            for f in periodo.finales
+            for f in finales_a_mostrar(datos, periodo.finales)
         ]
         etiqueta = periodo.cuatrimestre.etiqueta
         if not periodo.inscripcion_abierta and not periodo.nuevas:
@@ -307,7 +307,14 @@ def _semestres(resultado: Resultado) -> str:
             + "".join(finales)
             + "</div>"
         )
-    return '<div class="semestres">' + "".join(tarjetas) + "</div>"
+    ocultos = finales_ocultos(datos, resultado.proyeccion)
+    nota = (
+        f'<p class="sub">Se muestran solo los finales que adeudás hoy. Hay {ocultos} finales de '
+        "materias todavía sin cursar que no se dibujan: siguen contando para la fecha de graduación.</p>"
+        if ocultos
+        else ""
+    )
+    return '<div class="semestres">' + "".join(tarjetas) + "</div>" + nota
 
 
 # --------------------------------------------------------------------------

@@ -220,6 +220,7 @@ dialog pre {
     <select id="selMax"></select>
   </label>
   <label class="stat" title="Abril y octubre: aplican pocas materias. Ocultas salvo que tengan un final ubicado."><input type="checkbox" id="chkEspeciales">mesas especiales</label>
+  <label class="stat" id="lblFuturos" title="Finales de materias que todavía no cursaste. Destildado se ven solo los que adeudás: los otros se acomodan solos después de cada cursada y siguen contando para la fecha de graduación."><input type="checkbox" id="chkFuturos">finales sin cursar <span id="cntFuturos"></span></label>
   <span class="espacio"></span>
   <button id="btnDeshacer" title="Vuelve al plan que generó /carrera (con lo que ya tenías fijado) y descarta los cambios de este tablero">↺ Deshacer</button>
   <button id="btnSoltar" title="Suelta todas las ubicaciones fijadas y muestra el plan que arma el motor solo">🧹 Soltar pins</button>
@@ -301,7 +302,9 @@ const cursandoAhora = DATOS.materias.filter(m => m.estado === "cursando").map(m 
 /* ---------------- estado ---------------- */
 // S = estado editable del tablero (lo que se exporta). UI = preferencias de vista.
 let S = null;
-const UI = { especiales: false, avisos: false, abierta: null };
+// `futuros`: si se dibujan los finales de materias todavía sin cursar. Arranca como diga config.json
+// (vista.finales_de_materias_sin_cursar) y el tilde de la barra es solo para espiar: no se guarda.
+const UI = { especiales: false, futuros: DATOS.config.mostrarFinalesSinCursar !== false, avisos: false, abierta: null };
 
 function estadoDesde(base, conPins) {
   const s = {
@@ -358,6 +361,10 @@ const esPromo = c => S.promociones.includes(c);
 const intentosDe = c => S.intentos[c] ?? (porCodigo[c].intentos || 0);
 const agotada = c => intentosDe(c) >= DATOS.config.intentosMaximo;
 const mat = c => porCodigo[c];
+// Final de una materia que todavía no se cursó: tentativo (falta la cursada y puede promocionarse).
+const esFuturo = c => mat(c).estado === "bloqueada";
+// Con la vista "finales sin cursar" apagada no se dibuja, y el tablero lo acomoda solo.
+const oculto = c => !UI.futuros && esFuturo(c);
 
 // ¿Necesita tarjeta de cursada? bloqueada sin cursar, o regularizada con intentos agotados (recursar).
 function necesitaCursada(c) {
@@ -439,6 +446,30 @@ function aprobadaParaCursar(c) {
   return clave && mesas[clave] ? mesas[clave].desde : null;
 }
 
+// Con los finales de materias sin cursar ocultos, el tablero los acomoda solo: cada uno va a la
+// primera mesa común que abre después del cierre de su cursada y tiene un llamado libre. Solo toca
+// los que quedaron mal parados (sin mesa, o con la mesa antes del cierre): el resto sigue donde lo
+// puso el motor. Sin cursada ubicada no hay final que acomodar.
+function acomodarOcultos() {
+  if (UI.futuros) return;
+  const cierre = c => S.cursadas[c] ? cierreDeCursada(c, S.cursadas[c]) : null;
+  const orden = c => (cierre(c) || "9999") + c;
+  const codigos = DATOS.materias.map(m => m.codigo).filter(c => esFuturo(c) && necesitaFinal(c))
+    .sort((a, b) => orden(a) < orden(b) ? -1 : 1);
+  const comunes = DATOS.mesas.filter(m => !m.especial).sort((a, b) => a.desde < b.desde ? -1 : 1);
+  for (const c of codigos) {
+    const fin = cierre(c);
+    const clave = S.finales[c];
+    if (fin && clave && mesas[clave] && fechaDeLlamado(c, clave) >= fin) continue;
+    delete S.finales[c];
+    S.fijadas = S.fijadas.filter(f => f !== "f:" + c);
+    if (!fin) continue;
+    const candidatas = comunes.filter(m => m.fechas[0] >= fin);
+    const destino = candidatas.find(m => finalesEn(m.clave).length < m.llamados) || candidatas[0];
+    if (destino) S.finales[c] = destino.clave;
+  }
+}
+
 /* ---------------- validación ---------------- */
 // Cada aviso lleva `tipo` ("c" cursada / "f" final) para pintarlo solo en la tarjeta que lo causa.
 function validar() {
@@ -470,7 +501,8 @@ function validar() {
         const habilita = aprobadaParaCursar(req);
         const aEn = aprobadaEn(req);
         if (!habilita || habilita >= bloque.inicio) {
-          marca(c, "err", `necesita ${req} APROBADA antes de ${bloque.etiqueta}` + (aEn ? ` (recién el ${fmt(aEn)})` : " (no está en el plan)"), "c");
+          marca(c, "err", `necesita ${req} APROBADA antes de ${bloque.etiqueta}` + (aEn ? ` (recién el ${fmt(aEn)})` : " (no está en el plan)")
+            + (oculto(req) && !esPromo(req) ? ` — el final de ${req} está oculto: tildá «finales sin cursar» para moverlo` : ""), "c");
           if (aEn) marca(req, "warn", `así ubicado bloquea la cursada de ${c} en ${bloque.etiqueta} (te necesita aprobada antes)`, esPromo(req) ? "c" : "f");
         } else if (aEn > bloque.inicio) {
           marca(req, "warn", `rinde el ${fmt(aEn)}, con ${bloque.etiqueta} ya empezado: confirmá que llegás a inscribirte a ${c}`, "f");
@@ -508,6 +540,7 @@ function validar() {
     if (!regDesde) marca(c, "err", "no llega regularizada: ubicá antes su cursada", "f");
     else if (regDesde > fecha) marca(c, "err", `la cursada cierra el ${fmt(regDesde)}, después de esta mesa`, "f");
     if (rec && fecha < rec) marca(c, "err", `recursada: recién puede rendir después del ${fmt(rec)}`, "f");
+    if (oculto(c)) continue;   // tentativo y fuera de la vista: sin avisos de mesa ni de preparación
     if (mesa.especial) marca(c, "warn", "mesa especial: aplican pocas materias, confirmá que la tuya entra", "f");
     if (!agotada(c) && intentosDe(c) === DATOS.config.intentosMaximo - 1)
       marca(c, "warn", "último intento disponible: si lo desaprobás, se recursa", "f");
@@ -518,14 +551,20 @@ function validar() {
         marca(c, "warn", `su preparación pisa el parcial ${p.codigo} P${p.numero} (${fmt(p.fecha)})`, "f");
     }
   }
-  // Finales demasiado pegados.
-  colocados.sort((a, b) => a.fecha < b.fecha ? -1 : 1);
-  for (let i = 1; i < colocados.length; i++) {
-    const gap = difDias(colocados[i].fecha, colocados[i - 1].fecha);
+  // Finales demasiado pegados (entre los que están a la vista).
+  const visibles = colocados.filter(x => !oculto(x.c)).sort((a, b) => a.fecha < b.fecha ? -1 : 1);
+  for (let i = 1; i < visibles.length; i++) {
+    const gap = difDias(visibles[i].fecha, visibles[i - 1].fecha);
     if (gap < DATOS.config.diasMinEntreFinales) {
-      marca(colocados[i].c, "warn", `queda a ${gap} días del final de ${colocados[i - 1].c}`, "f");
-      marca(colocados[i - 1].c, "warn", `queda a ${gap} días del final de ${colocados[i].c}`, "f");
+      marca(visibles[i].c, "warn", `queda a ${gap} días del final de ${visibles[i - 1].c}`, "f");
+      marca(visibles[i - 1].c, "warn", `queda a ${gap} días del final de ${visibles[i].c}`, "f");
     }
+  }
+  // Un final oculto no junta avisos amarillos propios: no hay tarjeta donde leerlos.
+  for (const c of Object.keys(errs)) {
+    if (!oculto(c)) continue;
+    errs[c] = errs[c].filter(e => !(e.tipo === "f" && e.nivel === "warn"));
+    if (!errs[c].length) delete errs[c];
   }
 
   // Graduación estimada + pendientes.
@@ -554,7 +593,7 @@ function render() {
   renderTablero();
 }
 // Todo cambio hecho por el usuario pasa por acá: queda como borrador local.
-function cambio() { guardarBorrador(); render(); }
+function cambio() { acomodarOcultos(); guardarBorrador(); render(); }
 
 function renderBarra() {
   const grad = $("#statGrad");
@@ -568,6 +607,9 @@ function renderBarra() {
   const nWarn = todos.filter(e => e.nivel === "warn").length + V.globales.length;
   $("#statAvisos").innerHTML = `🔴 <b>${nErr}</b> · 🟡 <b>${nWarn}</b> ${UI.avisos ? "▴" : "▾"}`;
   $("#statAvisos").className = "stat" + (nErr ? " bad" : "");
+  const nFuturos = DATOS.materias.filter(m => esFuturo(m.codigo) && necesitaFinal(m.codigo)).length;
+  $("#cntFuturos").textContent = nFuturos ? `(${nFuturos})` : "";
+  $("#lblFuturos").style.display = nFuturos || UI.futuros ? "" : "none";
 }
 
 function renderAvisos() {
@@ -594,6 +636,8 @@ function detalle(c, tipo, avisos) {
   avisos.forEach(e => html += `<span class="${e.nivel === "err" ? "d-err" : "d-warn"}">${e.nivel === "err" ? "🔴" : "🟡"} ${e.msg}</span>`);
   if (tipo === "c" && pide.length) html += `<span>pide: ${pide.join(", ")}</span>`;
   if (abre.length) html += `<span>destraba: ${abre.join(", ")}</span>`;
+  if (tipo === "c" && oculto(c) && necesitaFinal(c) && S.finales[c] && mesas[S.finales[c]])
+    html += `<span>su final (oculto) queda en ${mesas[S.finales[c]].id}: ${fmt(fechaDeLlamado(c, S.finales[c]))}</span>`;
   if (tipo === "f") {
     const fechaF = S.finales[c] && mesas[S.finales[c]] ? fechaDeLlamado(c, S.finales[c]) : null;
     html += `<span>${fechaF ? `rinde el <b>${fmt(fechaF)}</b> · preparar desde el <b>${fmt(masDias(fechaF, -m.prepDias))}</b> · ` : ""}~${m.horas} h</span>
@@ -708,7 +752,7 @@ function renderPool() {
   for (const m of DATOS.materias) {
     const c = m.codigo;
     if (necesitaCursada(c) && !S.cursadas[c]) { zc.appendChild(tarjetaCursada(c)); nc++; }
-    if (necesitaFinal(c) && !S.finales[c]) { zf.appendChild(tarjetaFinal(c)); nf++; }
+    if (necesitaFinal(c) && !S.finales[c] && !oculto(c)) { zf.appendChild(tarjetaFinal(c)); nf++; }
   }
   if (!nc) zc.innerHTML = '<span class="vacia">todas ubicadas</span>';
   if (!nf) zf.innerHTML = '<span class="vacia">todos ubicados</span>';
@@ -721,7 +765,7 @@ function columnaOcupada(q) {
   for (const c of Object.keys(S.cursadas))
     if (necesitaCursada(c) && (S.cursadas[c] === q.clave || continuaEn(c, q))) return true;
   for (const [c, clave] of Object.entries(S.finales))
-    if (necesitaFinal(c) && mesas[clave] && mesas[clave].cuatrimestre === q.clave) return true;
+    if (necesitaFinal(c) && !oculto(c) && mesas[clave] && mesas[clave].cuatrimestre === q.clave) return true;
   return false;
 }
 
@@ -788,11 +832,12 @@ function celdaFinales(q) {
   const div = document.createElement("div");
   div.className = "col-fin";
   const propias = DATOS.mesas.filter(m => m.cuatrimestre === q.clave);
-  const total = propias.reduce((n, m) => n + finalesEn(m.clave).length, 0);
+  const aLaVista = m => finalesEn(m.clave).filter(c => !oculto(c));
+  const total = propias.reduce((n, m) => n + aLaVista(m).length, 0);
   div.innerHTML = `<div class="rot"><span>🎓 Rendís</span>
     <span class="tag">${total} final${total === 1 ? "" : "es"}</span></div>`;
   for (const m of propias) {
-    const codigos = finalesEn(m.clave);
+    const codigos = aLaVista(m);
     if (m.especial && !UI.especiales && !codigos.length) continue;
     div.appendChild(filaMesa(m, codigos));
   }
@@ -854,6 +899,8 @@ let arrastrando = null;
 function mover(codigo, tipo, destino) {
   const mapa = tipo === "cursada" ? S.cursadas : S.finales;
   const marca = (tipo === "cursada" ? "c:" : "f:") + codigo;
+  // Un final oculto que no fijaste sigue a su cursada: se suelta y cambio() lo reacomoda.
+  if (tipo === "cursada" && oculto(codigo) && !S.fijadas.includes("f:" + codigo)) delete S.finales[codigo];
   if (destino === "pool") {
     delete mapa[codigo];
     S.fijadas = S.fijadas.filter(f => f !== marca);
@@ -984,6 +1031,11 @@ $("#chkEspeciales").onchange = ev => {
   escribirLS(CLAVE_UI, JSON.stringify({ especiales: UI.especiales }));
   render();
 };
+$("#chkFuturos").onchange = ev => {
+  UI.futuros = ev.target.checked;
+  UI.abierta = null;
+  if (UI.futuros) render(); else cambio();   // al ocultarlos, se acomodan los que estén mal parados
+};
 
 /* ---------------- arranque ---------------- */
 (function init() {
@@ -1000,6 +1052,7 @@ $("#chkEspeciales").onchange = ev => {
 
   try { UI.especiales = !!JSON.parse(leerLS(CLAVE_UI) || "{}").especiales; } catch { /* preferencia ilegible */ }
   $("#chkEspeciales").checked = UI.especiales;
+  $("#chkFuturos").checked = UI.futuros;
   borrarLS("utnboost-tablero-v2"); // borrador del tablero anterior: otro formato
 
   // Borrador: solo se ofrece si es de ESTE plan generado y de verdad cambia algo.
@@ -1020,6 +1073,7 @@ $("#chkEspeciales").onchange = ev => {
           S = delBorrador;
           sel.value = S.maxMaterias;
           $("#bannerBorrador").style.display = "none";
+          acomodarOcultos();
           render();
         };
         $("#btnDescartarBorrador").onclick = () => {
