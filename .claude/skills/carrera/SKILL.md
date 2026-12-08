@@ -118,3 +118,12 @@ Invocación: `/carrera [subcomando] [texto libre]`
   tocó código en `tools/planificador/`.
 - La CLI acepta `--hoy AAAA-MM-DD` para simular desde otra fecha y `--datos
   <carpeta>` para probar con otros datos sin tocar los reales.
+- **Vista de finales:** con `vista.finales_de_materias_sin_cursar: false` en
+  `config.json`, `plan-carrera.md`, `plan-carrera.html` y el tablero muestran
+  solo los finales que el usuario adeuda (materias regularizadas o en curso).
+  Los de materias sin cursar siguen en el cálculo (y en `plan-carrera.json` y en
+  `cli proyeccion`, que siempre salen completos): al resumir, no los listes si
+  la vista los oculta, pero aclará que la fecha de graduación los cuenta.
+- `promocionable: true` en `estado.json` es solo el dato de que la cátedra
+  ofrece promoción. Para que el plan saque un final hace falta
+  `asumirPromocion` (o ✨ en el tablero), y eso lo decide el usuario.

@@ -257,6 +257,13 @@ DEFAULTS: dict[str, Any] = {
         "horas_por_dia_tope": 8,
         "max_materias_por_cuatrimestre_tope": 8,
     },
+    # Qué se DIBUJA en las vistas (plan-carrera.md/html y tablero). No cambia el
+    # cálculo: un final que no se muestra sigue contando para la graduación.
+    "vista": {
+        # false = solo los finales que hoy se adeudan (materias regularizadas o
+        # en curso); los de materias todavía sin cursar quedan fuera de la vista.
+        "finales_de_materias_sin_cursar": True,
+    },
 }
 
 
@@ -329,6 +336,11 @@ class Config:
     @property
     def max_materias_por_cuatrimestre(self) -> int:
         return int(self.cursada["max_materias_por_cuatrimestre"])
+
+    @property
+    def mostrar_finales_sin_cursar(self) -> bool:
+        """¿Las vistas dibujan los finales de materias que todavía no se cursaron?"""
+        return bool(self.datos["vista"]["finales_de_materias_sin_cursar"])
 
     def horas_requeridas_electivas(self, nivel: int) -> float:
         tabla = self.datos["electivas"]["horas_requeridas_por_nivel"]

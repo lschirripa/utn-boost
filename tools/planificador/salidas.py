@@ -47,6 +47,38 @@ class Resultado:
 
 
 # --------------------------------------------------------------------------
+# Qué finales se dibujan
+# --------------------------------------------------------------------------
+
+
+def final_adeudado(datos: DatosCarrera, codigo: str) -> bool:
+    """¿El final es de una materia que ya se cursó o se está cursando?
+
+    Eso es lo que hoy "se debe". Los finales de materias todavía sin cursar son
+    tentativos (falta la cursada y puede haber promoción): con
+    `vista.finales_de_materias_sin_cursar: false` las vistas no los dibujan.
+    """
+    return datos.materia(codigo).estado in ("regularizada", "cursando")
+
+
+def finales_a_mostrar(datos: DatosCarrera, finales) -> list:
+    """Los finales de una lista que las vistas tienen que dibujar, según config.
+
+    Solo filtra la presentación: la proyección (y la fecha de graduación) se
+    calcula siempre con todos.
+    """
+    if datos.config.mostrar_finales_sin_cursar:
+        return list(finales)
+    return [f for f in finales if final_adeudado(datos, f.codigo)]
+
+
+def finales_ocultos(datos: DatosCarrera, proyeccion: Proyeccion) -> int:
+    """Cuántos finales de la proyección quedan fuera de la vista."""
+    todos = proyeccion.finales
+    return len(todos) - len(finales_a_mostrar(datos, todos))
+
+
+# --------------------------------------------------------------------------
 # JSON estructurado
 # --------------------------------------------------------------------------
 
@@ -289,7 +321,7 @@ def a_markdown(resultado: Resultado) -> str:
             "<br>".join(
                 ("📌 " if f.origen == "fijado" else "")
                 + f"{f.codigo} ({f.fecha}{', est.' if f.ventana_estimada else ''})"
-                for f in periodo.finales
+                for f in finales_a_mostrar(datos, periodo.finales)
             )
             or "—"
         )
@@ -309,6 +341,15 @@ def a_markdown(resultado: Resultado) -> str:
             etiqueta += " *(en curso)*"
         p(f"| **{etiqueta}** | {cursa_txt} | {', '.join(cierra) or '—'} | {finales_txt} |")
     p("")
+    ocultos = finales_ocultos(datos, proy)
+    if ocultos:
+        p(
+            f"La columna **Finales** lista solo los que adeudás hoy (materias ya cursadas o en "
+            f"curso). Hay **{ocultos} finales de materias todavía sin cursar** que no se muestran: "
+            "el plan los sigue contando para la fecha de graduación (para verlos, "
+            "`vista.finales_de_materias_sin_cursar: true` en `config.json`)."
+        )
+        p("")
     p("Supuestos de la simulación: " + "; ".join(proy.supuestos) + ".")
     p("")
 

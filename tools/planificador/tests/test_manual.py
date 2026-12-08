@@ -11,7 +11,9 @@ from .. import correr
 from ..finales import planificar
 from ..modelo import PlanManual, parsear_materias, parsear_plan_manual
 from ..proyeccion import proyectar
+from ..salidas import a_json, a_markdown, finales_ocultos
 from ..tablero import a_tablero_html, construir_payload
+from ..visual import a_html
 from .base import FIXTURES, CasoConDatos
 
 
@@ -275,6 +277,74 @@ class TestTablero(CasoConDatos):
         html = a_tablero_html(self.resultado)
         self.assertIn('id="tablero"', html)
         self.assertIn("m.cuatrimestre === q.clave", html)
+
+
+class TestVistaSoloFinalesAdeudados(CasoConDatos):
+    """vista.finales_de_materias_sin_cursar=false: las vistas dejan de dibujar los
+    finales de materias todavía sin cursar. Es presentación: el cálculo no cambia."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.completo = correr(cls.datos)
+        config = cls.datos.config.con(vista={"finales_de_materias_sin_cursar": False})
+        cls.filtrado = correr(cls.datos.con_config(config))
+
+    def test_por_defecto_se_muestran_todos(self):
+        self.assertTrue(self.datos.config.mostrar_finales_sin_cursar)
+        self.assertEqual(finales_ocultos(self.datos, self.completo.proyeccion), 0)
+
+    def test_el_calculo_no_cambia(self):
+        self.assertEqual(self.filtrado.proyeccion.graduacion, self.completo.proyeccion.graduacion)
+        self.assertEqual(
+            json.dumps(self.filtrado.proyeccion.a_dict(), sort_keys=True),
+            json.dumps(self.completo.proyeccion.a_dict(), sort_keys=True),
+        )
+
+    def test_cuenta_los_ocultos(self):
+        """Se ocultan exactamente los finales de las materias `bloqueada` (sin cursar)."""
+        sin_cursar = {m.codigo for m in self.datos.materias if m.estado == "bloqueada"}
+        esperados = [f for f in self.completo.proyeccion.finales if f.codigo in sin_cursar]
+        self.assertGreater(len(esperados), 0)
+        self.assertEqual(finales_ocultos(self.filtrado.datos, self.filtrado.proyeccion), len(esperados))
+
+    def test_markdown_lista_solo_los_adeudados(self):
+        md = a_markdown(self.filtrado)
+        tabla = md.split("## Proyección de cursada")[1].split("### Escenarios")[0]
+        # CD todavía no se cursó: su final no se lista. AM2 (regularizada) y AN (cursando), sí.
+        self.assertNotRegex(tabla, r"CD \(\d{4}-")
+        self.assertRegex(tabla, r"AM2 \(\d{4}-")
+        self.assertRegex(tabla, r"AN \(\d{4}-")
+        self.assertIn("finales de materias todavía sin cursar", tabla)
+        self.assertIn("CD", tabla)  # la cursada de CD sigue en la tabla
+
+    def test_markdown_completo_no_lleva_la_nota(self):
+        md = a_markdown(self.completo)
+        self.assertRegex(md, r"CD \(\d{4}-")
+        self.assertNotIn("finales de materias todavía sin cursar", md)
+
+    def test_json_sigue_completo(self):
+        periodos = a_json(self.filtrado)["proyeccion"]["periodos"]
+        self.assertIn("CD", {f["codigo"] for p in periodos for f in p["finales"]})
+
+    def test_html_no_dibuja_los_de_materias_sin_cursar(self):
+        html = a_html(self.filtrado)
+        self.assertNotIn("🎓 <b>CD</b>", html)
+        self.assertIn("🎓 <b>AM2</b>", html)
+        self.assertIn("🎓 <b>CD</b>", a_html(self.completo))
+
+    def test_tablero_recibe_la_preferencia(self):
+        payload = construir_payload(self.filtrado)
+        self.assertFalse(payload["config"]["mostrarFinalesSinCursar"])
+        self.assertTrue(construir_payload(self.completo)["config"]["mostrarFinalesSinCursar"])
+        # El tablero conserva todos los finales en su estado: solo deja de dibujarlos.
+        self.assertIn("CD", payload["plan"]["finales"])
+
+    def test_plantilla_sabe_ocultar(self):
+        html = a_tablero_html(self.filtrado)
+        self.assertIn('id="chkFuturos"', html)
+        self.assertIn("function acomodarOcultos()", html)
+        self.assertIn('"mostrarFinalesSinCursar": false', html)
 
 
 class TestDeterminismoConPins(CasoConDatos):
