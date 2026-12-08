@@ -181,6 +181,7 @@
       "name": "Seminario Integrador",
       "level": 3,
       "status": "bloqueada",
+      "promocionable": true,
       "grade": null,
       "year": null
     },
@@ -189,6 +190,7 @@
       "name": "Comunicación de Datos",
       "level": 3,
       "status": "bloqueada",
+      "promocionable": true,
       "grade": null,
       "year": null
     },
@@ -223,6 +225,7 @@
       "name": "Redes de Datos",
       "level": 4,
       "status": "bloqueada",
+      "promocionable": true,
       "grade": null,
       "year": null
     },
@@ -239,6 +242,7 @@
       "name": "Ingeniería y Calidad de Software",
       "level": 4,
       "status": "bloqueada",
+      "promocionable": true,
       "grade": null,
       "year": null
     },
@@ -247,6 +251,7 @@
       "name": "Simulación",
       "level": 4,
       "status": "bloqueada",
+      "promocionable": true,
       "grade": null,
       "year": null
     },
@@ -263,6 +268,7 @@
       "name": "Investigación Operativa",
       "level": 4,
       "status": "bloqueada",
+      "promocionable": true,
       "grade": null,
       "year": null
     },
@@ -271,6 +277,7 @@
       "name": "Tecnología para la Automatización",
       "level": 4,
       "status": "bloqueada",
+      "promocionable": true,
       "grade": null,
       "year": null
     },
@@ -307,6 +314,7 @@
       "name": "Proyecto Final",
       "level": 5,
       "status": "bloqueada",
+      "promocionable": true,
       "grade": null,
       "year": null,
       "duration": "anual"
@@ -316,6 +324,7 @@
       "name": "Inteligencia Artificial",
       "level": 5,
       "status": "bloqueada",
+      "promocionable": true,
       "grade": null,
       "year": null
     },
@@ -332,6 +341,7 @@
       "name": "Sistemas de Gestión",
       "level": 5,
       "status": "bloqueada",
+      "promocionable": true,
       "grade": null,
       "year": null
     },
@@ -340,6 +350,7 @@
       "name": "Seguridad en los Sistemas de Información",
       "level": 5,
       "status": "bloqueada",
+      "promocionable": true,
       "grade": null,
       "year": null
     },
@@ -348,6 +359,7 @@
       "name": "Práctica Profesional Supervisada",
       "level": 5,
       "status": "bloqueada",
+      "promocionable": true,
       "grade": null,
       "year": null
     }

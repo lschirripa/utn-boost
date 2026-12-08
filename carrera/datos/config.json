@@ -99,5 +99,10 @@
     "_doc": "Techos de realidad para validar targets: más de esto se considera inalcanzable, no 'ajustado'.",
     "horas_por_dia_tope": 8,
     "max_materias_por_cuatrimestre_tope": 8
+  },
+
+  "vista": {
+    "_doc": "Qué se DIBUJA en plan-carrera.md, plan-carrera.html y el tablero. No cambia el cálculo. finales_de_materias_sin_cursar=false: se ven solo los finales que hoy se adeudan (materias regularizadas o en curso); los de materias todavía sin cursar no se dibujan, pero siguen contando para la fecha de graduación. En el tablero se pueden espiar con el tilde 'finales sin cursar'.",
+    "finales_de_materias_sin_cursar": false
   }
 }

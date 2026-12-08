@@ -1,6 +1,6 @@
 # Plan de carrera — Ingeniería en Sistemas de Información
 
-> Plan K08 (Sistemas) · Generado el **2026-12-02** · Motor `tools/planificador` v2.0.
+> Plan K08 (Sistemas) · Generado el **2026-12-07** · Motor `tools/planificador` v2.0.
 > Documento REGENERABLE: se rehace con `/carrera` (no editar a mano).
 
 ## ⚠️ Datos: cosas a revisar
@@ -31,8 +31,8 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 
 | Ventana | Fecha | Materia | Prepará desde | Carga | Score | Origen |
 |---|---|---|---|---|---|---|
-| dic-16 2026 | **2026-12-16** | AM2 — Análisis Matemático II | 2026-11-29 | 40 h (~17 días) | 68.2 | declarado |
-| dic-22 2026 | **2026-12-22** | AN — Análisis Numérico | 2026-12-08 | 35 h (~14 días) | 67.7 | declarado |
+| dic-16 2026 | **2026-12-16** | AM2 — Análisis Matemático II | 2026-11-29 | 40 h (~17 días) | 68.6 | declarado |
+| dic-22 2026 | **2026-12-22** | AN — Análisis Numérico | 2026-12-08 | 35 h (~14 días) | 68.1 | declarado |
 
 - Sin ventana asignada todavía: AdC, BD, F2, SSOO, SySL (cargá más ventanas en `calendario.json` o entran en la proyección).
 
@@ -46,15 +46,15 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
   - Sugerencia: adelantá el arranque de AM2 o rendilo en el llamado siguiente.
 - 🔴 **choque-con-parcial** (AN + AN): preparar AN (desde 2026-12-08) cae encima del AN P1 del 2026-12-15: 7 días compartidos.
   - Sugerencia: adelantá el arranque de AN o rendilo en el llamado siguiente.
-- 🟠 **arranque-tardio** (AM2): AM2 necesita ~17 días de preparación y quedan 14 hasta el 2026-12-16.
-  - Sugerencia: subí a ~2.9 h/día o pasalo de ventana.
+- 🟠 **arranque-tardio** (AM2): AM2 necesita ~17 días de preparación y quedan 9 hasta el 2026-12-16.
+  - Sugerencia: subí a ~4.4 h/día o pasalo de ventana.
 
 ## Qué preparar primero (ranking explicado)
 
 | # | Materia | Score | Urgencia | Impacto | Proximidad | Esfuerzo |
 |---|---|---|---|---|---|---|
-| 1 | **AM2** | **68.2** | 8.3 | 30.9 | 24 | 5 |
-| 2 | **AN** | **61.6** | 5 | 26.8 | 23.6 | 6.2 |
+| 1 | **AM2** | **68.6** | 8.3 | 30.9 | 24.4 | 5 |
+| 2 | **AN** | **62** | 5 | 26.8 | 24 | 6.2 |
 | 3 | **SySL** | **60.8** | 20.8 | 35 | 0 | 5 |
 | 4 | **AdC** | **55.6** | 25 | 26.8 | 0 | 3.8 |
 | 5 | **SSOO** | **34.1** | 16.7 | 12.4 | 0 | 5 |
@@ -63,18 +63,18 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 
 <details><summary>Desglose completo de cada score</summary>
 
-**AM2** → 68.2/100
+**AM2** → 68.6/100
 
 - urgencia (peso 0.25): sin intentos usados (4 disponibles) → aporta 8.3
 - impacto (peso 0.35): 1 inmediatas, 3 directas, 6 aguas abajo → Sim → aporta 30.9
-- proximidad (peso 0.25): final el 2026-12-16 (en 14 días) → aporta 24
+- proximidad (peso 0.25): final el 2026-12-16 (en 9 días) → aporta 24.4
 - esfuerzo (peso 0.15): 40 h estimadas (default por nivel 2 (config.json)) → aporta 5
 
-**AN** → 61.6/100
+**AN** → 62/100
 
 - urgencia (peso 0.25): cursando: sin apuro propio todavía → aporta 5
 - impacto (peso 0.35): 1 inmediatas, 3 directas, 4 aguas abajo → IO → aporta 26.8
-- proximidad (peso 0.25): final el 2026-12-22 (en 20 días) → aporta 23.6
+- proximidad (peso 0.25): final el 2026-12-22 (en 15 días) → aporta 24
 - esfuerzo (peso 0.15): 35 h estimadas (default por nivel 3 (config.json)) → aporta 6.2
 
 **SySL** → 60.8/100
@@ -116,25 +116,27 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 
 ## Proyección de cursada (cuatrimestre por cuatrimestre)
 
-**Fecha estimada de graduación: 2028-12-22** (5 cuatrimestres, máx. 5 materias c/u).
+**Fecha estimada de graduación: 2028-12-22** (5 cuatrimestres, máx. 4 materias c/u).
 
 Piso teórico por correlativas: **3 cuatrimestres** (cadena crítica: CD → RD → PFinal).
 
 | Cuatrimestre | Cursa | Cierra cursada | Finales |
 |---|---|---|---|
-| **2C 2026 *(en curso)*** | AN | AN | AM2 (2026-12-16)<br>AN (2026-12-22)<br>📌 AdC (2027-02-10, est.)<br>📌 BD (2027-02-22, est.)<br>📌 SySL (2027-03-06, est.) |
-| **1C 2027** | CD, IO, IyCS, SI, TpA | CD, IO, IyCS, SI, TpA | SSOO (2027-05-19, est.)<br>F2 (2027-07-13, est.)<br>CD (2027-07-27, est.) |
-| **2C 2027** | RD, 📌 Sim | RD, Sim | IyCS (2027-09-22, est.)<br>RD (2027-12-01, est.)<br>IO (2027-12-11, est.)<br>Sim (2027-12-22, est.)<br>TpA (2028-02-10, est.)<br>SI (2028-02-22, est.) |
-| **1C 2028** | 📌 IA, PFinal, PPS, SSI | IA, PPS, SSI | PPS (2028-07-27, est.) |
-| **2C 2028** | PFinal, 📌 SG | PFinal, SG | SSI (2028-09-22, est.)<br>📌 IA (2028-12-01, est.)<br>📌 SG (2028-12-11, est.)<br>PFinal (2028-12-22, est.) |
+| **2C 2026 *(en curso)*** | AN | AN | AM2 (2026-12-16)<br>AN (2026-12-22)<br>📌 AdC (2027-02-10, est.)<br>📌 SySL (2027-02-22, est.)<br>SSOO (2027-03-06, est.) |
+| **1C 2027** | 📌 CD, 📌 IO, 📌 IyCS | CD, IO, IyCS | BD (2027-05-19, est.)<br>F2 (2027-07-13, est.) |
+| **2C 2027** | 📌 RD, 📌 SI, 📌 Sim, 📌 TpA | RD, SI, Sim, TpA | — |
+| **1C 2028** | 📌 IA, 📌 PFinal, 📌 SSI | IA, SSI | — |
+| **2C 2028** | PFinal, 📌 PPS, 📌 SG | PFinal, PPS, SG | — |
 
-Supuestos de la simulación: máximo 5 materias por cuatrimestre; se aprueba la cursada de todo lo que se cursa; se aprueba cada final en el primer intento; no hay inscripción a materias nuevas en un cuatrimestre ya empezado; las anuales arrancan en 1C; se respetan 3 cursada(s) y 5 final(es) fijados en el tablero.
+La columna **Finales** lista solo los que adeudás hoy (materias ya cursadas o en curso). Hay **12 finales de materias todavía sin cursar** que no se muestran: el plan los sigue contando para la fecha de graduación (para verlos, `vista.finales_de_materias_sin_cursar: true` en `config.json`).
+
+Supuestos de la simulación: máximo 4 materias por cuatrimestre; se aprueba la cursada de todo lo que se cursa; se aprueba cada final en el primer intento; no hay inscripción a materias nuevas en un cuatrimestre ya empezado; las anuales arrancan en 1C; se respetan 12 cursada(s) y 2 final(es) fijados en el tablero.
 
 ### Escenarios (¿y si curso más/menos por cuatrimestre?)
 
 | Materias/cuatrimestre | Graduación | Cuatrimestres |
 |---|---|---|
-| 3 | 2029-07-27 | 6 |
+| 3 | 2028-12-22 | 5 |
 | 4 | 2028-12-22 | 5 |
 | 5 | 2028-12-22 | 5 |
 
@@ -144,7 +146,7 @@ Supuestos de la simulación: máximo 5 materias por cuatrimestre; se aprueba la 
 - ❌ **f2-octubre** (inalcanzable): la ventana 'oct 2026 (esp.)' ya pasó o es hoy.
 - ❌ **adc-diciembre** (inalcanzable): la ventana 'dic' no está en calendario.json.
   - → cargala en finalExamWindows con sus fechas reales.
-- 🟡 **recibirme-2028** (ajustado): la proyección con 5 materias/cuatrimestre termina el 2028-12-22 (9 días antes del límite).
+- 🟡 **recibirme-2028** (ajustado): la proyección con 4 materias/cuatrimestre termina el 2028-12-22 (9 días antes del límite).
   - → no hay margen para recursar ni desaprobar finales.
 - ✅ **cursar-ia-1c2028** (alcanzable): la proyección ya la ubica en 1C 2028 (pedido: 1C 2028).
 
@@ -171,4 +173,4 @@ Abrí **`carrera/exports/tablero.html`**: arrastrás cursadas a cuatrimestres y 
 
 ---
 
-*Generado el 2026-12-02 desde `carrera/datos/` (estado.json, correlativas.json, calendario.json, config.json, objetivos.json, plan-manual.json (pins del tablero)). Regenerar con `/carrera`.*
+*Generado el 2026-12-07 desde `carrera/datos/` (estado.json, correlativas.json, calendario.json, config.json, objetivos.json, plan-manual.json (pins del tablero)). Regenerar con `/carrera`.*
