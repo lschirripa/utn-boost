@@ -122,15 +122,15 @@ Piso teórico por correlativas: **3 cuatrimestres** (cadena crítica: CD → RD 
 
 | Cuatrimestre | Cursa | Cierra cursada | Finales |
 |---|---|---|---|
-| **2C 2026 *(en curso)*** | AN | AN | AM2 (2026-12-16)<br>AN (2026-12-22)<br>📌 AdC (2027-02-10, est.)<br>📌 SySL (2027-02-22, est.)<br>SSOO (2027-03-06, est.) |
-| **1C 2027** | 📌 CD, 📌 IO, 📌 IyCS | CD, IO, IyCS | BD (2027-05-19, est.)<br>F2 (2027-07-13, est.) |
+| **2C 2026 *(en curso)*** | AN | AN | AM2 (2026-12-16)<br>AN (2026-12-22)<br>📌 AdC (2027-02-10, est.)<br>📌 SySL (2027-02-22, est.) |
+| **1C 2027** | 📌 CD, 📌 IO, 📌 IyCS | CD, IO, IyCS | 📌 BD (2027-05-19, est.)<br>📌 F2 (2027-07-13, est.)<br>📌 SSOO (2027-07-27, est.) |
 | **2C 2027** | 📌 RD, 📌 SI, 📌 Sim, 📌 TpA | RD, SI, Sim, TpA | — |
 | **1C 2028** | 📌 IA, 📌 PFinal, 📌 SSI | IA, SSI | — |
 | **2C 2028** | PFinal, 📌 PPS, 📌 SG | PFinal, PPS, SG | — |
 
 La columna **Finales** lista solo los que adeudás hoy (materias ya cursadas o en curso). Hay **12 finales de materias todavía sin cursar** que no se muestran: el plan los sigue contando para la fecha de graduación (para verlos, `vista.finales_de_materias_sin_cursar: true` en `config.json`).
 
-Supuestos de la simulación: máximo 4 materias por cuatrimestre; se aprueba la cursada de todo lo que se cursa; se aprueba cada final en el primer intento; no hay inscripción a materias nuevas en un cuatrimestre ya empezado; las anuales arrancan en 1C; se respetan 12 cursada(s) y 2 final(es) fijados en el tablero.
+Supuestos de la simulación: máximo 4 materias por cuatrimestre; se aprueba la cursada de todo lo que se cursa; se aprueba cada final en el primer intento; no hay inscripción a materias nuevas en un cuatrimestre ya empezado; las anuales arrancan en 1C; se respetan 12 cursada(s) y 5 final(es) fijados en el tablero.
 
 ### Escenarios (¿y si curso más/menos por cuatrimestre?)
 

@@ -161,7 +161,10 @@
     },
     "finales": {
       "AdC": "feb-mar-2027",
-      "SySL": "feb-mar-2027"
+      "SySL": "feb-mar-2027",
+      "BD": "mayo-2027",
+      "F2": "jul-1-2027",
+      "SSOO": "jul-2-2027"
     },
     "promociones": [],
     "intentosFinal": {},
@@ -669,7 +672,7 @@
       "se aprueba cada final en el primer intento",
       "no hay inscripción a materias nuevas en un cuatrimestre ya empezado",
       "las anuales arrancan en 1C",
-      "se respetan 12 cursada(s) y 2 final(es) fijados en el tablero"
+      "se respetan 12 cursada(s) y 5 final(es) fijados en el tablero"
     ],
     "violaciones": [],
     "periodos": [
@@ -969,76 +972,6 @@
               "mensaje": "sin intentos usados (4 disponibles)"
             },
             "slug": null
-          },
-          {
-            "codigo": "SSOO",
-            "nombre": "Sistemas Operativos",
-            "ventana": "feb-mar 2027 (est.)",
-            "ventanaClave": "feb-mar-2027",
-            "ventanaEstimada": true,
-            "fecha": "2027-03-06",
-            "llamado": 3,
-            "origen": "sugerido",
-            "preparacion": {
-              "codigo": "SSOO",
-              "horas": 40.0,
-              "diasUtiles": 14,
-              "diasCalendario": 17,
-              "inicio": "2027-02-17",
-              "examen": "2027-03-06",
-              "origenHoras": "default por nivel 2 (config.json)"
-            },
-            "score": {
-              "codigo": "SSOO",
-              "total": 53.0,
-              "explicacion": "53/100 = urgencia 16.7 + impacto 12.4 + proximidad 18.9 + esfuerzo 5",
-              "componentes": [
-                {
-                  "nombre": "urgencia",
-                  "crudo": "regularizada hace ~4 años (2022): contenido a refrescar",
-                  "normalizado": 0.667,
-                  "peso": 0.25,
-                  "aporte": 16.7
-                },
-                {
-                  "nombre": "impacto",
-                  "crudo": "0 inmediatas, 1 directas, 4 aguas abajo",
-                  "normalizado": 0.353,
-                  "peso": 0.35,
-                  "aporte": 12.4
-                },
-                {
-                  "nombre": "proximidad",
-                  "crudo": "final el 2027-03-06 (en 89 días)",
-                  "normalizado": 0.756,
-                  "peso": 0.25,
-                  "aporte": 18.9
-                },
-                {
-                  "nombre": "esfuerzo",
-                  "crudo": "40 h estimadas (default por nivel 2 (config.json))",
-                  "normalizado": 0.333,
-                  "peso": 0.15,
-                  "aporte": 5.0
-                }
-              ]
-            },
-            "regularidad": {
-              "codigo": "SSOO",
-              "situacion": "vigente",
-              "vence": null,
-              "diasRestantes": null,
-              "supuesto": "la regularidad no vence (vigencia_regularidad.modo = no_vence)"
-            },
-            "intentos": {
-              "codigo": "SSOO",
-              "usados": 0,
-              "maximo": 4,
-              "restantes": 4,
-              "situacion": "ok",
-              "mensaje": "sin intentos usados (4 disponibles)"
-            },
-            "slug": null
           }
         ],
         "cupo": 4,
@@ -1081,7 +1014,7 @@
             "ventanaEstimada": true,
             "fecha": "2027-05-19",
             "llamado": 1,
-            "origen": "sugerido",
+            "origen": "fijado",
             "preparacion": {
               "codigo": "BD",
               "horas": 35.0,
@@ -1151,7 +1084,7 @@
             "ventanaEstimada": true,
             "fecha": "2027-07-13",
             "llamado": 1,
-            "origen": "sugerido",
+            "origen": "fijado",
             "preparacion": {
               "codigo": "F2",
               "horas": 40.0,
@@ -1214,41 +1147,41 @@
             "slug": "fisica-2"
           },
           {
-            "codigo": "CD",
-            "nombre": "Comunicación de Datos",
+            "codigo": "SSOO",
+            "nombre": "Sistemas Operativos",
             "ventana": "jul-2 2027 (est.)",
             "ventanaClave": "jul-2-2027",
             "ventanaEstimada": true,
             "fecha": "2027-07-27",
             "llamado": 1,
-            "origen": "sugerido",
+            "origen": "fijado",
             "preparacion": {
-              "codigo": "CD",
-              "horas": 35.0,
-              "diasUtiles": 12,
-              "diasCalendario": 14,
-              "inicio": "2027-07-13",
+              "codigo": "SSOO",
+              "horas": 40.0,
+              "diasUtiles": 14,
+              "diasCalendario": 17,
+              "inicio": "2027-07-10",
               "examen": "2027-07-27",
-              "origenHoras": "default por nivel 3 (config.json)"
+              "origenHoras": "default por nivel 2 (config.json)"
             },
             "score": {
-              "codigo": "CD",
-              "total": 41.5,
-              "explicacion": "41.5/100 = urgencia 7.5 + impacto 18.7 + proximidad 9.1 + esfuerzo 6.2",
+              "codigo": "SSOO",
+              "total": 44.8,
+              "explicacion": "44.8/100 = urgencia 16.7 + impacto 14 + proximidad 9.1 + esfuerzo 5",
               "componentes": [
                 {
                   "nombre": "urgencia",
-                  "crudo": "sin año de cursada: no hay señal de urgencia",
-                  "normalizado": 0.3,
+                  "crudo": "regularizada hace ~4 años (2022): contenido a refrescar",
+                  "normalizado": 0.667,
                   "peso": 0.25,
-                  "aporte": 7.5
+                  "aporte": 16.7
                 },
                 {
                   "nombre": "impacto",
-                  "crudo": "0 inmediatas, 2 directas, 4 aguas abajo",
-                  "normalizado": 0.533,
+                  "crudo": "0 inmediatas, 1 directas, 4 aguas abajo",
+                  "normalizado": 0.4,
                   "peso": 0.35,
-                  "aporte": 18.7
+                  "aporte": 14.0
                 },
                 {
                   "nombre": "proximidad",
@@ -1259,22 +1192,22 @@
                 },
                 {
                   "nombre": "esfuerzo",
-                  "crudo": "35 h estimadas (default por nivel 3 (config.json))",
-                  "normalizado": 0.417,
+                  "crudo": "40 h estimadas (default por nivel 2 (config.json))",
+                  "normalizado": 0.333,
                   "peso": 0.15,
-                  "aporte": 6.2
+                  "aporte": 5.0
                 }
               ]
             },
             "regularidad": {
-              "codigo": "CD",
-              "situacion": "no-aplica",
+              "codigo": "SSOO",
+              "situacion": "vigente",
               "vence": null,
               "diasRestantes": null,
-              "supuesto": null
+              "supuesto": "la regularidad no vence (vigencia_regularidad.modo = no_vence)"
             },
             "intentos": {
-              "codigo": "CD",
+              "codigo": "SSOO",
               "usados": 0,
               "maximo": 4,
               "restantes": 4,
@@ -1321,8 +1254,8 @@
         "promociona": [],
         "finales": [
           {
-            "codigo": "IyCS",
-            "nombre": "Ingeniería y Calidad de Software",
+            "codigo": "CD",
+            "nombre": "Comunicación de Datos",
             "ventana": "sep 2027 (est.)",
             "ventanaClave": "sep-2027",
             "ventanaEstimada": true,
@@ -1330,18 +1263,18 @@
             "llamado": 1,
             "origen": "sugerido",
             "preparacion": {
-              "codigo": "IyCS",
-              "horas": 30.0,
-              "diasUtiles": 10,
-              "diasCalendario": 12,
-              "inicio": "2027-09-10",
+              "codigo": "CD",
+              "horas": 35.0,
+              "diasUtiles": 12,
+              "diasCalendario": 14,
+              "inicio": "2027-09-08",
               "examen": "2027-09-22",
-              "origenHoras": "default por nivel 4 (config.json)"
+              "origenHoras": "default por nivel 3 (config.json)"
             },
             "score": {
-              "codigo": "IyCS",
-              "total": 31.9,
-              "explicacion": "31.9/100 = urgencia 7.5 + impacto 11.7 + proximidad 5.2 + esfuerzo 7.5",
+              "codigo": "CD",
+              "total": 37.6,
+              "explicacion": "37.6/100 = urgencia 7.5 + impacto 18.7 + proximidad 5.2 + esfuerzo 6.2",
               "componentes": [
                 {
                   "nombre": "urgencia",
@@ -1352,10 +1285,10 @@
                 },
                 {
                   "nombre": "impacto",
-                  "crudo": "0 inmediatas, 2 directas, 2 aguas abajo",
-                  "normalizado": 0.333,
+                  "crudo": "0 inmediatas, 2 directas, 4 aguas abajo",
+                  "normalizado": 0.533,
                   "peso": 0.35,
-                  "aporte": 11.7
+                  "aporte": 18.7
                 },
                 {
                   "nombre": "proximidad",
@@ -1366,22 +1299,22 @@
                 },
                 {
                   "nombre": "esfuerzo",
-                  "crudo": "30 h estimadas (default por nivel 4 (config.json))",
-                  "normalizado": 0.5,
+                  "crudo": "35 h estimadas (default por nivel 3 (config.json))",
+                  "normalizado": 0.417,
                   "peso": 0.15,
-                  "aporte": 7.5
+                  "aporte": 6.2
                 }
               ]
             },
             "regularidad": {
-              "codigo": "IyCS",
+              "codigo": "CD",
               "situacion": "no-aplica",
               "vence": null,
               "diasRestantes": null,
               "supuesto": null
             },
             "intentos": {
-              "codigo": "IyCS",
+              "codigo": "CD",
               "usados": 0,
               "maximo": 4,
               "restantes": 4,
@@ -1410,8 +1343,8 @@
             },
             "score": {
               "codigo": "RD",
-              "total": 46.9,
-              "explicacion": "46.9/100 = urgencia 7.5 + impacto 31.5 + proximidad 0.4 + esfuerzo 7.5",
+              "total": 39.6,
+              "explicacion": "39.6/100 = urgencia 7.5 + impacto 24.2 + proximidad 0.4 + esfuerzo 7.5",
               "componentes": [
                 {
                   "nombre": "urgencia",
@@ -1423,9 +1356,9 @@
                 {
                   "nombre": "impacto",
                   "crudo": "0 inmediatas, 3 directas, 3 aguas abajo",
-                  "normalizado": 0.9,
+                  "normalizado": 0.692,
                   "peso": 0.35,
-                  "aporte": 31.5
+                  "aporte": 24.2
                 },
                 {
                   "nombre": "proximidad",
@@ -1461,8 +1394,8 @@
             "slug": null
           },
           {
-            "codigo": "IO",
-            "nombre": "Investigación Operativa",
+            "codigo": "IyCS",
+            "nombre": "Ingeniería y Calidad de Software",
             "ventana": "dic 2027 (est.)",
             "ventanaClave": "dic-2027",
             "ventanaEstimada": true,
@@ -1470,7 +1403,7 @@
             "llamado": 2,
             "origen": "sugerido",
             "preparacion": {
-              "codigo": "IO",
+              "codigo": "IyCS",
               "horas": 30.0,
               "diasUtiles": 10,
               "diasCalendario": 12,
@@ -1479,9 +1412,79 @@
               "origenHoras": "default por nivel 4 (config.json)"
             },
             "score": {
+              "codigo": "IyCS",
+              "total": 31.2,
+              "explicacion": "31.2/100 = urgencia 7.5 + impacto 16.2 + proximidad 0 + esfuerzo 7.5",
+              "componentes": [
+                {
+                  "nombre": "urgencia",
+                  "crudo": "sin año de cursada: no hay señal de urgencia",
+                  "normalizado": 0.3,
+                  "peso": 0.25,
+                  "aporte": 7.5
+                },
+                {
+                  "nombre": "impacto",
+                  "crudo": "0 inmediatas, 2 directas, 2 aguas abajo",
+                  "normalizado": 0.462,
+                  "peso": 0.35,
+                  "aporte": 16.2
+                },
+                {
+                  "nombre": "proximidad",
+                  "crudo": "final el 2027-12-11 (en 369 días)",
+                  "normalizado": 0.0,
+                  "peso": 0.25,
+                  "aporte": 0.0
+                },
+                {
+                  "nombre": "esfuerzo",
+                  "crudo": "30 h estimadas (default por nivel 4 (config.json))",
+                  "normalizado": 0.5,
+                  "peso": 0.15,
+                  "aporte": 7.5
+                }
+              ]
+            },
+            "regularidad": {
+              "codigo": "IyCS",
+              "situacion": "no-aplica",
+              "vence": null,
+              "diasRestantes": null,
+              "supuesto": null
+            },
+            "intentos": {
+              "codigo": "IyCS",
+              "usados": 0,
+              "maximo": 4,
+              "restantes": 4,
+              "situacion": "ok",
+              "mensaje": "sin intentos usados (4 disponibles)"
+            },
+            "slug": null
+          },
+          {
+            "codigo": "IO",
+            "nombre": "Investigación Operativa",
+            "ventana": "dic 2027 (est.)",
+            "ventanaClave": "dic-2027",
+            "ventanaEstimada": true,
+            "fecha": "2027-12-22",
+            "llamado": 3,
+            "origen": "sugerido",
+            "preparacion": {
               "codigo": "IO",
-              "total": 25.5,
-              "explicacion": "25.5/100 = urgencia 7.5 + impacto 10.5 + proximidad 0 + esfuerzo 7.5",
+              "horas": 30.0,
+              "diasUtiles": 10,
+              "diasCalendario": 12,
+              "inicio": "2027-12-10",
+              "examen": "2027-12-22",
+              "origenHoras": "default por nivel 4 (config.json)"
+            },
+            "score": {
+              "codigo": "IO",
+              "total": 23.1,
+              "explicacion": "23.1/100 = urgencia 7.5 + impacto 8.1 + proximidad 0 + esfuerzo 7.5",
               "componentes": [
                 {
                   "nombre": "urgencia",
@@ -1493,13 +1496,13 @@
                 {
                   "nombre": "impacto",
                   "crudo": "0 inmediatas, 1 directas, 1 aguas abajo",
-                  "normalizado": 0.3,
+                  "normalizado": 0.231,
                   "peso": 0.35,
-                  "aporte": 10.5
+                  "aporte": 8.1
                 },
                 {
                   "nombre": "proximidad",
-                  "crudo": "final el 2027-12-11 (en 369 días)",
+                  "crudo": "final el 2027-12-22 (en 380 días)",
                   "normalizado": 0.0,
                   "peso": 0.25,
                   "aporte": 0.0
@@ -1533,19 +1536,19 @@
           {
             "codigo": "Sim",
             "nombre": "Simulación",
-            "ventana": "dic 2027 (est.)",
-            "ventanaClave": "dic-2027",
+            "ventana": "feb-mar 2028 (est.)",
+            "ventanaClave": "feb-mar-2028",
             "ventanaEstimada": true,
-            "fecha": "2027-12-22",
-            "llamado": 3,
+            "fecha": "2028-02-10",
+            "llamado": 1,
             "origen": "sugerido",
             "preparacion": {
               "codigo": "Sim",
               "horas": 30.0,
               "diasUtiles": 10,
               "diasCalendario": 12,
-              "inicio": "2027-12-10",
-              "examen": "2027-12-22",
+              "inicio": "2028-01-29",
+              "examen": "2028-02-10",
               "origenHoras": "default por nivel 4 (config.json)"
             },
             "score": {
@@ -1569,7 +1572,7 @@
                 },
                 {
                   "nombre": "proximidad",
-                  "crudo": "final el 2027-12-22 (en 380 días)",
+                  "crudo": "final el 2028-02-10 (en 430 días)",
                   "normalizado": 0.0,
                   "peso": 0.25,
                   "aporte": 0.0
@@ -1606,16 +1609,16 @@
             "ventana": "feb-mar 2028 (est.)",
             "ventanaClave": "feb-mar-2028",
             "ventanaEstimada": true,
-            "fecha": "2028-02-10",
-            "llamado": 1,
+            "fecha": "2028-02-22",
+            "llamado": 2,
             "origen": "sugerido",
             "preparacion": {
               "codigo": "TpA",
               "horas": 30.0,
               "diasUtiles": 10,
               "diasCalendario": 12,
-              "inicio": "2028-01-29",
-              "examen": "2028-02-10",
+              "inicio": "2028-02-10",
+              "examen": "2028-02-22",
               "origenHoras": "default por nivel 4 (config.json)"
             },
             "score": {
@@ -1639,7 +1642,7 @@
                 },
                 {
                   "nombre": "proximidad",
-                  "crudo": "final el 2028-02-10 (en 430 días)",
+                  "crudo": "final el 2028-02-22 (en 442 días)",
                   "normalizado": 0.0,
                   "peso": 0.25,
                   "aporte": 0.0
@@ -1676,16 +1679,16 @@
             "ventana": "feb-mar 2028 (est.)",
             "ventanaClave": "feb-mar-2028",
             "ventanaEstimada": true,
-            "fecha": "2028-02-22",
-            "llamado": 2,
+            "fecha": "2028-03-06",
+            "llamado": 3,
             "origen": "sugerido",
             "preparacion": {
               "codigo": "SI",
               "horas": 35.0,
               "diasUtiles": 12,
               "diasCalendario": 14,
-              "inicio": "2028-02-08",
-              "examen": "2028-02-22",
+              "inicio": "2028-02-21",
+              "examen": "2028-03-06",
               "origenHoras": "default por nivel 3 (config.json)"
             },
             "score": {
@@ -1709,7 +1712,7 @@
                 },
                 {
                   "nombre": "proximidad",
-                  "crudo": "final el 2028-02-22 (en 442 días)",
+                  "crudo": "final el 2028-03-06 (en 455 días)",
                   "normalizado": 0.0,
                   "peso": 0.25,
                   "aporte": 0.0
