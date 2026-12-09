@@ -10,8 +10,8 @@
 > **Punto de partida:** final del 2026-09-29 rendido y **desaprobado** (sin detalle de qué ítems).
 > En septiembre habías hecho 4 flujos, 5 circulaciones y 3 EDO (todos 🟡), ningún teórico escrito
 > y nada de varias variables.
-> **Fuentes:** [`estrategia.md`](estrategia.md) · [`examenes/INDICE.md`](examenes/INDICE.md) ·
-> [`registro.md`](registro.md) · guías en `apuntes/html/` (abrí el `.html`, no el `.md`).
+> **Fuentes:** [estrategia](estrategia.html) · `examenes/INDICE.md` ·
+> `registro.md` · guías en `apuntes/html/` (abrí el `.html`, no el `.md`).
 
 ---
 
