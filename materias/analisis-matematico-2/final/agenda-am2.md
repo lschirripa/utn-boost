@@ -22,13 +22,17 @@
 
 ## Cómo se usa
 
-1. Buscá el día de hoy. Abrí la guía, leé la **ruta corta** que está al principio (sección «0. Qué
-   te toman») y pasá a los ejercicios.
-2. Los ejercicios se nombran por fecha del final e ítem (`2026-09-29 P3` = práctico 3 del final del
-   29/9/2026). Están todos enunciados y resueltos dentro de la guía del día: buscá esa etiqueta.
-3. Hacelos **en papel y sin abrir la resolución** hasta terminar. Después se corrige.
-4. Si no llegás con todo, se cae el último ejercicio de la lista. El viernes y el sábado no se
-   saltean.
+1. Buscá el día de hoy. Cada día tiene tres bloques, en este orden:
+   - **Leé:** sólo las secciones indicadas de la guía.
+   - **Tapados:** son los *ejemplos guiados* de las últimas mesas. La guía los trae resueltos a la
+     vista: tapá la resolución, hacelos en papel y recién después compará.
+   - **Tu turno:** los ejercicios 🔴 que elige la ruta corta de la guía, uno por cada camino de
+     resolución. Se hacen en papel y sin abrir la corrección.
+2. **No hace falta hacer todos los 🔴 de la guía.** Los que no están nombrados repiten moldes ya
+   cubiertos; van sólo si sobra tiempo.
+3. Los ejercicios se nombran por fecha del final e ítem (`2026-09-29 P3` = práctico 3 del final del
+   29/9/2026).
+4. Si no llegás con todo, cada día dice qué se cae primero. El viernes y el sábado no se saltean.
 
 ## De un vistazo
 
@@ -48,44 +52,40 @@
 
 ## Martes 8 de diciembre — flujo
 
-- Antes (20 min): [guía 06](../apuntes/html/06-integrales-multiples-desde-cero.html), sólo cómo
-  elegir coordenadas y poner los límites.
-- [Guía 01, flujo](../apuntes/html/01-flujo-desde-cero.html), ruta corta.
-- En papel: `2026-09-29 P3` · `2026-12-01 P3` · `2026-07-28 P1` · `2026-12-01 T2b`.
-- Si sobra: `2026-07-14 P2` y `2026-05-19 P3`.
+- **Leé:** [guía 06](../apuntes/html/06-integrales-multiples-desde-cero.html), §4.1 a §4.3: cómo elegir coordenadas y poner los límites (20 min).
+- **Leé:** [guía 01](../apuntes/html/01-flujo-desde-cero.html), §0, §3 (regla de decisión), §4.1–§4.3, §5.1–§5.2, §6.1 con la tabla de normales y §7.1 (15 min).
+- **Tapados (45 min):** ejemplo guiado 1 (`2026-12-01 P3`) · ejemplo guiado 3 (`2026-09-29 P3`) · ejemplo guiado 5 (`2026-12-01 T2b`) · ejemplo guiado 2 (`2026-07-28 P1`).
+- **Tu turno (50 min):** 4.A (`2026-07-14 P2`) · 5.A (`2025-09-25 P2`) · 5.D (`2025-02-11 P2`) · 6.A (`2025-12-09 P1`) · 7.A (`2025-02-18 T1`) · 4.B (`2026-05-19 P3`).
+- Si no llegás, se cae: 4.B, 7.A y el ejemplo guiado 2. Si sobra: los otros 🔴 de la guía (5.B, 7.B, 3.A).
 
 ## Miércoles 9 de diciembre — campos conservativos y Green
 
-- [Guía 02, circulación](../apuntes/html/02-circulacion-desde-cero.html), ruta corta, partes de
-  conservativo y Green.
-- En papel: `2026-07-28 P2` · `2026-07-14 P3` · `2026-09-29 T2b` · `2026-07-14 P4`.
+- **Leé:** [guía 02](../apuntes/html/02-circulacion-desde-cero.html), §2 (árbol de decisión), §3.2–§3.4 (conservativo) y §5.1–§5.3 (Green) (15 min).
+- **Tapados (50 min):** ejemplo guiado 6 (`2026-07-28 P2`) · ejemplo guiado 10 (`2026-07-14 P3`) · ejemplo guiado 4 (`2026-09-29 T2b`) · ejemplo guiado 5 (`2026-07-14 P4`).
+- **Tu turno (35 min):** 5.A (`2026-03-03 T1b`) · 7.A (`2026-02-10 P3`) · 3.A (`2025-12-02 T1b`).
+- Si no llegás, se cae: 3.A y el ejemplo guiado 5. Si sobra: adelantá Stokes del sábado: §8.1–§8.4 y 8.B (`2026-05-19 P1`).
 
 ## Jueves 10 de diciembre — ecuaciones diferenciales
 
-- [Guía 03, ecuaciones diferenciales](../apuntes/html/03-ecuaciones-diferenciales-desde-cero.html),
-  ruta corta.
-- En papel: `2026-07-28 P3` · `2026-09-29 P4` completo · `2026-12-01 P4` completo · `2026-12-01 T2a`.
-- Los dos P4 son un Green cuya región sale de resolver una EDO; están resueltos en la
-  [guía 02](../apuntes/html/02-circulacion-desde-cero.html).
+- **Leé:** [guía 03](../apuntes/html/03-ecuaciones-diferenciales-desde-cero.html), §0 a §2, §4 con el ejemplo guiado 2, §5 con los ejemplos guiados 4 y 5, y §7 a §9 con los ejemplos guiados 7 y 8 (30 min).
+- **Tapados (50 min):** ejemplo guiado 3 (`2026-12-01 T2a`) · ejemplo guiado 9 (`2026-07-28 P3`) · ejemplo guiado 10 (`2026-09-29 P4` completo) · ejemplo guiado 11 (`2026-12-01 P4` completo).
+- **Tu turno (40 min):** 5.A (`2026-05-19 T2b`) · 9.A (`2025-07-15 P2`) · 10.A (`2024-05-10 P1`) · 9.B (`2025-07-29 P2`) · 10.B (`2024-12-17 P1`).
+- Si no llegás, se cae: 10.B y 9.B. Si sobra: ejemplo guiado 12 (`2026-07-14 P4`), tapado, si no lo hiciste el miércoles.
 
 ## Viernes 11 de diciembre — varias variables
 
-- [Guía 04, varias variables](../apuntes/html/04-varias-variables-desde-cero.html), ruta corta.
-- En papel: `2026-09-29 T1` · `2026-12-01 T1` · `2026-09-29 P1` · `2026-12-01 P1` · `2026-09-29 T2a`.
+- **Leé:** [guía 04](../apuntes/html/04-varias-variables-desde-cero.html), §1, §2.1, §3.1 y §3.3, §4.1–§4.2, §5.1, §7.2 y §7.4, §8.1, §8.2 y §8.5 (35 min).
+- **Tapados (65 min):** ejemplo guiado 5 (`2026-12-01 T1`) · ejemplo guiado 11 (`2026-09-29 T1`) · ejemplo guiado 7 (`2026-09-29 P1`) · ejemplo guiado 9 (`2026-12-01 P1`) · ejemplo guiado 4 (`2026-09-29 T2a`) · ejemplo guiado 6 (la implícita más reciclada).
+- **Tu turno (10 min):** 4.A (`2026-07-28 P4`).
+- Si no llegás, se cae: el ejemplo guiado 6 y 4.A. Si sobra: 5.A (`2026-02-10 P4`) · 6.A (`2026-05-19 T2a`) · 3.A (`2025-12-02 P3`).
 
 ## Sábado 12 de diciembre — teóricos en papel y Stokes
 
-- Escribí de memoria, y recién después compará con la
-  [guía 07, teóricos](../apuntes/html/07-teoricos-desde-cero.html):
-  1. derivada direccional: definición y demostración de la relación con el gradiente;
-  2. función implícita: condiciones suficientes;
-  3. teorema de Green, con la fórmula del área;
-  4. teorema de Stokes;
-  5. teorema de Gauss, y por qué no va directo en una superficie abierta.
-- Stokes, en la [guía 02](../apuntes/html/02-circulacion-desde-cero.html): `2026-12-01 P2`.
-- Si sobra: `2026-07-14 T1b`; diferenciabilidad (guía 07 §3) y gradiente perpendicular a la curva
-  de nivel (guía 07 §9); el «Resumen en una página» de la
-  [guía 05, extremos y Taylor](../apuntes/html/05-extremos-taylor-desde-cero.html).
+- **Leé:** [guía 07, teóricos](../apuntes/html/07-teoricos-desde-cero.html), §0 y §1 (10 min).
+- **Escribí de memoria, con la guía cerrada (40 min):** derivada direccional y su relación con el gradiente (§2.1–§2.2) · diferenciable (§3.1) · función implícita (§4.1) · Green con la fórmula del área (§5.1) · Gauss (§6.1) · Stokes (§7.1). Después compará.
+- **Incisos (b) y V/F (30 min):** ejemplos guiados `2026-07-28 T1b` (§3) y `2026-05-19 T1b` (§5), tapados; tu turno A2 (`2026-07-28 T2b`) y C1 (`2026-07-14 T2b`), en §14.
+- **Stokes (30 min),** en la [guía 02](../apuntes/html/02-circulacion-desde-cero.html): §8.1–§8.4, ejemplo guiado 12 tapado (`2026-12-01 P2`) y tu turno 8.A (`2026-07-14 T1b`).
+- Si sobra: 8.B (`2026-05-19 P1`) · tu turno F1 y D2 (§14) · «Resumen en una página» de la guía 05.
 
 ## Domingo 13 de diciembre — simulacro
 
@@ -99,12 +99,12 @@
 ## Lunes 14 de diciembre — corregir y rehacer
 
 - Corregí los 3 ítems del simulacro contra la resolución y rehacé en papel sólo lo que falló.
-- Si salió todo: `2026-09-29 P2` (masa), en la
+- Si salió todo: ejemplo guiado 3 (`2026-09-29 P2`, masa), tapado, en la
   [guía 06](../apuntes/html/06-integrales-multiples-desde-cero.html).
 
 ## Martes 15 de diciembre — repaso liviano
 
-- Los cinco enunciados del sábado, de memoria, una vez.
+- Los seis enunciados del sábado, de memoria, una vez.
 - «Resumen en una página» de las guías [01](../apuntes/html/01-flujo-desde-cero.html),
   [02](../apuntes/html/02-circulacion-desde-cero.html) y
   [03](../apuntes/html/03-ecuaciones-diferenciales-desde-cero.html). Nada nuevo.
@@ -112,7 +112,7 @@
 ## Miércoles 16 de diciembre — examen
 
 1. Leer los 6 enunciados en 10 minutos y marcar 1 teórico + 2 prácticos.
-2. Teórico: si el T1 pide definir o enunciar algo de los cinco, ese. Si el T2 son dos V/F y uno es
+2. Teórico: si el T1 pide definir o enunciar algo de los seis, ese. Si el T2 son dos V/F y uno es
    de un tema que no manejás, andá al T1.
 3. Prácticos: el flujo y la circulación. Si la circulación trae una EDO adentro, resolvé primero la
    EDO y verificá la solución derivando.
