@@ -4,8 +4,8 @@
 > archivo abrir. El detalle sigue en el [plan de AM2](materias/analisis-matematico-2/final/exports/plan.html).
 > **Recalculada el 2026-12-10:** flujo quedó sin terminar, el recuperatorio de AN pasó a febrero de
 > 2027 y entró el final del 9/12 (2ª mesa de diciembre).
-> **Disponibilidad:** unas 4 h por día. AM2 usa 3 h y va primero; lo que queda es para ADC, que se
-> organiza en su sesión.
+> **Disponibilidad:** unas 4 h por día. AM2 usa 3 h; lo que queda es reserva (para lo que no haya
+> salido ese día) o descanso. ADC arranca recién el jueves 17, después de rendir AM2.
 
 ---
 
@@ -16,23 +16,25 @@
    (los ejemplos guiados de las últimas mesas: la guía los trae resueltos, así que tapá la resolución,
    hacelos en papel y después compará) y **Tu turno** (los 🔴 que elige la ruta corta). No hace falta
    hacer todos los 🔴 de la guía.
-3. Cuando se acaban las horas del turno, se corta, aunque quede un ejercicio sin hacer.
+3. Cuando se acaban las horas del turno, se corta, aunque quede un ejercicio sin hacer. Lo que
+   quedó se puede recuperar en la reserva de ese día; si no, se cae.
 4. Al final del día contame qué salió y qué no. Con eso se ajustan los días que quedan.
 
 ## De un vistazo
 
-| Día | AM2 | Queda para ADC |
+| Día | AM2 | Reserva |
 |---|---|---|
 | Jue 10 | 3 h · terminar flujo · conservativo y Green | 1 h |
-| Vie 11 | 3 h · eDO · Stokes | 1 h |
+| Vie 11 | 3 h · EDO · Stokes | 1 h |
 | Sáb 12 | 3 h · varias variables · longitud de curva | 1 h |
 | Dom 13 | 3 h · teóricos en papel · integrales múltiples | 1 h |
 | Lun 14 | 2 h 45 · simulacro: el final real del 9/12 | 1 h 15 |
 | Mar 15 | 1 h 30 · huecos y repaso liviano | hasta 3 h |
 | **Mié 16** | **Rendís AM2** | — |
 
-Total de AM2: unas 16 h. Quedan unas 8 h para ADC antes del 16. El reparto es una propuesta: si
-querés otro, decímelo y se recalcula.
+Total de AM2: unas 16 h. Quedan unas 8 h de reserva antes del 16: no tienen nada asignado. Si un
+día se te cae un bloque, se recupera ahí; si no, es descanso. ADC no usa horas antes del 16
+(decidido el 2026-12-10).
 
 ## Qué se espera para el 16
 
@@ -130,7 +132,6 @@ Si perdés un día entero, avisame y se recalcula.
 
 | Dato | Para qué |
 |---|---|
-| Tu OK al reparto de horas (3 h AM2 + lo que queda para ADC) | Que la sesión de ADC arme su plan con esas horas |
 | Qué te queda de flujo al arrancar hoy | Saber si la hora del jueves alcanza |
 | Qué 3 ítems elegiste en el final del 29/9 y qué pasó | Ajustar los días que quedan |
 
@@ -146,7 +147,7 @@ Si perdés un día entero, avisame y se recalcula.
 | Últimos exámenes | [2026-09-29](materias/analisis-matematico-2/final/examenes/2026-09-29_Final.pdf) · [2026-12-01](materias/analisis-matematico-2/final/examenes/2026-12-01_Final.pdf) · [2026-12-09 (foto)](materias/analisis-matematico-2/final/examenes/2026-12-09_Final.png) |
 | Para compartir | [agenda sólo de AM2](materias/analisis-matematico-2/final/exports/agenda-am2.html) |
 
-Otras materias: [ADC, ¿llego al 22/12?](materias/arquitectura-de-computadores/final/viabilidad.md) ·
+Otras materias: [ADC, final el mar 22/12 a las 19:00: plan del 17 al 22](materias/arquitectura-de-computadores/final/exports/plan.html) ·
 [AN, plan en pausa hasta febrero](materias/analisis-numerico/primer-parcial/exports/plan.html).
 
 ---
