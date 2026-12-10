@@ -73,22 +73,20 @@ cursar Comunicación de Datos (planificada para el 1C de 2027).
 
 ### Fuentes del aula por tema
 
-**Propuesta del 2026-12-10, pendiente del visto bueno. Nada bajado.** El criterio: para cada
-tema, el material más corto que alcance para contestar preguntas de final; los libros
-completos quedan de consulta.
+**Aprobada por el usuario el 2026-12-10**, con el criterio "apuntar a los finales": se bajó solo
+lo que hace falta para contestar las familias de preguntas del `INDICE.md`. Los archivos están
+en `fuentes/clases/` y **no se versionan** (capítulos de libros; ver `.gitignore` de la
+materia): se vuelven a bajar con el MCP `utn` desde el curso 27718.
 
-| Tema | Carpeta en `fuentes/` | Material de clase | Teórico / libro | Práctica resuelta | Videos → transcript |
-|---|---|---|---|---|---|
-| Sistemas numéricos (U2) | `clases/u02-sistemas-numericos/` | PPT "SNNP" clases 1 y 2 | Quiroga C2 (consulta) | — | _(descartado: clase grabada 2021)_ |
-| Representación y aritmética (U3–U4) | `clases/u03-u04-representacion/` | "Tipos de datos fundamentales", "Little endian vs Big endian" | Quiroga C3 y C4 (consulta) | Script U3-U4 | Ejercicio de punto flotante resuelto (Drive, si baja) |
-| Boole y lógica digital (U5–U6) | `clases/u05-u06-logica/` | PPT combinacionales y secuenciales | Quiroga C5 y C6 (consulta) | "Preguntas de circuitos lógicos", MUX/DEMUX y decodificadores resueltos, "Desplazamiento y rotación de bits" | _(descartado)_ |
-| Modelo de ejecución y memorias (U7, U10 parte 1) | `clases/u07-modelo-ejecucion/` | PPT "Memoria" | Quiroga C7 modificado | "Memoria y clasificación de memorias" | _(descartado)_ |
-| Microprocesadores e interrupciones (U8) | `clases/u08-microprocesadores/` | — | Angulo cap. 7 y cap. 14 | — | — |
-| Assembler x86 (U9) | `clases/u09-instrucciones/` | "Resumen de las instrucciones que debo conocer" | Angulo cap. 17 (consulta) | Guía cap. 7 y 17 | Clase U9 de 2 h 23 min (Drive, si baja) |
-| Caché, segmentación y paginación (U10) | `clases/u10-memorias/` | — | Quiroga C9 (caché); Angulo cap. 8 y 9 | Guías de estudio de segmentación y de paginación | — |
-| Entrada/salida (U11) | `clases/u11-entrada-salida/` | PPT E/S 2024 | Quiroga C12–C13 (consulta) | TP U11 | — |
-| Paralelismo (U12) | `clases/u12-paralelismo/` | PPT U12.1 a U12.4 (2026) | Quiroga C14 (consulta) | Autoevaluación C14 | _(descartado: video threads)_ |
-| Introducción (U1) | — | _(descartado salvo que aparezca en los finales)_ | Quiroga C1 | TP0 | — |
+| Guía | Carpeta en `fuentes/clases/` | Material de cátedra usado | Descartado |
+|---|---|---|---|
+| 01 Números | `u02-u04-numeros/` | Quiroga C3 y C4, Script U3, "Tipos de datos fundamentales", "Little endian vs Big endian", PPT SNNP clases 1 y 2 | Quiroga C2 completo, Unicode, clase grabada 2021 |
+| 02 CPU y assembler | `u08-u09-cpu-assembler/` | "Resumen de las instrucciones que debo conocer", guía cap. 7 y 17, Angulo cap. 7 y cap. 17, "Desplazamiento y rotación de bits" | Clase U9 en video (2 h 23 min), cuestionario del aula |
+| 03 Memoria y caché | `u10-memorias/` | Quiroga C9 (dimensionamiento y caché), "Memoria y clasificación de memorias" | PPT "Memoria" |
+| 04 Segmentación y paginación | `u10-memorias/` | Angulo cap. 8 y 9, guías de estudio de segmentación y de paginación 2022, Quiroga C9 | — |
+| 05 Interrupciones | `u08-u09-cpu-assembler/` | Angulo cap. 14 | — |
+| 06 Lógica, reloj y sueltos | `u05-u07-logica-reloj/` | Quiroga C6, C7 modificado y C14; "Preguntas de circuitos lógicos"; MUX/DEMUX y decodificadores resueltos | Quiroga C5 (Boole), PPT de combinacionales y secuenciales, PLD |
+| Entrada/salida (U11), paralelismo en detalle (U12), introducción (U1) | — | _(no se bajó nada: 9 preguntas en 24 finales; se cubren con las respuestas oficiales del índice en la guía 06)_ | Quiroga C1, C12, C13; PPT U11 y U12.1 a U12.4 |
 
 No accesibles sin sesión: el **programa analítico** (OneDrive) y el **reglamento de
 evaluaciones** (Google Docs) del aula piden login. El programa se leyó de la versión pública
@@ -108,4 +106,4 @@ institucional.
 
 | Evaluación | Apuntes | INDICE | Estrategia | Poda | Plan | Registro | Flashcards | Machete | Simulacros |
 |---|---|---|---|---|---|---|---|---|---|
-| Final | — (se arman guías G1–G6 con el visto bueno a las fuentes) | ✅ 24 finales, 318 ítems | ✅ 2026-12-10 | — | pendiente (falta decidir si arranca antes o después del 16) | ✅ vacío | — | — | — |
+| Final | ✅ 6 guías desde cero (01 números, 02 CPU y assembler, 03 memoria y caché, 04 segmentación y paginación, 05 interrupciones, 06 lógica y reloj) | ✅ 24 finales, 318 ítems | ✅ 2026-12-10 | — | ✅ 2026-12-10 (del 17 al 22/12) | ✅ vacío | — | — | — |

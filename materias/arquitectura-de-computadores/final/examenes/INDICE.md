@@ -75,7 +75,7 @@
 - **P1)** Realice la operación `109 + (−7)` en binario de 8 bits (complemento a la base para los negativos) e indique el valor de los flags S V Z C (r. alumno, B–: `01100110`, `C=1 S=0 Z=0 V=0`). → #SumaFlags #ComplementoA2
 - **P2)** Dado el hexadecimal `C0C00000` en IEEE 754 simple precisión, indicar a qué número decimal corresponde (r. alumno, B: −6). → #IEEE754
 - **P3)** En operaciones aritméticas con números binarios **sin signo**, ¿cuál flag se debe verificar para saber si hubo o no overflow? (r. alumno, NO: "V u OF"; la correcta es el carry). → #SumaFlags
-- **P4)** Rango de valores en decimal de números binarios de 10 bits en complemento restringido o a la base −1 (r. alumno, B: `[−1023; 1023]`). → #ComplementoA2
+- **P4)** Rango de valores en decimal de números binarios de 10 bits en complemento restringido o a la base −1 (r. alumno, B ≈: `[−1023; 1023]`; con 10 bits la fórmula de la cátedra da `[−511; 511]`, ver guía 01). → #ComplementoA2
 - **P5)** ¿Cuál es el tamaño máximo de un segmento de código en un procesador trabajando en modo real? Justifíquelo (r. alumno, B: 64 KiB, el desplazamiento viene dado por IP de 16 bits). → #ModosProcesador #Segmentacion **[RECICLADO]**
 - **P6)** En la técnica de pipeline mencione por lo menos 2 obstáculos que producen demoras en la secuencia (r. alumno, NO: "interrupciones, excepciones"). → #Pipeline
 - **P7)** ¿Qué cantidad de interrupciones hay disponibles en el procesador? (r. alumno, B: 256). → #Interrupciones **[RECICLADO]**
@@ -181,7 +181,7 @@
 - **P3)** Caché asociativa de 1 vía: cuál es el sinónimo (correspondencia directa) y qué algoritmo se usa para el reemplazo de líneas, justificando (no se usa ninguno). → #Cache **[RECICLADO]**
 - **P4)** ¿Qué formato conviene para un sistema de stock con stock negativo y máximo de 100 unidades? (signado de 8 bits). → #TiposDeDato #ComplementoA2
 - **P5)** Sitio web que se puede usar en cualquier parte del mundo: ¿ASCII, Unicode o UTF-8? Justificar (Unicode o UTF-8). → #Codigos **[RECICLADO]**
-- **P6)** Si `cmp ah,01` dio los flags C, S y V = 0, ¿qué valores podría haber en AH? (r.: `[2 a 7F]`). → #Assembler #SumaFlags **[RECICLADO]**
+- **P6)** Si `cmp ah,01` dio los flags C, S y V = 0, ¿qué valores podría haber en AH? (r.: `[2 a 7F]`; con solo esos tres flags también entra `01`, ver guía 01). → #Assembler #SumaFlags **[RECICLADO]**
 - **P7)** Una bomba cuyo contador tiene el hexadecimal `7F800000` en coma flotante: ¿por qué se puede tomar con calma la desactivación? (representa infinito positivo). → #IEEE754
 - **P8)** Paginación de 2 niveles: a cuáles tablas se accede al buscar una página. → #Paginacion **[RECICLADO]**
 - **P9)** Formato de 8 bits signado: una operación dio en hexadecimal `00` y el flag V quedó en 1. ¿Cuál es el número decimal que se quiso representar? → #SumaFlags #ComplementoA2
@@ -278,7 +278,7 @@
 - **P6)** ¿Cuál es el registro que se usa para almacenar el contador de un loop? (R: CX). → #Registros **[RECICLADO]**
 - **P7)** Defina el rango de valores para evitar underflow en simple precisión (r. alumno: `2^−126` a `−2^−126` ≈). → #IEEE754 **[RECICLADO]**
 - **P8)** Mencione los registros que se usan para desplazarse en una pila (R: SS, SP, BP). → #Pila #Registros **[RECICLADO]**
-- **P9)** `CL = AB` ≈: se le hace un ROR y luego 2 veces ROL. ¿Cómo queda CL? En hexa (r. alumno: 56). → #Rotaciones **[RECICLADO]**
+- **P9)** `CL = AB` ≈: se le hace un ROR y luego 2 veces ROL. ¿Cómo queda CL? En hexa (r. alumno: 56; con `AB` da `57`, ver guía 02). → #Rotaciones **[RECICLADO]**
 - **P10)** `2^32` direcciones y cada locación almacena 16 bits: rango de direcciones en hexa y capacidad de la RAM. → #DimMemoria **[RECICLADO]**
 - **P11)** Diferencia fundamental entre CMP y SUB: a) CMP no modifica banderas, b) SUB solo sirve para comparar, c) CMP solo modifica banderas, d) ninguna (R: c). → #Assembler #SumaFlags
 - **P12)** Memoria de 8 GB y páginas de 4 KB: ¿cuántos frames? → #Paginacion #DimMemoria **[RECICLADO]**
