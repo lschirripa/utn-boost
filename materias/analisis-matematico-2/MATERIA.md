@@ -52,8 +52,8 @@
   cualquier P según la fecha. El final **integra 1P y 2P**: casi la mitad de los ítems son
   de varias variables (implícita, plano tangente, gradiente, extremos, direccional). Temas
   con presencia dominante: flujo (25/26), circulación/trabajo (24/26), EDO (24/26) y enunciado de
-  los teoremas integrales (20/26). Nunca cayeron baricentro, longitud de curva, momento de
-  inercia ni superposición. **Cambio en las dos últimas mesas (2026-09-29 y 2026-12-01):** el
+  los teoremas integrales (20/26). Nunca cayeron baricentro, momento de
+  inercia ni superposición; longitud de curva cayó por primera vez el 2026-12-09 (V/F). **Cambio en las dos últimas mesas (2026-09-29 y 2026-12-01):** el
   teórico T1 pasó a ser de varias variables (definir derivada direccional; condiciones del
   teorema de la función implícita), T2 son dos V/F de temas distintos, y Green viene con el
   borde de la región saliendo de una EDO o de una trayectoria ortogonal. Detalle en
@@ -91,8 +91,8 @@
   tomado el 2026-07-08) en `segundo-parcial/examenes/`. Primer parcial: **16 exámenes
   reales de contenido distinto** (+ 2 simulacros de cátedra, 2017–2026) indexados en
   `primer-parcial/examenes/INDICE.md`, con `resueltos/` (11 resoluciones de cátedra +
-  compilación) y `duplicados/` aparte. **Final: 26 exámenes distintos** (2024-03-05 →
-  2026-12-01; los dos últimos bajados el 2026-12-07 de la página de exámenes tipo de la UDB
+  compilación) y `duplicados/` aparte. **Final: 27 exámenes distintos** (2024-03-05 →
+  2026-12-09; el último es una foto que trajo Lucho el 2026-12-10; los dos anteriores, bajados el 2026-12-07 de la página de exámenes tipo de la UDB
   Matemática, `frba.utn.edu.ar/udb_matematica/examenes-tipo-analisis-matematico-ii/`, que
   publica cada mesa nueva) indexados en `final/examenes/INDICE.md`, con `resueltos/` (12 resoluciones
   + respuestas oficiales del 2024-07-23) y `duplicados/` aparte. 22 de los PDFs tienen
@@ -130,4 +130,4 @@ calcular).
 |---|---|---|---|---|---|---|---|---|---|
 | Segundo parcial (+recu) | ✅ 19 | ✅ 17 exámenes distintos | ✅ | ✅ | ✅ (recu 2ª inst. 2026-07-31) | ✅ (vacío, listo para usar) | ✅ 61 cartas | ✅ | ✅ 1 |
 | Primer parcial (+recu) | — | ✅ 16 reales + 2 sim. | ✅ | — | _(viejo, del 17/7)_ | — | — | ✅ | — |
-| **Final (2026-12-16, 2º intento)** | ✅ **7 guías "desde cero"** (terminadas y con el render verificado el 2026-12-07; `final/apuntes/md/01–07`: flujo, circulación, EDO, varias variables, extremos y Taylor, integrales múltiples, teóricos; organizadas por familia de ejercicio de final, con todos los ítems reales como "tu turno") | ✅ **26 finales** + 12 resueltos | ✅ (actualizada 2026-12-07) | — | ✅ (recalculado 2026-12-07, 9 días) | ✅ (final del 29/9 desaprobado, sin detalle) | ✅ 26 cartas | ✅ unificado 1P+2P (sobre 24 finales) | ✅ 3 (2026-09) |
+| **Final (2026-12-16, 2º intento)** | ✅ **7 guías "desde cero"** (terminadas y con el render verificado el 2026-12-07; `final/apuntes/md/01–07`: flujo, circulación, EDO, varias variables, extremos y Taylor, integrales múltiples, teóricos; organizadas por familia de ejercicio de final, con todos los ítems reales como "tu turno") | ✅ **27 finales** (el del 2026-12-09 indexado el 2026-12-10) + 12 resueltos | ✅ (actualizada 2026-12-10: Anexo D con la 2ª mesa de diciembre) | — | ✅ (recalculado 2026-12-10, 6 días; simulacro = final real del 2026-12-09 en `final/simulacros/`) | ✅ (final del 29/9 desaprobado, sin detalle) | ✅ 26 cartas | ✅ unificado 1P+2P (sobre 24 finales) | ✅ 3 (2026-09) |

@@ -47,7 +47,7 @@ O sea: aunque no haya un ítem con el título "volumen", **escribir los límites
 
 **Lo que es de otra guía** (acá solo se nombra): el **flujo** y los ítems de "plantear el flujo" (`2024-03-05 P3`, `2024-12-10 P1`) van en la guía 01; la **fórmula del área por Green** (`2024-12-03 T2a`, `2026-02-10 T2a`, `2026-03-03 T1a`) va en la guía 02; "expresar como integral doble una circulación" (`2024-12-17 P2`) es Stokes y va con circulación.
 
-**Lo que no se toma.** Baricentro, momento de inercia y longitud de curva **nunca cayeron en un final** (0 de 26): no se desarrollan en esta guía.
+**Lo que no se toma.** Baricentro y momento de inercia **nunca cayeron en un final** (0 de 27): no se desarrollan en esta guía. **Longitud de curva** cayó por primera vez el `2026-12-09` (T2b, un V/F): tampoco se desarrolla acá; alcanza con $L=\int_a^b\lVert r'(t)\rVert\,dt$ y el apunte 06 del 2º parcial.
 
 ## 1. La idea en criollo: tres integrales, una sola receta
 
@@ -1395,7 +1395,7 @@ Cono $z=\sqrt{x^2+y^2}$: $\sqrt2$ · cono $z=c\,r$: $\sqrt{1+c^2}$ · plano $z=a
 
 **Áreas:** disco $\pi R^2$ · elipse $\pi ab$ · corona $\pi(R_2^2-R_1^2)$ · sector $\frac12\alpha R^2$. **Disco corrido:** $x^2+y^2\le2ay$ ⇔ $x^2+(y-a)^2\le a^2$. **Centro:** $\iint_D y\,dA=\bar y\cdot$área$(D)$.
 
-**No se toma:** baricentro, momento de inercia, longitud de curva.
+**No se toma:** baricentro, momento de inercia. **Longitud de curva** (una vez, `2026-12-09 T2b`): $L=\int_a^b\lVert r'(t)\rVert\,dt$.
 
 ## Errores típicos
 

@@ -1,7 +1,7 @@
 # Índice de finales — Análisis Matemático II (UTN.BA)
 
 > **Para qué sirve:** este archivo es la **única representación textual** de los finales.
-> 22 de los 26 PDFs tienen capa de texto, 4 son escaneos; en todos los casos la
+> 22 de los 27 archivos tienen capa de texto, 4 son escaneos y 1 es una foto; en todos los casos la
 > transcripción curada vive acá. Para cualquier análisis (frecuencias, brechas, armado
 > de simulacros) se grepea **este archivo**, nunca se re-leen los PDFs/JPGs.
 >
@@ -10,7 +10,7 @@
 > grep -n "#Flujo" INDICE.md              # todos los flujos
 > grep -n "#Demostracion" INDICE.md       # todo lo que hay que saber demostrar
 > grep -B4 "#TrayectoriasOrtogonales" INDICE.md
-> grep -n "^## " INDICE.md                # listar los 26 finales por fecha
+> grep -n "^## " INDICE.md                # listar los 27 finales por fecha
 > grep -n "RECICLADO" INDICE.md           # problemas repetidos entre fechas
 > ```
 > **Mantenimiento:** al agregar un final nuevo, sumá su sección con los mismos tags y
@@ -326,7 +326,7 @@ límites sin calcular).
 - **P3)** `Σ: z = √(4 − x² − y²)` (superficie **abierta**), orientada con `ň` de tercera componente positiva; `f = (y e^z, x cos(z²), 3 + z)`: flujo de `f` a través de `Σ`. → #Flujo #Divergencia
 - **P4)** Circulación de `f = (y² + sen(x²), 2xy + x + e^{y²})` por la frontera de `D` en sentido antihorario; `D` = región acotada del primer cuadrante delimitada por el eje `x`, la recta `x = 3` y el gráfico de `y = φ(x)`, solución de `y'' + y' − 2y = −2x + 1` con `φ(0) = 0`, `φ'(0) = 1`. → #Circulacion #Green #EDOSegundoOrden
 
-## 2026-12-01 · `2026-12-01_Final.pdf` ← **el más reciente**
+## 2026-12-01 · `2026-12-01_Final.pdf`
 
 - **T1a)** `G: R³ → R`: indicar **condiciones suficientes** para que `G(x,y,z) = 0` defina implícitamente una función `z = g(x,y)` en un entorno de `(x₀,y₀)` que verifica `z₀ = g(x₀,y₀)`. → #DerivacionImplicita #Demostracion
 - **T1b)** Verificar que `2x + y + z + sen(xyz) = 0` define implícitamente `z = g(x,y)` en un entorno de `(0,0,0)` con `g(0,0) = 0`, y calcular la derivada direccional máxima de `g` en `(0,0)`. → #DerivacionImplicita #Gradiente #DerivadaDireccional
@@ -337,36 +337,50 @@ límites sin calcular).
 - **P3)** Flujo de `f = (e^{yz}, x sen(z⁴), 3z)` a través de `S`, frontera de `V: x²+y²+z² ≤ 2`, `√(x²+y²) ≤ z`, `x ≥ 0`, `y ≥ 0`, orientada con normales salientes. → #Flujo #Divergencia
 - **P4)** Circulación de `f = (3y, 5x + g(y))`, `g ∈ C¹`, por la frontera del recinto `D` encerrado por la curva del haz ortogonal a la familia `y² = C x⁴` que pasa por `(1,1)`; indicar la orientación elegida. → #Circulacion #Green #TrayectoriasOrtogonales #EDOPrimerOrden
 
+## 2026-12-09 · `2026-12-09_Final.png` (foto) ← **el más reciente**
+
+- **T1a)** Sea `f: R² → R`. Definir **derivada direccional** de `f` en un punto `(x₀,y₀)` respecto de un vector unitario `ǔ = (u₁,u₂)`. → #DerivadaDireccional #Demostracion **[RECICLADO — tercera vez: `2025-07-29 T2a`, `2026-09-29 T1a`]**
+- **T1b)** `f(x,y) = (x − y)³/(x²+y²)` (0 en el origen): hallar, si existe, `ǔ = (u₁,u₂)` tal que `u₁² + u₂² = 1` y la derivada direccional de `f` en `(0,0)` respecto de `ǔ` valga `0`. → #DerivadaDireccional **[RECICLADO — mismo formato que `2026-09-29 T1b` y `2025-07-29 T2b`: función partida, derivada direccional por definición en el origen]**
+- **T2a)** V/F: la función `y = 1` es una solución particular de la ecuación `y' = 2x(y − 1)²`. → #EDOPrimerOrden #VoF
+- **T2b)** V/F: la longitud de la curva definida por la intersección de las superficies `S₁: 2x² + z² = 2` y `S₂: y = x` es `2√2 π`. → #LongitudCurva #CurvaEspacio #VoF
+- **P1)** `f: R² → R` diferenciable tal que `f(3,3) = 4` y `∇f(3,3) = (−2, 1)`, y `h(x,y) = f(x + y, x² − y³)`: hallar una ecuación del plano tangente al gráfico de `h` en el punto `(2, 1, h(2,1))`. → #PlanoTangente #ReglaCadena #Gradiente
+- **P2)** Circulación de `f(x,y) = (sen(x⁴≈) + y², 2xy + x²)` a lo largo de la frontera del recinto `D: 1 ≤ x²+y² ≤ 9`, `x ≥ 0`, `y ≥ 0`; indicar gráficamente la orientación elegida. → #Circulacion #Green
+- **P3)** Circulación de `f(x,y,z) = (2xy + z³, x² + 2yz, 3xz² + y²)` a lo largo de la curva `C` parametrizada por `r(t) = (cos t, sen t, t)`, `t ∈ [0,π]`. → #Circulacion #Conservativo #FuncionPotencial
+- **P4)** Flujo de `f(x,y,z) = (x³, y³, z)` a través de la superficie `S: z = x²+y²`, `0 ≤ z ≤ 2` (superficie **abierta**); indicar la orientación elegida. → #Flujo #Divergencia
+
+> Leído de una foto (un solo tema visible). El exponente de `sen(x⁴)` en P2 es la mejor lectura; no cambia el
+> resultado, porque ese término depende sólo de `x` y desaparece al aplicar Green.
+
 ---
 
 ## Índice inverso: tema → fechas
 
 | Tag | # ítems | Fechas |
 |---|---|---|
-| `#Flujo` | **31** | 2024-03-05 P3 · 2024-05-10 P3 · 2024-07-23 T1a,P3 · 2024-07-30 P2 · 2024-10-09 P1,P2 · 2024-12-03 P3 · 2024-12-10 P1 · 2025-02-11 P2 · 2025-02-18 T1b · 2025-02-25 P4 · 2025-05-20 P3 · 2025-07-15 P4 · 2025-07-29 P4 · 2025-09-25 P2 · 2025-12-02 P4 · 2025-12-09 P1,P2 · 2025-12-16 P3 · 2026-02-10 T1a,T1b,P2 · 2026-02-24 T2b · 2026-03-03 P4 · 2026-05-19 P3 · 2026-07-14 P2 · 2026-07-28 P1 · **2026-09-29 P3** · **2026-12-01 T2b,P3** |
-| `#Circulacion` | **29** | 2024-03-05 T1a,P4 · 2024-07-23 P3 · 2024-12-03 T2b · 2024-12-10 T2b · 2024-12-17 P2 · 2025-02-25 T1b · 2025-05-20 T2b · 2025-07-15 P1 · 2025-07-29 P1 · 2025-09-25 T1b,P4 · 2025-12-02 T1b,P2 · 2025-12-09 P3 · 2025-12-16 T1b,P2 · 2026-02-10 T2b,P3 · 2026-02-24 P2,P3 · 2026-03-03 T1b · 2026-05-19 T1b,P1 · 2026-07-14 T1b,P3 · 2026-07-28 T2b,P2 · **2026-09-29 P4** · **2026-12-01 P2,P4** |
-| `#Demostracion` | **27** | en **los 26 exámenes** (T1 o T2 siempre pide enunciar/definir/demostrar) |
+| `#Flujo` | **32** | 2024-03-05 P3 · 2024-05-10 P3 · 2024-07-23 T1a,P3 · 2024-07-30 P2 · 2024-10-09 P1,P2 · 2024-12-03 P3 · 2024-12-10 P1 · 2025-02-11 P2 · 2025-02-18 T1b · 2025-02-25 P4 · 2025-05-20 P3 · 2025-07-15 P4 · 2025-07-29 P4 · 2025-09-25 P2 · 2025-12-02 P4 · 2025-12-09 P1,P2 · 2025-12-16 P3 · 2026-02-10 T1a,T1b,P2 · 2026-02-24 T2b · 2026-03-03 P4 · 2026-05-19 P3 · 2026-07-14 P2 · 2026-07-28 P1 · **2026-09-29 P3** · **2026-12-01 T2b,P3** · **2026-12-09 P4** |
+| `#Circulacion` | **31** | 2024-03-05 T1a,P4 · 2024-07-23 P3 · 2024-12-03 T2b · 2024-12-10 T2b · 2024-12-17 P2 · 2025-02-25 T1b · 2025-05-20 T2b · 2025-07-15 P1 · 2025-07-29 P1 · 2025-09-25 T1b,P4 · 2025-12-02 T1b,P2 · 2025-12-09 P3 · 2025-12-16 T1b,P2 · 2026-02-10 T2b,P3 · 2026-02-24 P2,P3 · 2026-03-03 T1b · 2026-05-19 T1b,P1 · 2026-07-14 T1b,P3 · 2026-07-28 T2b,P2 · **2026-09-29 P4** · **2026-12-01 P2,P4** · **2026-12-09 P2,P3** |
+| `#Demostracion` | **28** | en **los 27 exámenes** (T1 o T2 siempre pide enunciar/definir/demostrar) |
 | `#Stokes` | **16** | 2024-03-05 P4 · 2024-07-23 P3 · 2024-12-10 P3 · 2024-12-17 P2 · 2025-02-25 T1a,T1b · 2025-05-20 T2b · 2025-07-15 P1 · 2025-07-29 P1 · 2025-09-25 P4 · 2025-12-02 P2 · 2025-12-16 P2 · 2026-05-19 P1 · 2026-07-14 T1a,T1b · 2026-07-28 T2a,T2b · **2026-12-01 P2** |
-| `#Divergencia` | **19** | 2024-03-05 P3 · 2024-07-23 T1a · 2024-07-30 P2 · 2024-10-09 P2 · 2024-12-10 P1 · 2025-02-11 P2 · 2025-02-18 T1a,T1b · 2025-02-25 P4 · 2025-07-29 P4 · 2026-02-10 T1a,T1b · 2026-02-24 T2a,T2b · 2026-05-19 P3 · 2026-07-14 P2 · 2026-07-28 P1 · **2026-09-29 P3** · **2026-12-01 P3** |
-| `#Green` | **17** | 2024-03-05 T1a · 2024-05-10 P1 · 2024-12-03 T2a,T2b · 2024-12-17 P1 · 2025-02-25 P1 · 2025-09-25 T1b · 2025-12-09 P3 · 2025-12-16 T1b · 2026-02-10 T2a,P3 · 2026-02-24 P2 · 2026-03-03 T1a,T1b · 2026-05-19 T1a,T1b · 2026-07-14 P3 · 2026-07-28 P2 · **2026-09-29 P4** · **2026-12-01 P4** |
+| `#Divergencia` | **20** | 2024-03-05 P3 · 2024-07-23 T1a · 2024-07-30 P2 · 2024-10-09 P2 · 2024-12-10 P1 · 2025-02-11 P2 · 2025-02-18 T1a,T1b · 2025-02-25 P4 · 2025-07-29 P4 · 2026-02-10 T1a,T1b · 2026-02-24 T2a,T2b · 2026-05-19 P3 · 2026-07-14 P2 · 2026-07-28 P1 · **2026-09-29 P3** · **2026-12-01 P3** · **2026-12-09 P4** |
+| `#Green` | **18** | 2024-03-05 T1a · 2024-05-10 P1 · 2024-12-03 T2a,T2b · 2024-12-17 P1 · 2025-02-25 P1 · 2025-09-25 T1b · 2025-12-09 P3 · 2025-12-16 T1b · 2026-02-10 T2a,P3 · 2026-02-24 P2 · 2026-03-03 T1a,T1b · 2026-05-19 T1a,T1b · 2026-07-14 P3 · 2026-07-28 P2 · **2026-09-29 P4** · **2026-12-01 P4** · **2026-12-09 P2** |
 | `#Extremos` | **15** | 2024-03-05 T1b · 2024-07-23 T1b,T2a,T2b · 2024-07-30 T1a,T1b · 2024-12-17 T1a,T1b · 2025-02-11 P1 · 2025-02-25 T2a,T2b · 2025-05-20 T1a,T1b · 2025-07-15 T1b · 2025-07-29 T1b,P2 · 2025-12-16 P4 · 2026-05-19 P4 · 2026-07-14 T2a |
 | `#EDOSegundoOrden` | **16** | 2024-10-09 P4 · 2024-12-03 P4 · 2024-12-10 P4 · 2024-12-17 P1 · 2025-02-18 P1 · 2025-02-25 P3 · 2025-05-20 P4 · 2025-07-15 P2 · 2025-07-29 P2 · 2025-12-09 P4 · 2026-07-28 P3 · **2026-09-29 P4** · **2026-02-24 P2** · **2026-07-14 P4** |
-| `#PlanoTangente` | **16** | 2024-03-05 T2b · 2024-05-10 P2 · 2024-07-23 T1b · 2024-10-09 P1 · 2024-12-03 P2 · 2024-12-10 P2 · 2025-02-11 T1b · 2025-05-20 T1b,P1 · 2025-07-29 T1a · 2025-12-02 P3 · 2025-12-09 P1 · 2025-12-16 T2b · 2026-02-10 P4 · 2026-03-03 P2 · 2026-05-19 T2a · 2026-07-14 P1 · **2026-09-29 T2a,P1** · **2026-12-01 P1** |
+| `#PlanoTangente` | **17** | 2024-03-05 T2b · 2024-05-10 P2 · 2024-07-23 T1b · 2024-10-09 P1 · 2024-12-03 P2 · 2024-12-10 P2 · 2025-02-11 T1b · 2025-05-20 T1b,P1 · 2025-07-29 T1a · 2025-12-02 P3 · 2025-12-09 P1 · 2025-12-16 T2b · 2026-02-10 P4 · 2026-03-03 P2 · 2026-05-19 T2a · 2026-07-14 P1 · **2026-09-29 T2a,P1** · **2026-12-01 P1** · **2026-12-09 P1** |
 | `#DerivacionImplicita` | **15** | 2024-03-05 T1b · 2024-05-10 P2 · 2024-10-09 P3 · 2024-12-03 P2 · 2024-12-10 T1b · 2024-12-17 P3 · 2025-02-18 T2b · 2025-05-20 P1 · 2025-07-29 T1a · 2025-12-09 P1 · 2026-02-10 P4 · 2026-03-03 P2 · 2026-07-28 P4 · **2026-12-01 T1a,T1b** |
-| `#Conservativo` | **14** | 2024-03-05 T2a · 2024-05-10 T1 · 2024-07-30 T2a,P4 · 2024-12-10 T2a,T2b · 2024-12-17 P1 · 2025-02-18 P2 · 2025-02-25 P4 · 2025-09-25 T1a,T1b · 2025-12-02 T1a,T1b · 2025-12-16 T1b,P3 · 2026-02-24 P3 · 2026-07-14 P4 · 2026-07-28 T2b · **2026-09-29 T2b** |
-| `#VoF` | **15 exámenes** | 2024-03-05 · 2024-07-23 · 2024-10-09 · 2024-12-10 · 2025-05-20 · 2025-07-15 · 2025-07-29 · 2025-12-16 · 2026-02-10 · 2026-02-24 · 2026-05-19 · 2026-07-14 · 2026-07-28 · **2026-09-29** · **2026-12-01** |
-| `#Gradiente` | **16** | 2024-10-09 P3 · 2024-12-17 P3 · 2025-02-18 T2a,T2b · 2025-02-25 P3 · 2025-05-20 P1 · 2025-09-25 P1 · 2025-12-09 T1a,T1b · 2026-02-24 P4 · 2026-07-14 P1 · 2026-07-28 T1a,P4 · **2026-09-29 T1a,T2a,P1** · **2026-12-01 T1b** |
-| `#DerivadaDireccional` | **14** | 2024-07-23 P1 · 2024-07-30 P3 · 2024-10-09 P3 · 2024-12-17 P3 · 2025-07-15 T1a · 2025-07-29 T2a,T2b · 2025-09-25 P1 · 2026-07-28 T1a · **2026-09-29 T1a,T1b,P1** · **2026-12-01 T1b** |
+| `#Conservativo` | **15** | 2024-03-05 T2a · 2024-05-10 T1 · 2024-07-30 T2a,P4 · 2024-12-10 T2a,T2b · 2024-12-17 P1 · 2025-02-18 P2 · 2025-02-25 P4 · 2025-09-25 T1a,T1b · 2025-12-02 T1a,T1b · 2025-12-16 T1b,P3 · 2026-02-24 P3 · 2026-07-14 P4 · 2026-07-28 T2b · **2026-09-29 T2b** · **2026-12-09 P3** |
+| `#VoF` | **16 exámenes** | 2024-03-05 · 2024-07-23 · 2024-10-09 · 2024-12-10 · 2025-05-20 · 2025-07-15 · 2025-07-29 · 2025-12-16 · 2026-02-10 · 2026-02-24 · 2026-05-19 · 2026-07-14 · 2026-07-28 · **2026-09-29** · **2026-12-01** · **2026-12-09** |
+| `#Gradiente` | **17** | 2024-10-09 P3 · 2024-12-17 P3 · 2025-02-18 T2a,T2b · 2025-02-25 P3 · 2025-05-20 P1 · 2025-09-25 P1 · 2025-12-09 T1a,T1b · 2026-02-24 P4 · 2026-07-14 P1 · 2026-07-28 T1a,P4 · **2026-09-29 T1a,T2a,P1** · **2026-12-01 T1b** · **2026-12-09 P1** |
+| `#DerivadaDireccional` | **16** | 2024-07-23 P1 · 2024-07-30 P3 · 2024-10-09 P3 · 2024-12-17 P3 · 2025-07-15 T1a · 2025-07-29 T2a,T2b · 2025-09-25 P1 · 2026-07-28 T1a · **2026-09-29 T1a,T1b,P1** · **2026-12-01 T1b** · **2026-12-09 T1a,T1b** |
 | `#CambioVariables` | **12** | 2024-10-09 T2b · 2024-12-17 T2a,T2b · 2025-02-11 T2a,T2b · 2025-05-20 P2 · 2025-09-25 T2a,T2b · 2025-12-16 T1a · 2026-03-03 T2a,T2b · 2026-07-14 T2b · **2026-09-29 P2** |
-| `#EDOPrimerOrden` | **10** | 2024-03-05 P2 · 2024-05-10 P1 · 2024-07-23 P4 · 2024-07-30 T2b · 2025-02-11 P3 · 2025-12-16 P4 · 2026-02-10 P1 · 2026-02-24 T1b · **2026-12-01 T2a,P4** |
+| `#EDOPrimerOrden` | **11** | 2024-03-05 P2 · 2024-05-10 P1 · 2024-07-23 P4 · 2024-07-30 T2b · 2025-02-11 P3 · 2025-12-16 P4 · 2026-02-10 P1 · 2026-02-24 T1b · **2026-12-01 T2a,P4** · **2026-12-09 T2a** |
 | `#AreaSuperficie` | **9** | 2024-03-05 P1 · 2024-07-30 P1 · 2024-12-10 P4 · 2025-02-18 P3 · 2025-07-29 P3 · 2025-12-02 P1 · 2026-05-19 P2 |
 | `#PlantearIntegral` | **13** | 2024-03-05 P3 · 2024-05-10 P4 · 2024-07-23 P2 · 2024-12-03 P1 · 2024-12-10 P1,P4 · 2024-12-17 P2,P4 · 2025-02-11 P4 · 2025-02-18 P4 · 2026-03-03 T2b,P1 |
 | `#MasaCuerpo` | **8** | 2024-12-03 P1 · 2025-02-11 P4 · 2025-02-18 P4 · 2025-12-16 P1 · 2026-03-03 P1 · **2026-09-29 P2** |
-| `#FuncionPotencial` | **9** | 2024-05-10 T1 · 2025-02-18 P2 · 2025-07-15 T2a,T2b · 2025-09-25 T1b · 2025-12-09 T2a,T2b · 2026-07-14 P4 · **2026-09-29 T2b** |
-| `#CurvaEspacio` | **9** | 2024-05-10 P4 · 2024-10-09 T1a,T1b · 2024-12-03 P2 · 2025-02-18 P1 · 2025-02-25 P2 · 2025-05-20 T2a · 2026-02-24 P1 · 2026-05-19 T2a · **2026-12-01 P1** |
+| `#FuncionPotencial` | **10** | 2024-05-10 T1 · 2025-02-18 P2 · 2025-07-15 T2a,T2b · 2025-09-25 T1b · 2025-12-09 T2a,T2b · 2026-07-14 P4 · **2026-09-29 T2b** · **2026-12-09 P3** |
+| `#CurvaEspacio` | **10** | 2024-05-10 P4 · 2024-10-09 T1a,T1b · 2024-12-03 P2 · 2025-02-18 P1 · 2025-02-25 P2 · 2025-05-20 T2a · 2026-02-24 P1 · 2026-05-19 T2a · **2026-12-01 P1** · **2026-12-09 T2b** |
 | `#Volumen` | **7** | 2024-05-10 P4 · 2024-07-23 P2 · 2024-10-09 T2b · 2024-12-17 P4 · 2025-07-15 P3 · 2025-12-16 T1a · 2026-07-14 T2b |
 | `#TrayectoriasOrtogonales` | **8** | 2024-12-03 P4 · 2025-02-11 P3 · 2025-02-25 P2 · 2026-03-03 P3 · 2026-05-19 T2b · **2026-12-01 P4** |
-| `#ReglaCadena` | **8** | 2024-07-30 P3 · 2024-12-03 T1a,T1b · 2024-12-17 P3 · 2025-05-20 P1 · 2025-07-15 T1a · 2025-12-09 T1a,T1b · 2026-02-10 P4 · **2026-09-29 P1** |
+| `#ReglaCadena` | **9** | 2024-07-30 P3 · 2024-12-03 T1a,T1b · 2024-12-17 P3 · 2025-05-20 P1 · 2025-07-15 T1a · 2025-12-09 T1a,T1b · 2026-02-10 P4 · **2026-09-29 P1** · **2026-12-09 P1** |
 | `#PuntoRegular` | **6** | 2024-05-10 T2 · 2024-10-09 T1a,T1b · 2025-02-11 T1a · 2025-05-20 T2a · 2026-02-24 P1 |
 | `#Diferenciabilidad` | **5** | 2024-03-05 T2b · 2025-12-16 T2a,T2b · 2026-02-24 T1a · 2026-07-28 T1b |
 | `#Trabajo` | **5** | 2024-07-30 P4 · 2024-12-10 P3 · 2025-02-18 P2 · 2025-02-25 P1 · 2026-02-24 P3 |
@@ -379,7 +393,8 @@ límites sin calcular).
 | `#MasaChapa` | **2** | 2024-07-30 P1 · 2026-05-19 P2 |
 | `#Limite` | **2** | 2024-10-09 T2a · 2025-12-02 T2b |
 | `#SuperficieParametrizada` | **2** | 2024-05-10 T2 · 2025-02-11 T1a,T1b |
-| `#Baricentro` `#LongitudCurva` `#MomentoInercia` `#Superposicion` | **0** | **nunca cayeron en un final** (sí en parciales) |
+| `#LongitudCurva` | **1** | **2026-12-09 T2b** ← **primera vez en un final** (como V/F del teórico) |
+| `#Baricentro` `#MomentoInercia` `#Superposicion` | **0** | **nunca cayeron en un final** (sí en parciales) |
 
 ## Qué se pide demostrar / enunciar (banco teórico real)
 
@@ -394,7 +409,7 @@ dominar los 6-8 primeros de esta lista.
 | **Conservativo:** independencia de la trayectoria / `∫∇φ·ds = φ(Q) − φ(P)` | 5 | 2024-03-05 T2a · 2024-12-10 T2a · 2025-09-25 T1a · 2025-12-02 T1a |
 | **Cambio de variables** en integrales dobles: enunciar / polares + jacobiano | 4 | 2024-12-17 T2a · 2025-09-25 T2a · 2026-03-03 T2a |
 | **Conservativo:** condición necesaria + demostración | 2 | 2024-05-10 T1 · (recurrente en parciales) |
-| **Derivada direccional:** definir; demostrar `f'(X₀,ǔ) = ∇f·ǔ` (o indicar la relación con el gradiente) | 4 | 2025-07-29 T2a · 2026-07-28 T1a · **2026-09-29 T1a** |
+| **Derivada direccional:** definir; demostrar `f'(X₀,ǔ) = ∇f·ǔ` (o indicar la relación con el gradiente) | 4 | 2025-07-29 T2a · 2026-07-28 T1a · **2026-09-29 T1a** · **2026-12-09 T1a** (sólo definir) |
 | **Función potencial:** definir | 2 | 2025-07-15 T2a · 2025-12-09 T2a |
 | **Extremos:** definir máx/mín local/absoluto/silla; criterio del Hessiano | 5 | 2024-07-23 T2a · 2024-07-30 T1a · 2024-12-17 T1a · 2025-02-25 T2a · 2025-05-20 T1a |
 | **Punto regular** de curva / de superficie parametrizada; superficie parametrizada | 4 | 2024-05-10 T2 · 2024-10-09 T1a · 2025-02-11 T1a |
@@ -413,19 +428,24 @@ Practicar uno sirve por todos los de su grupo:
 - **Implícita `xz + z + y + ln(z − xy) = 10` cerca de `(2,1)`:** `2024-05-10 P2` ≡ `2026-03-03 P2` ≡ `2025-07-29 T1a`. **Cayó 3 veces en 2 años** — es el ejercicio más reciclado del dataset.
 - **`Área(D*)` con `φ(u,v) = (u+2v, 2u+v)`:** `2025-09-25 T2b` ≡ 2º parcial `2016-07-06 T1` (área 12 vs 6).
 - **Plano tangente + flujo por esa porción de plano:** `2024-10-09 P1` ≈ `2025-12-09 P1`.
-- **Flujo por paraboloide abierto orientado `z⁺`:** `2025-09-25 P2` ≈ `2025-12-09 P2` ≈ `2026-03-03 P4`.
+- **Flujo por paraboloide abierto orientado `z⁺`:** `2025-09-25 P2` ≈ `2025-12-09 P2` ≈ `2026-03-03 P4` ≈ `2026-12-09 P4` (`z = x²+y²`, `0 ≤ z ≤ 2`; la orientación la elegís vos).
 - **Función partida `xy²/(x²+y²)`-tipo: ¿diferenciable / admite plano tangente en el origen?:** `2024-03-05 T2b` ≡ `2025-12-16 T2b` ≡ `2026-07-28 T1b`.
 - **Trayectorias ortogonales entre dos familias con parámetro a determinar:** `2024-12-03 P4` ≈ `2026-03-03 P3`.
 - **Derivada direccional nula / máxima de una composición con implícita:** `2024-10-09 P3` ≈ `2024-12-17 P3` ≈ `2026-07-28 P4` ≈ `2026-12-01 T1b` (implícita + direccional máxima) ≈ `2026-09-29 P1` (composición + plano tangente dado + dirección de máxima).
-- **Definir derivada direccional + calcularla por definición en una función partida en el origen:** `2025-07-29 T2a/T2b` ≈ `2026-09-29 T1a/T1b`.
+- **Definir derivada direccional + calcularla por definición en una función partida en el origen:** `2025-07-29 T2a/T2b` ≈ `2026-09-29 T1a/T1b` ≈ `2026-12-09 T1a/T1b` (acá se pide el versor que la anula). **Mismo T1 en dos de las tres últimas mesas.**
 - **Plano tangente ⊥ recta tangente a una curva paramétrica:** `2026-05-19 T2a` (V/F) ≈ `2026-12-01 P1` (hallar el plano).
 - **Flujo por la semiesfera abierta `z = √(4 − x² − y²)`:** `2025-02-11 P2` ≈ `2026-09-29 P3` (misma superficie; se cierra con la tapa `z = 0` y se usa Gauss).
 - **Green sobre una región cuyo borde sale de resolver una EDO:** `2026-09-29 P4` (EDO de 2º orden) ≈ `2026-12-01 P4` (trayectoria ortogonal a `y² = Cx⁴`) — el formato «dos temas en un práctico» de 2026.
 
+- **Composición `h(x,y) = f(g(x,y))` con datos de `f` en un solo punto:** `2026-09-29 P1` (dirección de máxima, dato = plano tangente de `f`) ≈ `2026-12-09 P1` (plano tangente de `h`, dato = `∇f`). Antes, como V/F: `2025-07-15 T1a`.
+- **Green con campo `(algo(x) + y², 2xy + …)`:** `2026-09-29 P4` `(y² + sen(x²), 2xy + x + e^{y²})` ≈ `2026-12-09 P2` `(sen(x⁴) + y², 2xy + x²)`: casi el mismo campo; cambia la región (sin EDO, cuarto de corona).
+- **Campo conservativo en `R³` sobre la hélice `(cos t, sen t, t)`:** `2024-07-30 P4` (`t ∈ [0,2π]`) ≈ `2026-12-09 P3` (`t ∈ [0,π]`): se resuelve con función potencial, no parametrizando.
+- **V/F «¿es solución particular / singular?»:** `2024-12-10 T1a` ≈ `2026-02-24 T1b` ≈ `2026-12-09 T2a`.
+
 ## Archivos
 
-- **26 finales distintos** entre 2024-03-05 y 2026-12-01.
-- 23 en `examenes/` como `AAAA-MM-DD_Final.pdf`; **3 sólo existen dentro de `resueltos/`**
+- **27 finales distintos** entre 2024-03-05 y 2026-12-09.
+- 24 en `examenes/` como `AAAA-MM-DD_Final.pdf` (el del 2026-12-09 es una foto, `.png`, hasta que la UDB publique el PDF); **3 sólo existen dentro de `resueltos/`**
   (2024-03-05, 2024-05-10, 2024-07-23).
 - `resueltos/` — 12 resoluciones (cátedra, Alexander Rojas Torres, Sylvina) + las respuestas
   oficiales del 2024-07-23 + 7 fotos del 2026-02-10.
@@ -433,4 +453,4 @@ Practicar uno sirve por todos los de su grupo:
 
 ---
 
-_Índice generado el 2026-09-09 a partir de la capa de texto de 20 PDFs y la lectura con visión de 4 escaneos; ampliado el 2026-12-07 con los finales del 2026-09-29 y 2026-12-01 (2 PDFs tipeados bajados de la página de exámenes tipo de la UDB Matemática); el mismo día se corrigieron diez transcripciones (`2024-03-05 T2b`, `2024-05-10 P4`, `2024-07-30 T1b`, `2024-12-10 P1`, `2025-02-11 P4`, `2025-05-20 P1`, `2025-07-15 T1a`, `2026-02-10 P1`, `2026-02-10 P3`, `2026-02-24 P2`) y dos tags (`2026-02-24 P2` y `2026-07-14 P4` son EDO de 2º orden) al contrastarlas con las resoluciones mientras se armaban las guías._
+_Índice generado el 2026-09-09 a partir de la capa de texto de 20 PDFs y la lectura con visión de 4 escaneos; ampliado el 2026-12-07 con los finales del 2026-09-29 y 2026-12-01 (2 PDFs tipeados bajados de la página de exámenes tipo de la UDB Matemática); el mismo día se corrigieron diez transcripciones (`2024-03-05 T2b`, `2024-05-10 P4`, `2024-07-30 T1b`, `2024-12-10 P1`, `2025-02-11 P4`, `2025-05-20 P1`, `2025-07-15 T1a`, `2026-02-10 P1`, `2026-02-10 P3`, `2026-02-24 P2`) y dos tags (`2026-02-24 P2` y `2026-07-14 P4` son EDO de 2º orden) al contrastarlas con las resoluciones mientras se armaban las guías; ampliado el 2026-12-10 con el final del 2026-12-09 (2ª mesa de diciembre, 1 foto que pasó Lucho), que trae `#LongitudCurva` por primera vez._

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final real del 2026-12-09 — para hacer como simulacro (Análisis Matemático II)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { color-scheme: light; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65; max-width: 820px; margin: 2.5rem auto; padding: 0 1.25rem;
+  color: #1a1a1a; background: #fff;
+}
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+h1 { border-bottom: 2px solid currentColor; padding-bottom: .3rem; }
+h2 { border-bottom: 1px solid #ddd; padding-bottom: .25rem; }
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid #ddd; color: #555; }
+code { background: #f3f4f6; padding: .12em .35em; border-radius: 4px; font-size: .9em; }
+details {
+  border: 1px solid #e1e4e8; border-radius: 8px; padding: 0 1rem; margin: .8rem 0;
+  background: #fafbfc;
+}
+details[open] { padding-bottom: .6rem; }
+summary {
+  cursor: pointer; font-weight: 600; padding: .7rem 1rem; margin: 0 -1rem;
+  background: #f1f3f5; border-radius: 8px; user-select: none;
+}
+details details { margin-left: .2rem; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
+.katex-error { color: #d1242f; }
+table { border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid #c9ccd1; padding: .35rem .65rem; text-align: left; vertical-align: top; }
+th { background: #f1f3f5; }
+tbody tr:nth-child(even) { background: #f8f9fa; }
+@media print {
+  body { margin: 1.2cm; max-width: none; color: #000; background: #fff; }
+  summary { background: none; margin: 0; padding: .2rem 0; }
+  details { border-color: #ccc; background: #fff; padding: 0; }
+  a { color: #000; }
+  tr, blockquote, .katex-display { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  h1, h2, h3 { page-break-after: avoid; }
+  th, td { border-color: #999; }
+  th { background: #ececec; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tbody tr:nth-child(even) { background: #f5f5f5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div id="content">Renderizando…</div>
+
+<script type="text/markdown" id="md-source">
+# Final real del 2026-12-09 — para hacer como simulacro (Análisis Matemático II)
+
+> **Duración:** 2 horas. **Estructura:** `T1`, `T2` (teóricos con incisos a/b) y `P1`–`P4`.
+> **Aprobación:** tres ejercicios correctamente resueltos, **uno** de T1/T2 y **dos** de P1–P4.
+> Todas las respuestas se justifican. En flujos y circulaciones, **indicá la orientación** elegida.
+>
+> Es el final que tomaron en la **2ª mesa de diciembre de 2026**, transcripto de una foto
+> (`examenes/2026-12-09_Final.png`). Los enunciados son los reales; las resoluciones son propias,
+> no de la cátedra. Para rendirlo sin las correcciones a la vista, usá la versión de sólo enunciados.
+
+---
+
+## T1)
+
+**a)** Sea $f:\mathbb{R}^2\to\mathbb{R}$. Defina derivada direccional de $f$ en un punto $(x_0,y_0)$ respecto de un vector unitario $\check u=(u_1,u_2)$.
+
+**b)** Sea
+
+$$
+f(x,y)=\begin{cases}\dfrac{(x-y)^3}{x^2+y^2} & \text{si }(x,y)\neq(0,0)\\[2mm] 0 & \text{si }(x,y)=(0,0)\end{cases}
+$$
+
+Halle, si existe, $\check u=(u_1,u_2)$ tal que $u_1^2+u_2^2=1$ y la derivada direccional de $f$ en $(0,0)$ respecto de $\check u$ valga $0$.
+
+
+
+## T2)
+
+Determine si las siguientes proposiciones son verdaderas o falsas. Justifique su respuesta.
+
+**a)** La función $y=1$ es una solución particular de la ecuación $y'=2x(y-1)^2$.
+
+**b)** La longitud de la curva definida por la intersección de las superficies $S_1: 2x^2+z^2=2$ y $S_2: y=x$ es $2\sqrt2\,\pi$.
+
+
+
+## P1)
+
+Sean $f:\mathbb{R}^2\to\mathbb{R}$ diferenciable tal que $f(3,3)=4$ y $\nabla f(3,3)=(-2,1)$, y $h(x,y)=f(x+y,\ x^2-y^3)$. Halle una ecuación del plano tangente al gráfico de $h$ en el punto $(2,1,h(2,1))$.
+
+
+
+## P2)
+
+Calcule la circulación de $\vec f(x,y)=\big(\operatorname{sen}(x^4)+y^2,\ 2xy+x^2\big)$ a lo largo de la frontera del recinto $D$ definido por
+
+$$
+D=\{(x,y)\in\mathbb{R}^2:\ 1\le x^2+y^2\le9,\ x\ge0,\ y\ge0\}
+$$
+
+Indique gráficamente la orientación elegida para el cálculo.
+
+
+
+## P3)
+
+Calcule la circulación de $\vec f(x,y,z)=(2xy+z^3,\ x^2+2yz,\ 3xz^2+y^2)$ a lo largo de la curva $C$ parametrizada por $\vec r(t)=(\cos t,\ \operatorname{sen}t,\ t)$ con $t\in[0,\pi]$.
+
+
+
+## P4)
+
+Calcule el flujo de $\vec f(x,y,z)=(x^3,\ y^3,\ z)$ a través de la superficie $S$, con
+
+$$
+S:\ \begin{cases}z=x^2+y^2\\ 0\le z\le2\end{cases}
+$$
+
+Indique la orientación elegida para el cálculo.
+
+
+
+---
+
+*Transcripto el 2026-12-10 de la foto del final del 2026-12-09 (`examenes/INDICE.md`). Resoluciones
+propias, hechas con las recetas de las guías 01, 02, 03, 04 y 07; el veredicto del T2a queda con
+reserva.*
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it-texmath@1.0.0/texmath.js"></script>
+<script>
+  const source = document.getElementById("md-source").textContent;
+  const md = window.markdownit({ html: true, linkify: true })
+    .use(window.texmath, {
+      engine: window.katex,
+      delimiters: "dollars",
+      katexOptions: { throwOnError: false },
+    });
+  document.getElementById("content").innerHTML = md.render(source);
+
+</script>
+</body>
+</html>

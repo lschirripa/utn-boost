@@ -133,6 +133,10 @@ Marcá los 2 prácticos que resolvés y el teórico que escribís, y no vuelvas 
 
 ## 2. Frecuencia real por tema (26 finales)
 
+> **Actualización 2026-12-10:** se indexó el final del **2026-12-09** (el 27º). Las tablas de esta
+> sección siguen contadas sobre 26; lo que ese final confirma y lo que cambia para el 16 está en el
+> **Anexo D**.
+
 «Presencia» = en cuántos de los 26 exámenes aparece al menos un ítem del tema.
 Escala: 🔴 ≥ 85% · 🟠 50–84% · 🟡 25–49% · ⚪ < 25%.
 
@@ -155,7 +159,8 @@ Escala: 🔴 ≥ 85% · 🟠 50–84% · 🟡 25–49% · ⚪ < 25%.
 | 🟡 | **Diferenciabilidad / continuidad / límite de función partida** | 8/26 · 31% | V/F · — · — | 04 |
 | ⚪ | **Taylor grado 2 · aproximación lineal** | 6/26 · 23% | — · — · — | 05 |
 | ⚪ | **Superficie parametrizada** | 2/26 · 8% | — | 04 |
-| ⚪ | **Baricentro · longitud de curva · momento de inercia · superposición** | **0/26** | **nunca cayeron en un final** | — |
+| ⚪ | **Longitud de curva** | 1/27 | cayó por primera vez el `2026-12-09` (T2b, V/F) | 2P, apunte 06 |
+| ⚪ | **Baricentro · momento de inercia · superposición** | **0/27** | **nunca cayeron en un final** | — |
 
 ### Lectura del patrón
 
@@ -171,7 +176,8 @@ Escala: 🔴 ≥ 85% · 🟠 50–84% · 🟡 25–49% · ⚪ < 25%.
    más que el porcentaje histórico para decidir qué teórico escribir primero.
 4. **Comodines del tercer práctico:** masa/volumen, extremos, área de superficie, EDO de 2º orden
    suelta. Rotan; con «2 de 4» podés dejarlos en blanco.
-5. **Podés ignorar sin culpa:** baricentro, longitud de curva, momento de inercia, superposición.
+5. **Podés ignorar sin culpa:** baricentro, momento de inercia, superposición. Longitud de curva
+   cayó por primera vez el 2026-12-09 como V/F: alcanza con la fórmula (Anexo D).
 
 ### Problemas reciclados (el mayor retorno por minuto)
 
@@ -314,13 +320,16 @@ El plan vivo está en [`plan.md`](plan.md) (recalculado el 2026-12-07). Esquelet
 
 ## Anexo B — Qué NO estudiar
 
-- **Baricentro, longitud de curva, momento de inercia, superposición de EDO:** 0 apariciones en 26 finales.
+- **Baricentro, momento de inercia, superposición de EDO:** 0 apariciones en 27 finales. (Longitud de curva dejó de estar en esta lista el 2026-12-09: ver Anexo D.)
 - **Demostrar Green, Gauss o Stokes en sí mismos:** nunca los piden, sólo enunciarlos.
 - **Resolver los 4 prácticos en el simulacro:** entrená para dejar dos en blanco.
 
 ---
 
 ## Anexo C — ¿Se puede predecir la mesa del 2026-12-16? (análisis de patrones, 2026-12-07)
+
+> Escrito antes de conocer la 2ª mesa de diciembre. El **Anexo D** lo contrasta con esa mesa y
+> reemplaza la tabla «Final esperado para el 16/12».
 
 Se probaron las hipótesis una por una sobre los 26 finales del `INDICE.md` (similitud de tags
 entre pares de exámenes, comparada contra el parecido promedio entre dos finales cualquiera, que
@@ -383,12 +392,83 @@ Las probabilidades son frecuencias de 2026 (8 finales): orientan, no garantizan.
 - **Cada una de las dos últimas mesas trajo un ítem que no estaba en el dataset.** Va a haber
   alguno imposible de anticipar; para eso está la regla de elegir 3 de 6.
 
+## Anexo D — La mesa del 2026-12-09 (2ª de diciembre) y qué se espera para el 16 (2026-12-10)
+
+El final del 2026-12-09 se indexó el 2026-12-10 desde una foto. Todo lo de este anexo sale de
+`examenes/INDICE.md` con los 27 finales.
+
+### Qué tomaron
+
+| Ítem | Qué pidieron | Molde |
+|---|---|---|
+| T1 | Definir derivada direccional + función partida `(x − y)³/(x²+y²)`: hallar el versor con derivada nula en el origen | Casi el T1 del `2026-09-29` (la mesa que rendiste) |
+| T2a | V/F: `y = 1` es solución particular de `y' = 2x(y − 1)²` | Particular contra singular, como `2024-12-10 T1a` |
+| T2b | V/F: longitud de la curva `2x² + z² = 2 ∩ y = x` | **Nuevo en el dataset** (0 de 26 hasta ahora) |
+| P1 | Plano tangente al gráfico de `h(x,y) = f(x + y, x² − y³)` con `∇f` dado en un punto | Molde del `2026-09-29 P1` (composición) |
+| P2 | Circulación por la frontera de un cuarto de corona, por Green | Campo casi igual al del `2026-09-29 P4`, esta vez **sin EDO adentro** |
+| P3 | Circulación de un campo conservativo de `R³` sobre una hélice | `2024-07-30 P4`: sale por función potencial |
+| P4 | Flujo por el paraboloide abierto `z = x²+y²`, `0 ≤ z ≤ 2` | Cuarta vez del grupo «paraboloide abierto» |
+
+### Cómo le fue al Anexo C
+
+| Predicción del 2026-12-07 | Resultado |
+|---|---|
+| Cupos fijos: flujo, circulación, EDO y cálculo diferencial | **Se cumplió** (11 de 11). La EDO vino sólo como V/F. |
+| Los finales de 2026 se parecen entre sí | **Se cumplió.** Los dos más parecidos al del 9/12 son `2026-09-29` (0,62) y `2026-12-01` (0,56), contra 0,32 de base. Los prácticos se parecen sobre todo a los del `2026-07-14` (0,80). |
+| T1 «definir + aplicar»; T2 con V/F | **Se cumplió.** El T2 fue dos V/F en las últimas 3 mesas. |
+| Los enunciados salen de la lista corta | **Se cumplió:** derivada direccional, por tercera vez en cuatro mesas. |
+| Teórico y práctico no repiten tema | **Se cumplió:** ninguna coincidencia. |
+| Flujo por Gauss | **A medias:** superficie abierta, que sale por Gauss con tapa o directo. |
+| Green con una EDO adentro | **No se cumplió:** Green vino solo y hubo una segunda circulación (campo conservativo). |
+| Un ítem imposible de anticipar | **Se cumplió:** longitud de curva. |
+
+### Qué cambia para el 16/12
+
+Cada regla de esta lista se apoya en pocos casos (los turnos de tres mesas son 4). Orientan el
+orden de estudio; no garantizan nada.
+
+1. **Derivada direccional deja de ser el teórico más probable.** En los 4 turnos de tres mesas,
+   los teóricos de la 2ª y la 3ª nunca compartieron tema. Lo menos probable para el 16: definir
+   derivada direccional, el V/F «¿es solución de la EDO?» y longitud de curva. No se saca del
+   plan: se escribe en cinco minutos y cayó en 3 de las últimas 4 mesas.
+2. **Toca un enunciado de teorema integral.** En 27 finales nunca pasaron 4 mesas seguidas sin que
+   el teórico pidiera enunciar Green, Gauss, Stokes o la independencia de la trayectoria. Ya van 3
+   (`2026-09-29`, `2026-12-01`, `2026-12-09`).
+3. **La 3ª mesa suele compartir un tema teórico con la 1ª** (3 de 4 turnos). Los teóricos del
+   `2026-12-01` fueron función implícita, «ecuación diferencial de una familia» y el signo de un
+   flujo.
+4. **Sube el práctico de integrales múltiples.** Nunca faltó 3 mesas seguidas un práctico de masa,
+   volumen o área, y ya faltó en las dos de diciembre. Área de superficie lleva 5 mesas sin caer,
+   que es su máximo histórico. La guía 06 pasa de «fórmula + un ejemplo» a un bloque propio.
+5. **EDO como práctico suelto:** lleva 3 mesas sin caer (en dos vino dentro de Green), una más que
+   su máximo anterior. EDO en alguna forma hubo en las últimas 11 mesas.
+6. **Aviso sobre «hace mucho que no cae»:** extremos lleva 4 mesas sin aparecer y su máximo era 3.
+   La regla falla; por eso los puntos 2 y 4 mueven horas pero extremos sigue fuera del plan.
+7. **Longitud de curva:** alcanza con la fórmula `L = ∫ ‖r'(t)‖ dt` y parametrizar la curva
+   (apunte 06 del 2º parcial). Diez minutos.
+
+### Final esperado para el 16/12 (reemplaza la tabla del Anexo C)
+
+| Ítem | Lo más probable | Respaldo |
+|---|---|---|
+| T1 | Enunciar o definir + aplicar. En orden: (1) Green con la fórmula del área, Gauss o Stokes; (2) función implícita o diferenciabilidad; (3) cambio de variables o jacobiano de polares | Regla de las 4 mesas; 1ª y 3ª comparten tema en 3 de 4 turnos; cambio de variables cayó en 2 de las 4 terceras mesas |
+| T2 | Dos V/F de cuentas cortas | Las últimas 3 mesas; 5 de 9 en 2026 |
+| Práctico de flujo | Por Gauss, cerrada o abierta con tapa | Flujo en 26 de 27; Gauss o abierta con tapa en las últimas 6 |
+| Práctico de circulación | Green (práctico en las últimas 5 mesas) o Stokes; puede traer una EDO adentro | EDO adentro en 2 de las últimas 3 |
+| Práctico de cálculo diferencial | Plano tangente, composición o implícita | 8 de 9 en 2026 |
+| Cuarto práctico | Masa, volumen o área de superficie; si no, EDO de 2º orden suelta | Puntos 4 y 5 |
+
+- **Finales para rehacer enteros:** `2026-12-01` (1ª mesa del turno) y `2026-07-14` (el de
+  prácticos más parecidos). El `2026-12-09` se usa como simulacro con reloj.
+- **Sigue valiendo** la pista del día del examen: si el teórico trae Green, el práctico de
+  circulación suele ser Stokes; si trae Stokes, Green; si trae Gauss, el flujo no sale por Gauss.
+
 ---
 
 _Generado el 2026-09-09 y actualizado el 2026-12-07 (26 finales, intento del 2026-09-29
 desaprobado, 7 guías nuevas) · Fuentes: `examenes/INDICE.md` (26 finales), `apuntes/md/` (7 guías),
 `registro.md`, `repaso/machete.md`, `segundo-parcial/apuntes/md/` (19 apuntes),
-`carrera/datos/calendario.json`. Anexo C: análisis de patrones del 2026-12-07 sobre `examenes/INDICE.md`._
+`carrera/datos/calendario.json`. Anexo C: análisis de patrones del 2026-12-07 sobre `examenes/INDICE.md`. Anexo D: agregado el 2026-12-10 con el final del 2026-12-09 (27 finales)._
 
 </script>
 
