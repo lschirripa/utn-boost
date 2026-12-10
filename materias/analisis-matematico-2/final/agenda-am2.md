@@ -54,7 +54,7 @@
 
 ## Jueves 10 de diciembre — terminar flujo · conservativo y Green
 
-- **Flujo, lo que falta (hasta 1 h):** en la [guía 01](../apuntes/html/01-flujo-desde-cero.html), los «tu turno» que no hiciste, en este orden: 4.A (`2026-07-14 P2`) · 5.A (`2025-09-25 P2`) · 5.D (`2025-02-11 P2`) · 6.A (`2025-12-09 P1`). A la hora cortás; 7.A y 4.B quedan afuera.
+- **Flujo, lo que falta (hasta 1 h):** en la [guía 01](../apuntes/html/01-flujo-desde-cero.html), no la sigas leyendo de corrido. De lo que te falte, en este orden y salteando lo que ya hiciste: §3 (regla de decisión) · §4.2 (receta de Gauss) y tu turno 4.A (`2026-07-14 P2`) · §5.1–§5.2 (tapa), ejemplo guiado 3 (`2026-09-29 P3`) y tu turno 5.A (`2025-09-25 P2`) · §6.1 (flujo directo) y tu turno 6.A (`2025-12-09 P1`) · si queda tiempo, 5.D (`2025-02-11 P2`). A la hora cortás; con 4.A y 5.A hechos alcanza. 7.A y 4.B quedan afuera.
 - **Leé (15 min):** [guía 02](../apuntes/html/02-circulacion-desde-cero.html), §2 (árbol de decisión), §3.2–§3.4 (conservativo) y §5.1–§5.3 (Green).
 - **Tapados (50 min):** ejemplo guiado 6 (`2026-07-28 P2`) · ejemplo guiado 10 (`2026-07-14 P3`) · ejemplo guiado 4 (`2026-09-29 T2b`) · ejemplo guiado 5 (`2026-07-14 P4`).
 - **Tu turno (35 min):** 5.A (`2026-03-03 T1b`) · 7.A (`2026-02-10 P3`) · 3.A (`2025-12-02 T1b`).
