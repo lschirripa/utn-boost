@@ -1,12 +1,12 @@
 # Plan de estudio — Final AM2 · examen **miércoles 2026-12-16**
 
-> Examen: **2026-12-16** · Hoy: 2026-12-07 · **9 días restantes** (7 útiles con horas repartidas + 2 recortados).
-> **Restricciones declaradas (2026-12-07):** desde el martes 8 tenés **unas 4 h por día en total**,
-> a repartir entre AM2 y Análisis Numérico; el **martes 15/12 rendís el 2º recuperatorio del 1P de
-> AN** y al día siguiente este final.
-> **Horas de AM2 que usa este plan:** 2½ h de martes 8 a viernes 11; 2 h el sábado 12 y el domingo
-> 13; ½ h el lunes 14; hasta 1½ h el martes 15 después de rendir AN. Total ≈ 16 h. El detalle y el
-> lado de AN están en «Reparto de horas con AN».
+> Examen: **2026-12-16** · Actualizado: 2026-12-10 · **6 días restantes**.
+> **Restricciones declaradas:** unas **4 h por día en total** desde el martes 8 (2026-12-07).
+> **Cambio del 2026-12-10:** el 2º recuperatorio del 1P de AN **no es el 2026-12-15**; pasa a
+> febrero de 2027 (fecha a confirmar). En diciembre sólo rendís este final.
+> **Horas de AM2 que usa este plan (sin cambios):** 2½ h de martes 8 a viernes 11; 2 h el sábado 12
+> y el domingo 13; ½ h el lunes 14; hasta 1½ h el martes 15. Total ≈ 16 h. Las 13½ h que eran de AN
+> quedaron libres y **todavía no están asignadas** (ver «Horas que eran de AN»).
 > **Punto de partida:** final del 2026-09-29 rendido y **desaprobado** (sin detalle de qué ítems).
 > En septiembre habías hecho 4 flujos, 5 circulaciones y 3 EDO (todos 🟡), ningún teórico escrito
 > y nada de varias variables.
@@ -15,33 +15,24 @@
 
 ---
 
-## Reparto de horas con AN (tabla compartida entre las dos sesiones)
+## Horas que eran de AN
 
-Esta tabla es **la única fuente** del reparto: el plan de AN
-(`materias/analisis-numerico/primer-parcial/plan.md`) tiene que usar las mismas horas y turnos. Si
-una de las dos materias necesita mover algo, se cambia acá primero y se avisa a la otra sesión.
+Hasta el 2026-12-10 esta sección tenía la tabla de reparto de las 4 h diarias entre AM2 y AN. Con
+el recuperatorio de AN en febrero de 2027, AN no usa más horas en diciembre y el plan de AN quedó
+en pausa (`materias/analisis-numerico/primer-parcial/plan.md`).
 
-| Día | 1er turno | 2º turno | AM2 | AN |
-|---|---|---|---|---|
-| Lun 2026-12-07 (hoy) | AM2 (45 min, si podés) | — | ¾ h | — |
-| Mar 2026-12-08 (feriado) | AM2 | AN | 2½ h | 1½ h |
-| Mié 2026-12-09 | AM2 | AN | 2½ h | 1½ h |
-| Jue 2026-12-10 | AM2 | AN | 2½ h | 1½ h |
-| Vie 2026-12-11 | AM2 | AN | 2½ h | 1½ h |
-| Sáb 2026-12-12 | AM2 | AN | 2 h | 2 h |
-| Dom 2026-12-13 | AM2 (simulacro, 2 h de corrido) | AN | 2 h | 2 h |
-| Lun 2026-12-14 (víspera de AN) | AN | AM2 (cierre) | ½ h | 3½ h |
-| Mar 2026-12-15 | **Rendís AN** | AM2, después del examen | hasta 1½ h | examen |
-| Mié 2026-12-16 | **Final de AM2** | — | examen | — |
-| **Total** | | | **≈ 16 h** | **13½ h** |
+| Día | AM2 (este plan) | Libre (era de AN) |
+|---|---|---|
+| Jue 2026-12-10 | 2½ h | 1½ h |
+| Vie 2026-12-11 | 2½ h | 1½ h |
+| Sáb 2026-12-12 | 2 h | 2 h |
+| Dom 2026-12-13 | 2 h (simulacro de corrido) | 2 h |
+| Lun 2026-12-14 | ½ h | 3½ h |
+| Mar 2026-12-15 | hasta 1½ h | el resto del día |
+| Mié 2026-12-16 | **Final de AM2** | — |
 
-- **Turnos:** hasta el domingo AM2 va primero (es material nuevo y el simulacro necesita 2 h sin
-  cortes); el lunes se invierte porque al otro día rendís AN. Si a AN le sirve otro orden un día,
-  se cambia el orden pero no las horas.
-- **Regla de choque (propuesta, falta tu OK):** si un día no llegás a las 4 h, el recorte sale de
-  AM2 el domingo 13 y el lunes 14 (AN es el último recuperatorio: si no lo aprobás, recursás la
-  materia; el final de AM2 tiene más mesas), y sale de AN de martes 8 a sábado 12 (ahí AM2 está
-  viendo por primera vez lo que definió el examen de septiembre).
+Las horas libres **no están asignadas**: falta que digas cuántas van a AM2 y cuántas a otra cosa.
+Cuando lo definas se recalcula este plan con `/plan`.
 
 ---
 
@@ -76,8 +67,8 @@ Los ítems de las dos últimas mesas son los que más pesan: la 3ª mesa de un t
 | **Vie 2026-12-11** (2½ h) | 🔴 **Varias variables** — guía 04 | **Leé:** guía 04: §1, §2.1, §3.1 y §3.3, §4.1–§4.2, §5.1, §7.2 y §7.4, §8.1, §8.2 y §8.5 (35 min). **Tapados (65 min):** ejemplo guiado 5 (`2026-12-01 T1`) · ejemplo guiado 11 (`2026-09-29 T1`) · ejemplo guiado 7 (`2026-09-29 P1`) · ejemplo guiado 9 (`2026-12-01 P1`) · ejemplo guiado 4 (`2026-09-29 T2a`) · ejemplo guiado 6 (la implícita más reciclada). **Tu turno (10 min):** 4.A (`2026-07-28 P4`). Si no llegás, se cae: el ejemplo guiado 6 y 4.A. Si sobra: 5.A (`2026-02-10 P4`) · 6.A (`2026-05-19 T2a`) · 3.A (`2025-12-02 P3`). |
 | **Sáb 2026-12-12** (2 h) | 🔴 **Teóricos + Stokes** — guía 07 y guía 02 | **Leé:** guía 07 §0 y §1 (10 min). **De memoria, con la guía cerrada (40 min):** derivada direccional y su relación con el gradiente (§2.1–§2.2) · diferenciable (§3.1) · función implícita (§4.1) · Green con la fórmula del área (§5.1) · Gauss (§6.1) · Stokes (§7.1). **Incisos (b) y V/F (30 min):** ejemplos guiados `2026-07-28 T1b` (§3) y `2026-05-19 T1b` (§5), tapados; tu turno A2 (`2026-07-28 T2b`) y C1 (`2026-07-14 T2b`), en §14. **Stokes (30 min), guía 02:** §8.1–§8.4, ejemplo guiado 12 tapado (`2026-12-01 P2`) y tu turno 8.A (`2026-07-14 T1b`). Si sobra: 8.B (`2026-05-19 P1`) · tu turno F1 y D2 (§14) · «Resumen en una página» de la guía 05. |
 | **Dom 2026-12-13** (2 h, de corrido) | 🔴 **Simulacro cronometrado** | 2 h exactas, eligiendo **1 T + 2 P en los primeros 10 minutos** y dejando los otros tres en blanco. Pedime `/simulacro` antes (sale uno nuevo con el esqueleto de septiembre/diciembre: T1 de varias variables, T2 doble V/F, Green con EDO). **No se corrige hoy:** guardá las hojas para el lunes. |
-| **Lun 2026-12-14** (víspera de AN, ½ h al final del día) | 🟠 Corrección del simulacro | Corregir los 3 ítems del domingo contra la resolución, marcar qué falló y pasármelo para `/registrar`. Nada más: el día es de AN. |
-| **Mar 2026-12-15** (rendís AN; después, hasta 1½ h) | 🟡 Huecos + repaso liviano | Rehacer **sólo** lo que falló en el simulacro (hasta 45 min). Los seis enunciados del sábado escritos de memoria, una vez. «Resumen en una página» de las guías 01, 02 y 03. **Nada nuevo.** Dormir. |
+| **Lun 2026-12-14** (½ h) | 🟠 Corrección del simulacro | Corregir los 3 ítems del domingo contra la resolución, marcar qué falló y pasármelo para `/registrar`. |
+| **Mar 2026-12-15** (víspera, hasta 1½ h) | 🟡 Huecos + repaso liviano | Rehacer **sólo** lo que falló en el simulacro (hasta 45 min). Los seis enunciados del sábado escritos de memoria, una vez. «Resumen en una página» de las guías 01, 02 y 03. **Nada nuevo.** Dormir. |
 | **Mié 2026-12-16** | **Examen** | Ver abajo. |
 
 ---
@@ -116,14 +107,16 @@ Los ítems de las dos últimas mesas son los que más pesan: la 3ª mesa de un t
 - **Martes 15:** los huecos del simulacro se rehacen después de rendir AN (antes eran sólo 45 min
   de enunciados).
 - **Entregables corregidos el 2026-12-09:** los ítems de las últimas mesas que figuraban como «en papel y sin mirar» son en realidad los *ejemplos guiados* de las guías (resueltos a la vista). Ahora cada día dice qué leer, qué ejemplos guiados hacer tapados y qué «tu turno» 🔴 de la ruta corta hacer; los demás 🔴 son opcionales. El sábado suma «diferenciable» como sexto texto (lo trae la ruta corta de la guía 07).
-- **Sección nueva:** «Reparto de horas con AN», que es la tabla que comparten las dos sesiones.
+- **2026-12-10 — AN sale del plan:** el 2º recuperatorio de AN pasó a febrero de 2027. Se sacó la
+  tabla de reparto con AN; el lunes 14 y el martes 15 ya no dependen de ese examen. Las horas de
+  AM2 no se tocaron: las 13½ h libres esperan tu decisión.
 - Los temas, las guías y los ítems de cada día **no cambian**.
 
 ---
 
-*Generado el 2026-12-07 con: MATERIA.md (examen 2026-12-16), estrategia.md (actualizada
-2026-12-07, 26 finales; ya no quedan finales a ciegas, el simulacro se genera), registro.md (final
-del 2026-09-29 desaprobado, sin detalle; sesiones de septiembre en 🟡), que-saltear.md (no existe),
-input del usuario (unas 4 h por día en total desde el martes 8, compartidas con AN; rinde el 2º
-recuperatorio de AN el 2026-12-15; la preparación de AN se ve en su propia sesión; el final lo
-arma el jefe de cátedra).*
+*Generado el 2026-12-07 y actualizado el 2026-12-10 con: MATERIA.md (examen 2026-12-16),
+estrategia.md (actualizada 2026-12-07, 26 finales; ya no quedan finales a ciegas, el simulacro se
+genera), registro.md (final del 2026-09-29 desaprobado, sin detalle; sesiones de septiembre en 🟡),
+que-saltear.md (no existe), input del usuario (unas 4 h por día en total desde el martes 8; el 2º
+recuperatorio de AN pasó del 2026-12-15 a febrero de 2027, dicho el 2026-12-10; el final lo arma el
+jefe de cátedra).*
