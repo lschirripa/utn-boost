@@ -57,142 +57,129 @@ tbody tr:nth-child(even) { background: #f8f9fa; }
 <script type="text/markdown" id="md-source">
 # ¿Llego a rendir el final de ADC el martes 22/12?
 
-> Veredicto preliminar del 2026-12-10. Sale de 6 finales leídos en fuentes públicas
-> (todavía **sin indexar**) y del relevamiento del aula. Cuando des el visto bueno a las
-> fuentes se indexan los finales y estos números se reemplazan por los de `estrategia.md`.
+> Versión del 2026-12-10 (noche), recalculada con los **24 finales indexados** (318 preguntas,
+> diciembre de 2021 a febrero de 2026). Reemplaza al veredicto preliminar de la tarde, que
+> salía de 6 finales viejos. Los números salen de `estrategia.md` y de `examenes/INDICE.md`.
 
 ---
 
 ## Respuesta corta
 
-**Sí, se puede, pero justo.** Hacen falta unas **45 a 50 horas** tuyas y hay entre 20 y 48
-según dos decisiones que son tuyas:
+**Sí, y con menos horas de las que dije: entre 28 y 34, no 48.** Con 4 h los días de semana y
+8 h el sábado 19 y el domingo 20 juntás 31 h arrancando recién el 17, sin mechar con AM2.
+Con 4 h todos los días (20 h más la tarde del 22) es una moneda al aire.
 
-1. Si ADC se va mechando antes del 16 con las **~8 h libres** que deja AM2, o arranca recién el 17.
-2. Cuántas horas por día podés meter del **jueves 17 al lunes 21**.
+**Recomendación: rendir el 22/12 a las 19:00**, arrancando el 17, con punto de control el
+domingo 20.
 
-**Recomendación: rendir el 22/12** si podés dar por lo menos 8 de las horas libres y 7 h por
-día del 17 al 21. Si del 17 al 21 vas a seguir con 4 h por día, no alcanza: pasalo a febrero.
+## Por qué bajó la cuenta
 
-## Qué se toma (evidencia)
+La primera estimación (48 h) era prudente porque tenía pocos datos. Con los finales recientes
+cambiaron tres cosas:
 
-- **Formato actual** (relatos de las mesas de julio de 2023 y febrero de 2025): escrito
-  presencial, unas **16 preguntas cortas**, **se aprueba con 10 bien**. No dejan fotografiar
-  el examen. Falta confirmar la duración.
-- **Las preguntas se repiten.** El ejercicio del segmento de código de 4096 bytes (bit P, bit G,
-  campo límite, dirección del último byte con base `32 42 70 00`) está en tres finales de 2019
-  y volvió casi igual en febrero de 2025. Dos de los cinco finales de 2019–2022 del repositorio
-  público son el mismo examen.
-- **Reparto por bloque** en los 6 finales leídos (2019 ×3, febrero 2022, julio 2023,
-  febrero 2025; unas 93 preguntas contando incisos, conteo a mano y aproximado):
-
-| Bloque | Preguntas | Parte del examen | Unidades |
-|---|---|---|---|
-| Memoria: dimensionamiento, caché, segmentación, paginación, TLB | ~37 | ~40 % | U10 (y algo de U7) |
-| Assembler x86, registros, modos de direccionamiento, pila, dirección en modo real | ~29 | ~31 % | U8, U9 |
-| Números y representación: hexadecimal, complemento a 2, IEEE 754, endian, rangos, banderas, unidades | ~17 | ~18 % | U2, U3, U4 |
-| Interrupciones | ~7 | ~8 % | U8 |
-| Lógica digital (decodificador, demultiplexor) | ~2 | ~2 % | U5, U6 |
-| Entrada/salida, paralelismo, introducción | 0 | 0 % | U1, U11, U12 |
-
-Los tres primeros bloques son cerca del 90 % del examen. Con 16 preguntas eso da unas 14;
-hacen falta 10.
-
-- **Dificultad real.** En el foro lo llaman "el final imposible". Un llamado virtual de 2020
-  aprobaron 7 de 63; según un ayudante, en los otros dos llamados de ese turno aprobó algo
-  más de la mitad. Varios relatos recomiendan pedir revisión porque hay errores de corrección.
-
-## Horas necesarias
-
-Arrancando de cero y apuntando a 12 de 16 (dos de margen):
-
-| Bloque | Horas | Qué se hace |
+| Dato | Antes (6 finales, 2019–2025) | Ahora (24 finales, 2021–2026) |
 |---|---|---|
-| Memoria (caché, segmentación, paginación, dimensionamiento) | 14 | Guía corta por tema + todos los ejercicios de final de ese tipo |
-| Assembler x86 y registros | 12 | Resumen de instrucciones de la cátedra + trazas de código de finales |
-| Números y representación | 7 | Conversiones, complemento a 2, IEEE 754 ida y vuelta, endian, banderas |
-| Interrupciones | 3 | Tipos, vector en modo real, INT/IRET, señales |
-| Lógica digital | 3 | Para qué sirve cada circuito, MUX/DEMUX, biestables |
-| Finales completos con reloj + corrección | 6 | 4 finales |
-| Repaso final y colchón | 3 | Machete y errores del registro |
-| **Total** | **48** | |
+| Preguntas para aprobar | 10 de 16 | **9 de 16** desde marzo de 2023 (cuatro grillas fotografiadas) |
+| Preguntas que se repiten | "algunas" | **150 de 318 (47 %)** son de familias que vuelven cambiando los números |
+| Tipo de pregunta | Supuse ejercicios | Preguntas de una línea o una cuenta corta; ninguna pide desarrollo largo |
 
-**Se sacrifica:** U1 (introducción), U11 (entrada/salida), U12 (paralelismo), simplificación
-con álgebra de Boole y el detalle de secuenciales. De eso sólo se leen las "palabras clave"
-que la cátedra publica por unidad (1 h, dentro del colchón). Es una apuesta: si en la mesa
-aparecen 2 o 3 preguntas de ahí, se pierden.
+Eso permite estudiar por **recetas** (una por familia de pregunta) en vez de por unidad del
+programa. Las guías las preparo yo; tus horas son leer la receta, hacer los ejemplos y
+practicar con preguntas reales.
+
+## Cómo calculé las horas
+
+Por cada bloque: cantidad de recetas × tiempo de aprender una (leer + un ejemplo guiado, unos
+20 minutos si es una cuenta y 5 si es una definición) + práctica con preguntas reales (unos
+4 minutos por pregunta, con corrección).
+
+| Bloque | Parte del examen | Recetas | Preguntas reales para practicar | Horas |
+|---|---|---|---|---|
+| Memoria: dimensionamiento, caché, segmentación, paginación | 30 % (5 de 16) | 14 | ~50 | 10 |
+| CPU y assembler: trazas, rotaciones, registros, pila, dirección física, modos de direccionamiento | 27 % (4 a 5) | 12 | ~45 | 8 |
+| Números: IEEE 754, suma con flags, complemento a 2, bases, endian | 21 % (3 a 4) | 8 | ~35 | 6 |
+| Interrupciones y excepciones | 11 % (2) | 1 tabla de definiciones | ~25 | 2½ |
+| Lógica digital, reloj y definiciones sueltas | 10 % (1 a 2) | 1 tabla + cuenta del reloj | ~20 | 2½ |
+| 3 finales completos con reloj y corrección | | | 48 | 5 |
+| **Total** | | | | **34** |
+
+**Mínimo viable: 28 h.** Sale de recortar lógica digital a 1 h, hacer 2 finales con reloj en
+vez de 3 y practicar 30 preguntas menos. Deja menos margen sobre el 9.
+
+Lo que no puedo medir es tu velocidad real. Si ya manejás binario, hexadecimal y complemento
+a 2, el bloque de números baja a 3 o 4 h. El jueves 17 a la noche se ve: si las recetas de
+números te llevaron 4 h como dice el plan, la cuenta cierra.
+
+## Qué se domina y qué se sacrifica
+
+- **Se domina:** memoria y CPU/assembler (9 a 10 preguntas de 16) y números (3 a 4).
+- **Se memoriza como tabla:** interrupciones y excepciones (2 preguntas, casi todas de definición).
+- **Se lee una vez:** lógica digital, reloj, pipeline (1 a 2 preguntas).
+- **Se sacrifica:** simplificación con Boole y Karnaugh, diseño de secuenciales, entrada/salida,
+  paralelismo más allá de 4 definiciones. Son 9 preguntas en 24 finales.
 
 ## Horas disponibles
 
-> **Actualización del 2026-12-10 (tarde):** AM2 viene atrasado y su plan recalculado propone
-> usar unas 5 de las 13½ h libres. Si lo confirmás, para ADC quedan **unas 8 h antes del 16**
-> (1 h por día del jueves 10 al domingo 13, 1 h 15 el lunes 14 y hasta 3 h el martes 15), siempre
-> después del turno de AM2. Los escenarios de 13½ h ya no existen.
+| Escenario | 17 y 18 | 19 y 20 | 21 | 22 (de día) | Antes del 16 | Total | Contra 28–34 h |
+|---|---|---|---|---|---|---|---|
+| **A. Arranca el 17, fin de semana doble** | 4 + 4 | 8 + 8 | 4 | 3 | 0 | **31** | Alcanza |
+| B. Arranca el 17, un solo día doble | 4 + 4 | 8 + 4 | 4 | 3 | 0 | 27 | En el mínimo, sin margen |
+| C. Arranca el 17, 4 h todos los días | 4 + 4 | 4 + 4 | 4 | 3 | 0 | 23 | No alcanza para ir tranquilo |
+| D. Escenario C + las 8 h libres antes del 16 | 4 + 4 | 4 + 4 | 4 | 3 | 8 | 31 | Alcanza, pero mechando con AM2 |
 
-| Escenario | Del 10 al 15 | Del 17 al 21 | Total | Contra 48 h |
-|---|---|---|---|---|
-| A. 8 h libres + 8 h por día | 8 | 40 | 48 | Alcanza justo |
-| B. 8 h libres + 7 h por día | 8 | 35 | 43 | Alcanza recortando lógica digital y un final de práctica |
-| C. Nada antes del 16 + 8 h por día | 0 | 40 | 40 | Alcanza sólo para los 3 bloques grandes, con poco margen |
-| D. Nada antes del 16 + 7 h por día | 0 | 35 | 35 | Riesgoso: los 3 bloques grandes, sin margen |
-| E. Nada antes del 16 + 4 h por día | 0 | 20 | 20 | No alcanza |
+El final es a las 19:00, así que el martes 22 de día se puede repasar (conté 3 h).
 
-La mañana del 22 no se cuenta. Las guías las preparo yo; no salen de tus horas.
+Como te cuesta mechar, el escenario A es el que mejor te queda: AM2 sin interferencia hasta
+el 16 y ADC sola después. Las 8 h libres previas quedan como reserva, no como plan.
 
-## Por qué diciembre y no febrero
+## Riesgos
 
-- Tenés 0 de 4 intentos usados. Rendir mal el 22 cuesta un intento y deja febrero disponible.
-- En febrero ya van el recuperatorio de AN, quizá el final de AN y el de Sintaxis. Sacar ADC
-  ahora descomprime ese turno.
-- ADC aprobada es correlativa para cursar Comunicación de Datos, que está planificada para el
-  primer cuatrimestre de 2027. Diciembre da dos oportunidades antes de esa inscripción;
-  febrero sola da una o dos.
-- En contra: llegás al 17 recién salido de AM2, sin descanso, y el 22 es el último llamado
-  del turno.
+- **Venís de rendir AM2 el 16** y arrancás al día siguiente, sin descanso.
+- **Las respuestas de los finales reconstruidos son de alumnos**, no de la cátedra. Las recetas
+  se resuelven contra el material del aula, pero alguna respuesta puede quedar discutible.
+- **Corrección sin puntaje parcial:** una cuenta bien planteada con un error al final vale 0.
+- **El final cambia de tono según el llamado:** el de 2025-07-29 trajo 4 preguntas de lógica
+  digital; el de 2025-02-11, 4 de código de máquina.
+- **Costo de fallar:** 1 de 4 intentos. Febrero sigue disponible.
 
 ## Punto de control
 
-**Domingo 20/12:** un final completo con reloj. Con 9 o más de 16, te presentás. Con 7 u 8,
-se decide según en qué bloque fallaste. Con 6 o menos, no te presentás y todo lo estudiado
-queda para febrero. Antes hay que confirmar si un ausente con inscripción cuenta como intento.
+**Domingo 20/12:** el final del 2024-07-23 completo, con reloj. Con 9 o más bien, te
+presentás. Con 7 u 8, se mira en qué bloque fallaste y se decide el lunes con el segundo
+final. Con 6 o menos, no te presentás y lo estudiado queda para febrero. Antes hay que
+confirmar si un ausente con inscripción cuenta como intento.
 
-## Calendario tentativo (escenario B)
+## Calendario (escenario A)
 
 | Día | Horas | ADC |
 |---|---|---|
-| Jue 10 y vie 11 | 1 + 1 | Números: conversiones, complemento a 2, rangos |
-| Sáb 12 y dom 13 | 1 + 1 | IEEE 754, endian, banderas y overflow |
-| Lun 14 | 1¼ | Registros del 8086, MOV/ADD/SUB/CMP |
-| Mar 15 | hasta 3 | Sólo si AM2 está cerrado: saltos, pila, PUSH/POP, CALL/RET |
-| Mié 16 | — | Rendís AM2. Nada de ADC |
-| Jue 17 | 7 | Assembler: trazas de finales, dirección física en modo real, interrupciones |
-| Vie 18 | 7 | Memoria: dimensionamiento y caché |
-| Sáb 19 | 7 | Segmentación y paginación |
-| Dom 20 | 7 | Final completo con reloj (punto de control) + lógica digital |
-| Lun 21 | 7 | Dos finales más, errores del registro, machete |
-| **Mar 22** | | **Rendís ADC** |
+| Hasta el mar 15 | — | Solo AM2 |
+| Mié 16 | — | Rendís AM2 |
+| Jue 17 | 4 | Números: IEEE 754, complemento a 2, suma con flags, bases, endian |
+| Vie 18 | 4 | CPU y assembler (1): registros, trazas, saltos, rotaciones |
+| Sáb 19 | 8 | CPU y assembler (2): pila, dirección física, modos de direccionamiento. Memoria (1): dimensionamiento y caché |
+| Dom 20 | 8 | Memoria (2): segmentación y paginación. Interrupciones. **Final 2024-07-23 con reloj (punto de control)** |
+| Lun 21 | 4 | Lógica digital y reloj. Final 2024-07-30 con reloj |
+| **Mar 22** | 3 de día | Final 2025-07-29 con su corrección, machete. **19:00: rendís ADC** |
 
-El plan definitivo sale con `/plan` después de indexar los finales.
+El plan día por día con las preguntas exactas sale con `/plan` cuando confirmes el escenario.
 
 ## Qué necesito de vos
 
 | Decisión o dato | Para qué |
 |---|---|
-| ¿Rendís el 22/12? | Si es sí, armo índice, estrategia, plan y guías |
-| ¿ADC se mecha antes del 16 (~8 h, después de AM2 cada día) o arranca el 17? | Elegir escenario; si se mecha, sumo los turnos a la agenda |
-| Cuántas horas por día del 17 al 21 | Elegir escenario |
-| Visto bueno a las fuentes de `MATERIA.md` (aula + finales públicos de GitHub y UTNianos) | Bajar e indexar |
-| Finales o parciales de ADC que tengas (fotos, apuntes de tu cursada de 2020) | Sumar evidencia, sobre todo de 2024 a 2026 |
-| Confirmar en el SIU que la mesa del 22/12 existe, el horario y hasta cuándo te podés inscribir | Sin inscripción no hay final |
-| Reglamento de evaluaciones del aula (pide sesión de Google) | Confirmar duración y criterio de aprobación |
+| ¿Escenario A (arranca el 17, sábado y domingo de 8 h)? | Armar `plan.md` y sumar ADC a la agenda |
+| Visto bueno para bajar del aula las fuentes de la tabla de `MATERIA.md` | Resolver las recetas contra material de cátedra y armar las guías G1 a G6 antes del 17 |
+| Confirmar en el SIU la inscripción a la mesa del 22/12 y hasta cuándo se puede dar de baja | Sin inscripción no hay final; la baja define el punto de control |
+
+No hace falta buscar más finales: 24 alcanzan. Tampoco hace falta la playlist para decidir;
+queda anotada como refuerzo si alguna guía queda floja.
 
 ---
 
-_Generado el 2026-12-10. Fuentes: aula virtual "Arquitectura de Computadores - General";
-programa analítico Plan 2023 (sitio de la facultad); repositorio público `chelyx/finales-adc`;
-hilos del foro UTNianos sobre los finales de diciembre de 2020, julio de 2023 y febrero de
-2025 y el temario publicado por un ayudante de la cátedra; `agenda.md` (horas libres) y
-`carrera/datos/` (intentos y correlativas)._
+_Generado el 2026-12-10. Fuentes: `examenes/INDICE.md` (24 finales, 318 ítems), `estrategia.md`,
+aula virtual "Arquitectura de Computadores - General", `agenda.md` y `carrera/datos/`
+(intentos y correlativas)._
 
 </script>
 

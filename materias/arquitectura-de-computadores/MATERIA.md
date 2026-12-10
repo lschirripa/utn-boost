@@ -2,27 +2,28 @@
 
 - **Slug:** `arquitectura-de-computadores`
 - **Estado:** final-pendiente
-- **Año/cuatrimestre:** regularizada en 2020 · final en el turno de diciembre de 2026 (a confirmar, ver `final/viabilidad.md`)
+- **Año/cuatrimestre:** regularizada en 2020 · final el 2026-12-22 (ver `final/viabilidad.md`)
 - **Carrera/facultad:** Ingeniería en Sistemas de Información · UTN FRBA (nivel 1, anual; en `carrera/` es `AdC`)
 
 ## Evaluaciones
 
 | Evaluación | Carpeta | Fecha | Estado |
 |---|---|---|---|
-| **Final** | `final/` | **2026-12-22** _(candidata: se decide con `final/viabilidad.md`; si no, turno de febrero-marzo de 2027, fecha a definir)_ | **próximo** |
+| **Final** | `final/` | **2026-12-22**, 19:00 _(si el punto de control del 20/12 da mal, pasa al turno de febrero-marzo de 2027)_ | **próximo** |
 
 Intentos de final usados: 0 de 4. La regularidad no vence. ADC aprobada es correlativa para
 cursar Comunicación de Datos (planificada para el 1C de 2027).
 
 ## Estructura del examen
 
-- **Final:** _(completar cuando se indexen los exámenes de `final/examenes/`)_.
-  Dato preliminar, **sin verificar con exámenes indexados** (sale de relatos de alumnos en el
-  foro UTNianos, mesas de julio de 2023 y febrero de 2025): escrito presencial de unas
-  **16 preguntas cortas** (respuesta breve, cuenta corta o justificar V/F; algunas con opciones),
-  **se aprueba con 10 bien** (un 6). No dejan sacarle foto al examen, así que los finales
-  recientes circulan reconstruidos de memoria. En 2020–2021 (virtual) fue un multiple choice de
-  20 preguntas en 40 minutos, con 12 para aprobar. Duración actual: _(completar)_.
+- **Final:** escrito presencial, una hoja con **16 preguntas cortas** (respuesta breve, cuenta
+  corta, V/F con justificación; algunas con opciones), 1 punto cada una y sin puntaje parcial.
+  **Se aprueba con 9 de 16** (grillas de 2023-03-07, 2024-07-30, 2024-12-03 y 2025-07-29:
+  9→6, 12→7, 13→8, 15→9, 16→10); en 2022 hacían falta 10. Variante con apartados (2024-12-10 y
+  dos finales sin fecha): A "responder de manera concisa" (9 preguntas) y B "resolver"
+  (3 bloques), con mínimo de 5 puntos en cada apartado y 10 de 17 en total. En 2021 (virtual)
+  fue un cuestionario de 20 preguntas de opción múltiple en 40 minutos. Duración actual:
+  _(completar)_. Detalle en `final/examenes/INDICE.md`.
 
 ## Temario por evaluación
 
@@ -34,7 +35,8 @@ cursar Comunicación de Datos (planificada para el 1C de 2027).
   microoperaciones) · U8 microprocesadores (registros, modos, interrupciones, pila) ·
   U9 instrucciones y modos de direccionamiento (assembler x86) · U10 memorias (clasificación,
   caché, segmentación, paginación, big/little endian) · U11 entrada/salida · U12 paralelismo.
-  _(Refinar con las frecuencias reales cuando haya `INDICE.md`.)_
+  Reparto real en 24 finales: memoria 30 %, CPU y assembler 27 %, números 21 %, interrupciones
+  y excepciones 11 %, lógica digital y reloj 7 %, resto 3 % (ver `final/estrategia.md`).
 
 ## Fuentes
 
@@ -48,10 +50,15 @@ cursar Comunicación de Datos (planificada para el 1C de 2027).
   `.doc`, guías de estudio de segmentación y paginación, resumen de instrucciones, ejercicios
   resueltos de MUX/DEMUX y decodificadores, PPT por unidad y "palabras clave" por unidad.
   Nada bajado todavía.
-- **Exámenes reales:** ninguno en el repo todavía. **El aula no tiene finales.** Relevamiento
-  de fuentes públicas en la sección de abajo; falta el visto bueno para bajarlas.
+- **Exámenes reales:** 24 finales (diciembre de 2021 a febrero de 2026) en `final/examenes/`,
+  indexados el 2026-12-10: 32 archivos aportados por el usuario más 3 textos de chats. El aula
+  no tiene finales. Las fuentes públicas de la tabla de abajo quedan como reserva (finales de
+  2019 y anteriores): no hizo falta bajarlas.
+- **Playlist de YouTube aportada por el usuario** ("Arquitectura de Computadores", lista
+  `PLpsiJqOBGtd17rYGwWTmpm7UW84mpj04V`): sin revisar video por video; se usa solo si una guía
+  queda floja en algún tema.
 
-### Relevamiento de finales (2026-12-10) — pendiente de visto bueno, nada bajado
+### Relevamiento de finales públicos (2026-12-10) — reserva, nada bajado
 
 | Fuente | Qué trae | Formato | Observación |
 |---|---|---|---|
@@ -90,10 +97,15 @@ institucional.
 
 ## Leyenda de tags (para `examenes/INDICE.md`)
 
-_(la completa `/indexar-examenes` al indexar los primeros exámenes)_
+`#Conversiones` `#ComplementoA2` `#SumaFlags` `#IEEE754` `#Endian` `#Codigos` `#TiposDeDato` `#Unidades` `#Reloj` `#LogicaDigital` `#Registros` `#Assembler` `#Rotaciones` `#SaltosIP` `#Pila` `#ModoDireccionamiento` `#DirFisicaModoReal` `#CodigoMaquina` `#Interrupciones` `#Excepciones` `#DimMemoria` `#Cache` `#Segmentacion` `#Paginacion` `#ModosProcesador` `#Pipeline` `#Paralelismo` `#UC` `#ES`
+
+- Números: `#Conversiones` (cambios de base), `#ComplementoA2` (enteros signados y rangos), `#SumaFlags` (suma/resta y banderas), `#IEEE754`, `#Endian`, `#Codigos` (ASCII, Unicode, BCD), `#TiposDeDato` (byte, word… y qué formato conviene), `#Unidades`.
+- CPU y assembler: `#Registros`, `#Assembler` (trazas e instrucciones), `#Rotaciones` (ROL, ROR, RCL, RCR, SHL, SHR, SAR), `#SaltosIP` (saltos y valor de IP), `#Pila`, `#ModoDireccionamiento`, `#DirFisicaModoReal` (segmento × 10h + desplazamiento), `#CodigoMaquina` (tamaño y bytes de una instrucción), `#UC`.
+- Memoria: `#DimMemoria` (capacidad, rango de direcciones, chips), `#Cache`, `#Segmentacion` (selector, descriptor, GDT/LDT), `#Paginacion` (frames, dirección lineal, TLB), `#ModosProcesador` (real y protegido).
+- Resto: `#Interrupciones`, `#Excepciones`, `#LogicaDigital`, `#Reloj`, `#Pipeline`, `#Paralelismo`, `#ES`.
 
 ## Estado del material
 
 | Evaluación | Apuntes | INDICE | Estrategia | Poda | Plan | Registro | Flashcards | Machete | Simulacros |
 |---|---|---|---|---|---|---|---|---|---|
-| Final | — | pendiente (faltan los finales) | — | — | — | ✅ vacío | — | — | — |
+| Final | — (se arman guías G1–G6 con el visto bueno a las fuentes) | ✅ 24 finales, 318 ítems | ✅ 2026-12-10 | — | pendiente (falta decidir si arranca antes o después del 16) | ✅ vacío | — | — | — |
