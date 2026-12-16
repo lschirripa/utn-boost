@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulacro 04 — el final más probable del 2026-12-16 (Análisis Matemático II)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { color-scheme: light; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65; max-width: 820px; margin: 2.5rem auto; padding: 0 1.25rem;
+  color: #1a1a1a; background: #fff;
+}
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+h1 { border-bottom: 2px solid currentColor; padding-bottom: .3rem; }
+h2 { border-bottom: 1px solid #ddd; padding-bottom: .25rem; }
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid #ddd; color: #555; }
+code { background: #f3f4f6; padding: .12em .35em; border-radius: 4px; font-size: .9em; }
+details {
+  border: 1px solid #e1e4e8; border-radius: 8px; padding: 0 1rem; margin: .8rem 0;
+  background: #fafbfc;
+}
+details[open] { padding-bottom: .6rem; }
+summary {
+  cursor: pointer; font-weight: 600; padding: .7rem 1rem; margin: 0 -1rem;
+  background: #f1f3f5; border-radius: 8px; user-select: none;
+}
+details details { margin-left: .2rem; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
+.katex-error { color: #d1242f; }
+table { border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid #c9ccd1; padding: .35rem .65rem; text-align: left; vertical-align: top; }
+th { background: #f1f3f5; }
+tbody tr:nth-child(even) { background: #f8f9fa; }
+@media print {
+  body { margin: 1.2cm; max-width: none; color: #000; background: #fff; }
+  summary { background: none; margin: 0; padding: .2rem 0; }
+  details { border-color: #ccc; background: #fff; padding: 0; }
+  a { color: #000; }
+  tr, blockquote, .katex-display { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  h1, h2, h3 { page-break-after: avoid; }
+  th, td { border-color: #999; }
+  th { background: #ececec; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tbody tr:nth-child(even) { background: #f5f5f5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div id="content">Renderizando…</div>
+
+<script type="text/markdown" id="md-source">
+# Simulacro 04 — el final más probable del 2026-12-16 (Análisis Matemático II)
+
+> **Duración real:** 2 horas · **Estructura:** T1, T2 y P1 a P4 · **Aprobación:** tres ítems bien
+> resueltos, **uno** de T1/T2 y **dos** de P1–P4. Justificá todos los pasos e indicá la orientación
+> elegida donde corresponda.
+>
+> **Cómo está armado:** cada ítem es el tipo que el Anexo D de `estrategia.md` da como más probable
+> para la 3ª mesa de diciembre, descartando contra las mesas del 2026-12-01 y 2026-12-09. Los
+> enunciados son variantes nuevas de finales reales, no los ejercicios que van a tomar. Al final
+> hay tres variantes para el caso en que el teórico no sea Green.
+
+## T1)
+
+**a)** Enunciá el **teorema de Green** con todas sus hipótesis y deducí a partir de él una fórmula para calcular el área de una región plana.
+
+**b)** Sea $F\in C^1(\mathbb{R}^2)$ con matriz jacobiana
+
+$$
+DF(x,y)=\begin{pmatrix}2y&2x\\ 5x&3y\end{pmatrix}.
+$$
+
+Calculá la circulación de $F$ a lo largo de la frontera de la región $D:\ y\ge x^2,\ y\le x+2$. Indicá la orientación elegida.
+
+
+
+## T2)
+
+**a)** V/F, justificando: la integral
+
+$$
+\int_0^{2\pi}\!\!\int_0^{2}\!\!\int_{r^2}^{2-r}r\,dz\,dr\,d\theta
+$$
+
+calcula el volumen del cuerpo $V:\ x^2+y^2\le z\le 2-\sqrt{x^2+y^2}$.
+
+**b)** V/F, justificando: las trayectorias ortogonales a la familia de curvas $y=k\,e^{-2x}$ son las parábolas $y^2=x+C$.
+
+
+
+## P1)
+
+La ecuación $uz+z^3+3v=6$ define implícitamente $z=f(u,v)$ en un entorno de $(u_0,v_0)=(2,1)$, con $f(2,1)=1$. Sea $h(x,y)=f\big(x^2+y,\ xy\big)$.
+
+**a)** Hallá una ecuación del plano tangente al gráfico de $h$ en el punto $\big(1,1,h(1,1)\big)$.
+
+**b)** Hallá la dirección de derivada direccional máxima de $h$ en $(1,1)$ y el valor de esa derivada.
+
+
+
+## P2)
+
+Sea $S$ la porción del cono $z=\sqrt{x^2+y^2}$ con $1\le z\le2$, $x\ge0$, $y\ge0$.
+
+**a)** Calculá el área de $S$.
+
+**b)** Calculá la masa de una chapa con la forma de $S$ si su densidad en cada punto es proporcional a la distancia al plano $xy$.
+
+
+
+## P3)
+
+Calculá el flujo de $f(x,y,z)=\big(x^3+e^{yz},\ \ y^3-\cos(xz),\ \ 3z\big)$ a través de la superficie **abierta** $S:\ z=6-x^2-y^2$, $z\ge2$. Indicá la orientación elegida.
+
+
+
+## P4)
+
+Calculá la circulación de $f(x,y,z)=\big(z^2+y,\ \ x^2,\ \ 2yz\big)$ a lo largo de la curva $C:\ x^2+y^2=4\ \cap\ y+z=2$. Indicá gráficamente la orientación elegida.
+
+
+
+## Variantes si el teórico no es Green
+
+Si mañana el teórico pide **Gauss**, lo esperable es que el flujo práctico no salga por Gauss; si pide **Stokes** o **Gauss**, el práctico de circulación suele ser Green. Para ese caso:
+
+### T1 versión B — Gauss
+
+**a)** Enunciá el **teorema de la divergencia** (Gauss) con todas sus hipótesis.
+
+**b)** Hallá $a\in\mathbb{R}$ para que el flujo saliente de $f=\big(ax+y^2,\ 3y-xz,\ 2az+e^x\big)$ a través de la frontera de cualquier cuerpo $V$ sea $9\cdot\operatorname{vol}(V)$.
+
+
+
+### T1 versión C — Stokes
+
+**a)** Enunciá el **teorema del rotor** (Stokes) con todas sus hipótesis.
+
+**b)** Demostrá que la circulación de $f=\big(3z+x^2,\ g(x,y,z),\ 3x\big)$, con $g\in C^1(\mathbb{R}^3)$, a lo largo de cualquier curva cerrada contenida en un plano $y=k$ es nula.
+
+
+
+### P4 versión B — Green con una ecuación diferencial adentro
+
+Calculá la circulación de $f(x,y)=\big(e^{x^2}-2y,\ \ x+\operatorname{sen}(y^3)\big)$ a lo largo de la frontera de $D$, recorrida en sentido antihorario, siendo $D$ la región limitada por el eje $x$, el eje $y$, la recta $x=1$ y el gráfico de $y=\varphi(x)$, la solución de $y''-3y'+2y=2x-3$ con $\varphi(0)=1$, $\varphi'(0)=2$.
+
+
+
+## Cómo usar este simulacro
+
+1. **Para rendir**, abrí `exports/2026-12-15-simulacro-04-enunciados.html` (sólo enunciados). Las correcciones están en `exports/2026-12-15-simulacro-04.html`.
+2. Con el examen mañana no hace falta hacerlo entero. **Elegí tres como en el final** (T1 o T2, y dos de P1–P4) y hacelos con reloj: unos 60 minutos, sin machete.
+3. Al terminar, abrí cada corrección y puntuá con el criterio. Aprobado = los tres con al menos 7 sobre 10.
+4. De los que no hagas, leé la corrección paso a paso: son los tipos que el patrón da como más probables.
+5. Pasame cómo te fue en cada uno y lo anoto con `/registrar`.
+
+---
+
+*Generado el 2026-12-15 desde `examenes/INDICE.md` (27 finales) y los Anexos C y D de `estrategia.md`. Molde de cada ítem: T1a `2026-03-03 T1a`; T1b variante de `2026-03-03 T1b`; T2a variante de `2026-07-14 T2b` y `2025-12-16 T1a`; T2b variante de `2026-05-19 T2b` y `2026-12-01 T2a`; P1 variante de `2025-05-20 P1` y `2026-12-09 P1`; P2 variante de `2024-07-30 P1` y `2026-05-19 P2`; P3 variante de `2026-03-03 P4` y `2025-09-25 P2`; P4 variante de `2025-09-25 P4`; T1 versión B variante de `2025-02-18 T1`; T1 versión C variante de `2025-02-25 T1`; P4 versión B variante de `2026-09-29 P4`. No repite ítems de los simulacros 01 a 03. Sin exámenes reservados en `estrategia.md`.*
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it-texmath@1.0.0/texmath.js"></script>
+<script>
+  const source = document.getElementById("md-source").textContent;
+  const md = window.markdownit({ html: true, linkify: true })
+    .use(window.texmath, {
+      engine: window.katex,
+      delimiters: "dollars",
+      katexOptions: { throwOnError: false },
+    });
+  document.getElementById("content").innerHTML = md.render(source);
+
+</script>
+</body>
+</html>

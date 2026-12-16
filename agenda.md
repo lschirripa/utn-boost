@@ -216,7 +216,7 @@ Hasta 1 h. A la hora cortás, llegues donde llegues. Ya hiciste los ejemplos gui
 
 **1 h 30 · Huecos y repaso liviano.**
 
-1. **Huecos, hasta 45 min:** rehacer sólo lo que falló en el simulacro.
+1. **Huecos, hasta 45 min:** rehacer sólo lo que falló en el simulacro. Si no quedó nada pendiente, tres ítems (1 teórico + 2 prácticos) del [final más probable del 16, sólo enunciados](materias/analisis-matematico-2/final/exports/2026-12-15-simulacro-04-enunciados.html), y después las [correcciones](materias/analisis-matematico-2/final/exports/2026-12-15-simulacro-04.html).
 2. **Enunciados, 25 min:** los siete textos del domingo, de memoria, una vez.
 3. **Resúmenes, 20 min:** el «Resumen en una página» de las guías [01](materias/analisis-matematico-2/final/apuntes/html/01-flujo-desde-cero.html), [02](materias/analisis-matematico-2/final/apuntes/html/02-circulacion-desde-cero.html) y [03](materias/analisis-matematico-2/final/apuntes/html/03-ecuaciones-diferenciales-desde-cero.html).
 4. Nada nuevo. Dormir.
@@ -259,6 +259,7 @@ Si perdés un día entero, avisame y se recalcula.
 | Qué cae | [estrategia](materias/analisis-matematico-2/final/exports/estrategia.html) (Anexo D: el final del 9/12 y qué se espera para el 16) |
 | Guías | [01 flujo](materias/analisis-matematico-2/final/apuntes/html/01-flujo-desde-cero.html) · [02 circulación](materias/analisis-matematico-2/final/apuntes/html/02-circulacion-desde-cero.html) · [03 EDO](materias/analisis-matematico-2/final/apuntes/html/03-ecuaciones-diferenciales-desde-cero.html) · [04 varias variables](materias/analisis-matematico-2/final/apuntes/html/04-varias-variables-desde-cero.html) · [06 integrales múltiples](materias/analisis-matematico-2/final/apuntes/html/06-integrales-multiples-desde-cero.html) · [07 teóricos](materias/analisis-matematico-2/final/apuntes/html/07-teoricos-desde-cero.html) · [05 extremos](materias/analisis-matematico-2/final/apuntes/html/05-extremos-taylor-desde-cero.html) (fuera del plan) |
 | Simulacro del lunes | [final del 2026-12-09, sólo enunciados](materias/analisis-matematico-2/final/exports/2026-12-09-final-real-enunciados.html) · [resuelto](materias/analisis-matematico-2/final/exports/2026-12-09-final-real.html) |
+| Final más probable del 16 | [sólo enunciados](materias/analisis-matematico-2/final/exports/2026-12-15-simulacro-04-enunciados.html) · [con correcciones](materias/analisis-matematico-2/final/exports/2026-12-15-simulacro-04.html) (armado el 2026-12-15 con el Anexo D de la estrategia; son variantes, no los ejercicios que van a tomar) |
 | Machete | [machete corto](materias/analisis-matematico-2/final/exports/machete.html) (2026-12-14, hecho desde las guías) · [machete largo](materias/analisis-matematico-2/final/exports/machete-largo.html) (anterior a las guías, con resultados y los V/F) |
 | Últimos exámenes | [2026-09-29](materias/analisis-matematico-2/final/examenes/2026-09-29_Final.pdf) · [2026-12-01](materias/analisis-matematico-2/final/examenes/2026-12-01_Final.pdf) · [2026-12-09 (foto)](materias/analisis-matematico-2/final/examenes/2026-12-09_Final.png) |
 | Para compartir | [agenda sólo de AM2](materias/analisis-matematico-2/final/exports/agenda-am2.html) |

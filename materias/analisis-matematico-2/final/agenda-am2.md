@@ -222,7 +222,7 @@ Hasta 1 h. A la hora cortás, llegues donde llegues. Supone leída la guía hast
 
 **1 h 30 · Huecos y repaso liviano.**
 
-1. **Huecos, hasta 45 min:** rehacer sólo lo que falló en el simulacro.
+1. **Huecos, hasta 45 min:** rehacer sólo lo que falló en el simulacro. Si no quedó nada pendiente, tres ítems (1 teórico + 2 prácticos) del [final más probable del 16, sólo enunciados](2026-12-15-simulacro-04-enunciados.html), y después las [correcciones](2026-12-15-simulacro-04.html).
 2. **Enunciados, 25 min:** los siete textos del domingo, de memoria, una vez.
 3. **Resúmenes, 20 min:** el «Resumen en una página» de las guías [01](../apuntes/html/01-flujo-desde-cero.html), [02](../apuntes/html/02-circulacion-desde-cero.html) y [03](../apuntes/html/03-ecuaciones-diferenciales-desde-cero.html).
 4. Nada nuevo. Dormir.
@@ -257,6 +257,7 @@ Hasta 1 h. A la hora cortás, llegues donde llegues. Supone leída la guía hast
 | Qué cae y con qué frecuencia | [estrategia](estrategia.html) |
 | Guías, con todos los ítems reales resueltos | [01 flujo](../apuntes/html/01-flujo-desde-cero.html) · [02 circulación](../apuntes/html/02-circulacion-desde-cero.html) · [03 ecuaciones diferenciales](../apuntes/html/03-ecuaciones-diferenciales-desde-cero.html) · [04 varias variables](../apuntes/html/04-varias-variables-desde-cero.html) · [05 extremos y Taylor](../apuntes/html/05-extremos-taylor-desde-cero.html) · [06 integrales múltiples](../apuntes/html/06-integrales-multiples-desde-cero.html) · [07 teóricos](../apuntes/html/07-teoricos-desde-cero.html) |
 | Simulacro del lunes | [final del 2026-12-09, sólo enunciados](2026-12-09-final-real-enunciados.html) · [resuelto](2026-12-09-final-real.html) |
+| Final más probable del 16 | [sólo enunciados](2026-12-15-simulacro-04-enunciados.html) · [con correcciones](2026-12-15-simulacro-04.html) (armado el 2026-12-15 con el Anexo D de la estrategia; son variantes, no los ejercicios que van a tomar) |
 | Últimos finales | [2026-09-29](../examenes/2026-09-29_Final.pdf) · [2026-12-01](../examenes/2026-12-01_Final.pdf) · [2026-12-09 (foto)](../examenes/2026-12-09_Final.png); los 27 están en `examenes/` |
 | Machete | [machete corto](machete.html) (2026-12-14, hecho desde las guías) · [machete largo](machete-largo.html) (anterior a las guías: ante una diferencia, vale la guía) |
 
