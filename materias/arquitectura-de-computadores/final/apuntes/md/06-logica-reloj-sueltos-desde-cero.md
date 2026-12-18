@@ -1,10 +1,10 @@
 # Lógica digital, reloj y definiciones sueltas desde cero
 
-> Fuentes: `fuentes/clases/u05-u07-logica-reloj/C6.pdf` (Quiroga, cap. 6 "Lógica digital": semisumador, codificador, decodificador, MUX/DEMUX, biestables, contadores), `Preguntas de Circuitos lógicos.pdf` (preguntas de desarrollo resueltas de la Unidad VI), `Ejercicios Resueltos_MUX_DEMUX.pdf`, `Ejercicios Resueltos_ Decodificadores.pdf`, `C7 modificado.pdf` (Quiroga, cap. 7: unidad de control, ciclo de instrucción, §7.4.5 reloj y ciclo de máquina), `C14.pdf` (Quiroga, cap. 14: pipeline, taxonomía de Flynn, predicación y predicción de saltos), `final/examenes/INDICE.md` (24 finales) y `final/estrategia.md`. Cuentas verificadas con Python. Generado 2026-12-10.
+> Fuentes: `fuentes/clases/u05-u07-logica-reloj/C6.pdf` (Quiroga, cap. 6 "Lógica digital": semisumador, codificador, decodificador, MUX/DEMUX, biestables, contadores), `Preguntas de Circuitos lógicos.pdf` (preguntas de desarrollo resueltas de la Unidad VI), `Ejercicios Resueltos_MUX_DEMUX.pdf`, `Ejercicios Resueltos_ Decodificadores.pdf`, `C7 modificado.pdf` (Quiroga, cap. 7: unidad de control, ciclo de instrucción, §7.4.5 reloj y ciclo de máquina), `C14.pdf` (Quiroga, cap. 14: pipeline, taxonomía de Flynn, predicación y predicción de saltos), `Capitulo5-PatriciaQuiroga.pdf` (Quiroga, cap. 5 "Álgebra de Boole": tabla 5-7 de funciones de dos variables, §5.5 compuertas, §5.7 semisumador y sumador completo, §5.8 minitérminos y maxitérminos), `HAyFA implementados en PLD.pdf` (semisumador y sumador completo en PLD, Prof. Bravo), `fuentes/clases/u11-entrada-salida/`: `Capitulo 12 Libro Patricia Quiroga.pdf` (Quiroga, cap. 12: discos rígidos, velocidades de transferencia), `C13.pdf` (Quiroga, cap. 13: buses, controladores, drivers, modalidades de E/S), `UnidadXI_EntradaSalida 2024.pptx` y `TP11_EntradaSalida2024.docx`; `fuentes/clases/u10-memorias/C9.pdf` (Quiroga, cap. 9, solo §9.9.3 "Disco magnético desde el punto de vista lógico": pista, sector, bloque y cluster), `final/examenes/INDICE.md` (24 finales) y `final/estrategia.md`. Cuentas verificadas con Python. Generado 2026-12-10; actualizado 2026-12-18 con los caps. 5, 12 y 13 y el material de la Unidad XI.
 >
 > **Cómo usarla:** es el bloque de **menor prioridad** del final (caen 1 o 2 preguntas de 16). Leé cada sección, hacé los **Tu turno** en papel sin mirar (el enunciado está en el título desplegable y la respuesta en el desplegable de adentro) y cerrá con el Checkpoint. Tiempo total: ≈ 2 h 30.
 >
-> **Qué es de la cátedra y qué es mío:** definiciones, tablas de verdad y vocabulario salen de las fuentes de arriba. Son agregados míos las explicaciones "en criollo", los atajos de cuenta (GHz ↔ ns) y los ejemplos numéricos nuevos. Lo que las fuentes bajadas **no** cubren está marcado con ⚠ y dice "agregado propio": full adder, maxitérmino, XNOR, codificador con prioridad, módulo de un contador (están en el cap. 5 de Quiroga o no están en el cap. 6) y todo entrada/salida (no hay fuente bajada).
+> **Qué es de la cátedra y qué es mío:** definiciones, tablas de verdad y vocabulario salen de las fuentes de arriba. Son agregados míos las explicaciones "en criollo", los atajos de cuenta (GHz ↔ ns) y los ejemplos numéricos nuevos. Con el material bajado el 2026-12-18 quedaron **confirmados con la fuente** (ya sin ⚠): full adder (Quiroga §5.7.2), maxitérmino (§5.8), XOR/XNOR (§5.5.3 y tabla 5-7) y las unidades de la velocidad de transferencia (§12.2.4.1). Lo que las fuentes bajadas **siguen sin cubrir** está marcado con ⚠: codificador con prioridad y módulo de un contador (no están en los caps. 5 ni 6 ni en los resueltos de la Unidad VI), que el driver sea "residente en memoria" (no está en los caps. 12 ni 13 ni en la PPT de la Unidad XI; vale la respuesta oficial) y la pregunta del disco magnético (el libro define sector y bloque/cluster, pero no hay respuesta oficial: ver 6.D).
 >
 > **Respuestas del INDICE:** `(R: …)` es respuesta oficial; lo que contestó un alumno no tiene garantía. Acá cada ítem está respondido con la fuente de cátedra y, si difiere de lo que puso el alumno, se avisa.
 
@@ -218,7 +218,7 @@ Tres relaciones que preguntan o sirven para no confundirse:
 - Si las líneas no son potencia de 2, se toma la potencia de 2 que alcanza: para 3 entradas hace falta un MUX de 4 ($n=2$); para 100 salidas, un DEMUX de 128 ($n=7$).
 - **Bus de varios bits:** hace falta **un MUX (o DEMUX) por cada línea del bus**. Ejemplo del libro: 4 registros de 4 bits vuelcan al bus con 4 multiplexores de 4 entradas y 2 líneas de selección cada uno; las líneas de selección llevan el número del registro.
 
-⚠ **Codificador con prioridad** (agregado propio: no está en el cap. 6 bajado): es un codificador que, si se activan varias entradas a la vez, codifica solo la de mayor prioridad. El codificador del libro supone, "por simplicidad", que no se aprietan dos teclas a la vez.
+⚠ **Codificador con prioridad** (agregado propio: sigue sin fuente; no está en los caps. 5 ni 6 de Quiroga ni en los resueltos de la Unidad VI): es un codificador que, si se activan varias entradas a la vez, codifica solo la de mayor prioridad. El codificador del libro supone, "por simplicidad", que no se aprietan dos teclas a la vez.
 
 ### 2.3 Cómo leer una pregunta de situación
 
@@ -297,7 +297,7 @@ Con un único display se muestran los pisos 0 a 9.
 
 Varias entradas (3 colas) hacia **una única salida** (la caja), eligiendo cuál pasa: por la definición de la cátedra es un **multiplexor**. Dimensión: MUX de 4 entradas (se usan 3), 2 líneas de selección, 1 salida.
 
-⚠ La fuente no alcanza para cerrar esta respuesta: el enunciado remarca las **prioridades**, que es la idea del *codificador con prioridad* (agregado propio, no está en el cap. 6 bajado), y el final es un relato de memoria sin respuesta oficial. Respuesta sugerida que cubre las dos lecturas: "multiplexor de 3 colas a 1 caja, donde la selección la decide la prioridad (codificador con prioridad)".
+⚠ La fuente no alcanza para cerrar esta respuesta: el enunciado remarca las **prioridades**, que es la idea del *codificador con prioridad* (agregado propio: no está en los caps. 5 ni 6 ni en los resueltos de la Unidad VI), y el final es un relato de memoria sin respuesta oficial. Respuesta sugerida que cubre las dos lecturas: "multiplexor de 3 colas a 1 caja, donde la selección la decide la prioridad (codificador con prioridad)".
 
 </details>
 </details>
@@ -356,7 +356,7 @@ El ejemplo del libro: contador de 8 eventos con **3 biestables T**, sincrónico 
 
 **Lo que hay que saber hacer:** cada evento de clock es **un ciclo de reloj**. Entonces el tiempo es (cantidad de pulsos) × (período de §1).
 
-⚠ **Módulo de un contador** (agregado propio: la palabra no aparece en el cap. 6): es la cantidad de estados distintos por los que pasa antes de repetirse. Con $n$ biestables el módulo máximo es $2^{n}$; el contador "de 8 eventos" del libro es de módulo 8.
+⚠ **Módulo de un contador** (agregado propio: sigue sin fuente; la palabra no aparece con ese sentido en los caps. 5 ni 6 ni en los resueltos de la Unidad VI): es la cantidad de estados distintos por los que pasa antes de repetirse. Con $n$ biestables el módulo máximo es $2^{n}$; el contador "de 8 eventos" del libro es de módulo 8.
 
 ### Ejemplo guiado 4 (números propios)
 
@@ -421,7 +421,7 @@ $$
 
 **Módulo 3554:** un contador de módulo $M$ pasa por $M$ estados y vuelve al mismo valor cada $M$ eventos, así que para volver a estar en 0 después de 3554 eventos tiene que ser de módulo 3554 (estados 3553 a 0). Necesita **12 biestables**, porque $2^{11}=2048<3554\le 2^{12}=4096$.
 
-⚠ La fuente no alcanza: "módulo" no está definido en el cap. 6 bajado (la definición es agregado propio) y el enunciado es un relato de memoria. Otra lectura posible: si el contador se **carga** con 3554 y cuenta hacia abajo hasta 0, pasa por 3555 estados. Me quedo con 3554 porque sigue la convención del libro (el contador "de 8 eventos" tiene 8 estados, de 7 a 0).
+⚠ La fuente no alcanza: "módulo" no está definido en los caps. 5 ni 6 (la definición es agregado propio) y el enunciado es un relato de memoria. Otra lectura posible: si el contador se **carga** con 3554 y cuenta hacia abajo hasta 0, pasa por 3555 estados. Me quedo con 3554 porque sigue la convención del libro (el contador "de 8 eventos" tiene 8 estados, de 7 a 0).
 
 </details>
 </details>
@@ -433,14 +433,15 @@ $$
 ### 4.1 Half adder y full adder
 
 - **Half adder (semisumador):** suma **2 bits** ($a$ y $b$). Dos entradas y dos salidas: **suma** y **acarreo** (Quiroga §6.3).
-- ⚠ **Full adder (sumador completo)** (agregado propio: no está en el cap. 6 bajado): suma **3 bits**, los dos operandos más el **acarreo de entrada** que viene de la columna anterior. Tres entradas y dos salidas (suma y acarreo de salida).
+- **Full adder (FA) o sumador completo (SC):** "tiene como finalidad sumar 2 bits y el acarreo anterior, generando como salidas el resultado de la suma y el nuevo acarreo" (Quiroga §5.7.2). Tres entradas ($a_i$, $b_i$ y el acarreo anterior $cy_{i-1}$) y dos salidas (la suma $s_i$ y el nuevo acarreo $cy_i$); su tabla de verdad tiene las 8 combinaciones (tabla 5-10). En el apunte de PLD de la cátedra es el circuito de 3 entradas ($a$, $b$, $c$) y 2 salidas.
 
-**La diferencia en una frase:** el half adder no tiene entrada de acarreo, así que solo sirve para la columna menos significativa; el full adder sí la tiene, y por eso se pueden encadenar para sumar números de varios bits.
+**La diferencia en una frase:** el half adder no tiene entrada de acarreo, así que solo sirve para la columna menos significativa; el full adder sí la tiene, y por eso se pueden encadenar para sumar números de varios bits. Así lo arma el libro: el sumador de 4 bits es un semisumador (SS) para el primer par de bits y sumadores completos (SC) para los demás (Quiroga §5.7, fig. 5.16).
 
 ### 4.2 Minitérmino y maxitérmino
 
-- **Minitérmino:** el **producto** (AND) de **todas** las variables de la función, cada una negada o sin negar (Quiroga lo usa así en §6.3.4). Una función escrita como suma de minitérminos está en "suma de productos" (forma normal disyuntiva).
-- ⚠ **Maxitérmino** (agregado propio: la definición está en el cap. 5, que no está entre las fuentes bajadas): la **suma** (OR) de **todas** las variables, cada una negada o sin negar. Una función escrita como producto de maxitérminos está en "producto de sumas" (forma normal conjuntiva, que el cap. 6 sí nombra).
+- **Minitérmino o producto canónico:** "el producto de las variables en juego, o sus negaciones individuales, que hacen que el producto valga 1" (Quiroga §5.8). Una función escrita como **suma de los minitérminos** que valen 1 en su tabla está en forma normal disyuntiva (FND, §5.8.1).
+- **Maxitérmino o suma canónica:** "la suma de las variables en juego, o sus negaciones individuales, que hacen que la suma valga 0" (Quiroga §5.8). Representa una combinación de la tabla de verdad con la suma lógica: los 0 de la combinación van con la variable **sin negar** y los 1 con la variable **negada** (tabla 5-12: a la combinación 01 le corresponde $a+\overline{b}$). Una función escrita como **producto de los maxitérminos** que valen 0 en su tabla está en forma normal conjuntiva (FNC, §5.8.2).
+- En los dos casos es un **término canónico**: aparecen **todas** las variables de la función, en forma directa o inversa. Con $n$ variables hay $2^{n}$ minitérminos y $2^{n}$ maxitérminos.
 
 Ejemplos para 4 variables $A$, $B$, $C$, $D$:
 
@@ -452,10 +453,8 @@ Lo que no puede faltar: **las 4 variables, una sola vez cada una**. Si falta una
 
 ### 4.3 Compuertas para "iguales" y "distintas"
 
-⚠ Agregado propio (el cap. 6 solo nombra la XOR como "disyunción excluyente o suma exclusiva"; las compuertas están en el cap. 5):
-
-- **XOR (OR exclusiva):** salida 1 cuando las dos entradas son **distintas**.
-- **XNOR (NOR exclusiva):** salida 1 cuando las dos entradas son **iguales**. Es la que sirve para verificar igualdad.
+- **XOR (compuerta OR exclusiva, Quiroga §5.5.3):** la salida "sólo toma el valor 0 lógico cuando todas las entradas son 0 lógico, o bien cuando una cantidad par de entradas son 1 lógico". Con dos entradas: da 0 cuando son iguales (00 y 11) y **1 cuando son distintas**. Es la tabla de la suma aritmética de dos bits; se escribe $a\oplus b=a\cdot\overline{b}+\overline{a}\cdot b$.
+- **XNOR:** es la XOR negada, da **1 cuando las dos entradas son iguales**. Es la que sirve para verificar igualdad. El libro la nombra en la tabla 5-7 (las 16 funciones de dos variables), como la función $a\cdot b+\overline{a}\cdot\overline{b}$; no le dedica un apartado de compuerta (el §5.5.5 solo desarrolla NAND y NOR).
 
 ### Tu turno 4
 
@@ -465,7 +464,7 @@ Lo que no puede faltar: **las 4 variables, una sola vez cada una**. Si falta una
 <details>
 <summary>Respuesta</summary>
 
-El **half adder** (semisumador) suma 2 bits: 2 entradas, salidas suma y acarreo. El **full adder** (sumador completo) suma 3 bits: los dos operandos y el **acarreo de entrada**; salidas suma y acarreo. La diferencia es la entrada de acarreo. (⚠ La parte del full adder es agregado propio; el cap. 6 bajado solo desarrolla el semisumador.)
+El **half adder** (semisumador) suma 2 bits: 2 entradas, salidas suma y acarreo. El **full adder** (sumador completo) suma 3 bits: los dos operandos y el **acarreo de entrada**; salidas suma y acarreo. La diferencia es la entrada de acarreo: el full adder suma "2 bits y el acarreo anterior" (Quiroga §5.7.2).
 
 </details>
 </details>
@@ -476,13 +475,13 @@ El **half adder** (semisumador) suma 2 bits: 2 entradas, salidas suma y acarreo.
 <details>
 <summary>Respuesta</summary>
 
-Cualquier **suma** que tenga las 4 variables, negadas o no. Por ejemplo:
+Cualquier **suma** que tenga las 4 variables, negadas o no (suma canónica, Quiroga §5.8). Por ejemplo:
 
 $$
 A+B+C+D\qquad\text{o}\qquad A+\overline{B}+C+\overline{D}
 $$
 
-Error que la deja mal: escribir un producto ($A\cdot B\cdot C\cdot D$ es un **mini**término) u omitir una variable. (⚠ Definición de maxitérmino: agregado propio, ver §4.2.)
+Error que la deja mal: escribir un producto ($A\cdot B\cdot C\cdot D$ es un **mini**término) u omitir una variable. Si además piden a qué combinación corresponde: el primero es el de 0000 y el segundo el de 0101 (los 1 van negados).
 
 </details>
 </details>
@@ -493,7 +492,7 @@ Error que la deja mal: escribir un producto ($A\cdot B\cdot C\cdot D$ es un **mi
 <details>
 <summary>Respuesta</summary>
 
-**XNOR**: da 1 cuando las dos entradas son iguales. La que da 1 cuando son **distintas** es la **XOR**. Coincide con lo que anotó el alumno. (⚠ Agregado propio, ver §4.3.)
+**XNOR**: da 1 cuando las dos entradas son iguales. La que da 1 cuando son **distintas** es la **XOR**. Coincide con lo que anotó el alumno y con el libro (XOR en §5.5.3; XNOR en la tabla 5-7).
 
 </details>
 </details>
@@ -607,11 +606,9 @@ La UC lee la instrucción de memoria, la interpreta y genera las **microoperacio
 
 ### 6.2 Entrada/salida
 
-⚠ **Sin fuente de cátedra bajada** para esta unidad: solo valen las respuestas oficiales del INDICE.
-
-- **Driver o controlador:** la atención de un dispositivo es posible cuando se ejecuta su driver, y ese programa es **residente en memoria** (`R` oficial).
-- **Velocidad de transferencia:** parámetro que indica la cantidad de bits transmitidos por unidad de tiempo por un bus; se mide en **Megabit/s o Gigabit/s** (`R` oficial).
-- **Sector** (⚠ agregado propio, sin respuesta oficial): la división del disco magnético que fija la mínima cantidad de bytes que se leen o escriben en un acceso.
+- **Driver (manejador de dispositivo):** "son aquellos programas que 'conocen' el dispositivo periférico"; por medio de ellos el sistema operativo conoce las particularidades de cada periférico. El driver establece la secuencia lógica de comandos y el **controlador** los reconoce y los ejecuta (Quiroga §13.3.1 y §13.3.7). Ojo con las palabras: en el libro el *controlador* es hardware ("cualquier unidad de hardware que gobierne a otra") y el *driver* es el programa; el enunciado del final dice "driver o controlador" para el programa. Que ese programa es **residente en memoria** es la `R` oficial; ⚠ esa frase no está en los caps. 12 ni 13 ni en la PPT de la Unidad XI.
+- **Velocidad de transferencia:** parámetro que indica la cantidad de bits transmitidos por unidad de tiempo por un bus (`R` oficial); "se mide en megabits por segundo (Mb/s) o gigabits por segundo (Gb/s)" (Quiroga §12.2.4.1, que lo dice para la transferencia de datos del disco).
+- **Disco magnético desde el punto de vista lógico** (Quiroga §9.9.3, al que remite el cap. 12): la **pista** es "una división lógica y no física de la superficie"; cada pista "está dividida en **sectores**" y el sector "es una porción de pista" con una cantidad fija de bits; el **bloque** (en Windows, **cluster**) es la unidad de acceso al soporte para el sistema operativo y agrupa uno o varios sectores. El driver transfiere de a sectores, "a la medida" del disco (§13.4).
 
 ### Tu turno 6
 
@@ -632,7 +629,7 @@ La **unidad de control** (UC). `R` oficial, y es la frase del libro: del tratami
 <details>
 <summary>Respuesta</summary>
 
-"…y ese programa es **residente en memoria**" (`R` oficial). ⚠ Sin fuente de cátedra bajada para justificarlo más.
+"…y ese programa es **residente en memoria**" (`R` oficial). ⚠ La frase "residente en memoria" no está en los caps. 12 ni 13 ni en la PPT de la Unidad XI; lo que sí dice el libro es que el driver es el programa que "conoce" el periférico y le manda la secuencia de comandos al controlador (Quiroga §13.3.7).
 
 </details>
 </details>
@@ -643,7 +640,7 @@ La **unidad de control** (UC). `R` oficial, y es la frase del libro: del tratami
 <details>
 <summary>Respuesta</summary>
 
-**Velocidad de transferencia**; se mide en **Megabit/s o Gigabit/s** (`R` oficial). ⚠ Sin fuente de cátedra bajada.
+**Velocidad de transferencia**; se mide en **Megabit/s o Gigabit/s** (`R` oficial). Es la frase del libro: "se mide en megabits por segundo (Mb/s) o gigabits por segundo (Gb/s)" (Quiroga §12.2.4.1).
 
 </details>
 </details>
@@ -654,7 +651,9 @@ La **unidad de control** (UC). `R` oficial, y es la frase del libro: del tratami
 <details>
 <summary>Respuesta</summary>
 
-⚠ **Sin fuente de cátedra y sin respuesta oficial.** Respuesta probable (agregado propio): **sector**, que es la unidad mínima que el disco lee o escribe. La duda es la palabra "lógica" del enunciado: la unidad mínima que asigna el sistema de archivos (un grupo de sectores) se llama *cluster*. Si hay que jugarse por una, sector; conviene confirmarlo con el material de la unidad de entrada/salida.
+**Sector.** ⚠ Sigue sin respuesta oficial, pero ahora con respaldo del libro (antes era agregado propio): cada pista "está dividida en sectores", el sector guarda una cantidad fija de bits ("número de bytes por sector"), al leer "se lee todo el contenido del sector" y el driver transfiere de a sectores (Quiroga §9.9.3 y §13.4). Los caps. 12 y 13 y la PPT de la Unidad XI no traen la frase del enunciado.
+
+La duda que queda es la misma de antes: el libro llama **bloque** (en Windows, **cluster**) a "la unidad de acceso al soporte" para el sistema operativo, que agrupa uno o varios sectores. Para cubrir las dos lecturas en una línea: "sector (el sistema operativo los agrupa en bloques o clusters)". No contestes "pista": también es una "división lógica" según el libro, pero no fija la mínima cantidad de bytes.
 
 </details>
 </details>
@@ -682,19 +681,19 @@ $$
 | Decodificador BCD a 7 segmentos | 4 (BCD) | | 7 (funciones a…g) |
 | Codificador (teclado a BCD) | 10 | | 4 |
 
-- Bus de $b$ bits: un MUX/DEMUX por línea. Supermercado con prioridades: MUX + prioridad (⚠).
+- Bus de $b$ bits: un MUX/DEMUX por línea. Supermercado con prioridades: MUX + prioridad (⚠ sin fuente).
 
 **Biestables** (🟠): R-S (11 inválida) · J-K (11 complementa) · T = J-K con J = K (0 mantiene, 1 complementa) · D = J-K con K = J negada (copia la entrada).
 
-**Contadores:** $n$ biestables T cuentan de 0 a $2^{n}-1$ y vuelven a 0; tiempo = pulsos × período. Módulo = cantidad de estados.
+**Contadores:** $n$ biestables T cuentan de 0 a $2^{n}-1$ y vuelven a 0; tiempo = pulsos × período. Módulo = cantidad de estados (⚠ sin fuente).
 
-**Sueltos:** half adder suma 2 bits; full adder suma 3 (con acarreo de entrada) · minitérmino = producto de todas las variables; maxitérmino = suma de todas · XNOR = iguales; XOR = distintas.
+**Sueltos:** half adder suma 2 bits; full adder suma 2 bits y el acarreo anterior (3 entradas, 2 salidas) · minitérmino = producto de todas las variables (vale 1); maxitérmino = suma de todas (vale 0; los 1 de la combinación van negados) · XNOR = iguales; XOR = distintas.
 
 **Pipeline:** ejecución dividida en etapas. Obstáculos: dependencia de datos y saltos. Salto cumplido: se desecha lo cargado (penalización). Predicción (adivina una rama) · especulativa (ejecuta todas las trayectorias) · **predicación** (todas se ejecutan aun cuando dependen del predicado).
 
 **Flynn:** SISD von Neumann · MISD paralelismo redundante · **SIMD** Single Instruction Multiple Data, vectorial · MIMD.
 
-**UC:** trata las instrucciones (la ALU opera los datos). **E/S:** driver residente en memoria · velocidad de transferencia en Mbit/s o Gbit/s · sector (⚠).
+**UC:** trata las instrucciones (la ALU opera los datos). **E/S:** driver = programa que conoce el periférico, residente en memoria (`R` oficial) · velocidad de transferencia en Mbit/s o Gbit/s · disco: la pista se divide en sectores y el sistema operativo los agrupa en bloques o clusters; mínima cantidad de bytes por acceso = sector (⚠ sin respuesta oficial).
 
 ## Errores típicos
 
@@ -732,4 +731,4 @@ Cinco preguntas reales (son de las de arriba, las de familias más repetidas), p
 
 ---
 
-*Generado el 2026-12-10 con la skill `/guia`. Fuentes: Quiroga caps. 6, 7 y 14 y los resueltos de cátedra de la Unidad VI (carpeta `fuentes/clases/u05-u07-logica-reloj/`), más `final/examenes/INDICE.md` (24 finales, 33 preguntas de este bloque; 28 incluidas en los "Tu turno" y 5 reservadas para simulacro). Entrada/salida no tiene fuente de cátedra bajada: sus respuestas son las oficiales del INDICE o están marcadas con ⚠.*
+*Generado el 2026-12-10 con la skill `/guia`. Fuentes: Quiroga caps. 6, 7 y 14 y los resueltos de cátedra de la Unidad VI (carpeta `fuentes/clases/u05-u07-logica-reloj/`), más `final/examenes/INDICE.md` (24 finales, 33 preguntas de este bloque; 28 incluidas en los "Tu turno" y 5 reservadas para simulacro). Actualizada el 2026-12-18 con Quiroga caps. 5, 12 y 13, el apunte de PLD de la cátedra (semisumador y sumador completo), la PPT y el TP de la Unidad XI (carpeta `fuentes/clases/u11-entrada-salida/`) y el §9.9.3 del cap. 9: quedaron confirmados full adder, maxitérmino, XOR/XNOR y las unidades de la velocidad de transferencia; siguen con ⚠ el codificador con prioridad, el módulo de un contador, el "residente en memoria" del driver y la pregunta del disco (sector, sin respuesta oficial).*
