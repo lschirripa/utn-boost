@@ -686,6 +686,94 @@ Permite transferir datos **directamente entre un dispositivo de E/S y la memoria
 
 ---
 
+# Parte C. El "Cuestionario Assembler #1" del aula
+
+Es la autoevaluación que la cátedra tiene colgada en la Unidad 9 del aula general (5 preguntas de opción múltiple sobre un mismo código, 2 puntos cada una). Las respuestas y los comentarios de abajo son los **oficiales** que muestra el aula al terminar el intento del 2026-12-18 (10 de 10). Hacelo tapado después de la guía 02: son las mismas cinco familias del final.
+
+**Código en memoria** (lectura en *little endian*; en la hoja los operandos entre corchetes no se ven, se deducen del código de máquina):
+
+| Dirección | Código de máquina | Instrucción |
+|---|---|---|
+| `0C9B:0100` | `90` | `NOP` |
+| `0C9B:0101` | `A10002` | `MOV AX,[0200]` |
+| `0C9B:0104` | `BB3000` | `MOV BX,0030` |
+| `0C9B:0107` | `01D8` | `ADD AX,BX` |
+| `0C9B:0109` | `A30003` | `MOV [0300],AX` |
+| `0C9B:010C` | `CD20` | `INT 20` |
+
+**Estado inicial:** `AX=10A1 BX=0F48 CX=95CD DX=0000 SP=FFEE BP=0000 SI=0000 DI=0000 DS=ES=SS=CS=0C9B IP=0100`. Flags: `NV UP EI PL NZ NA PO NC`. En memoria de datos: `32h` en la dirección `0200` y `A1h` en la `0201`.
+
+<details>
+<summary>C.1 ¿Cuál es el tamaño total del código en memoria? a) 14 · b) 12 · c) 10</summary>
+
+<details>
+<summary>Resolución</summary>
+
+**14 bytes.** Se cuentan los bytes del código de máquina de cada instrucción: 1 + 3 + 3 + 2 + 3 + 2 = 14. Otra forma: el código va de `0100` a `010D` inclusive.
+
+⚠ El comentario del aula dice "90 → 2 bytes", pero `90` es un solo byte: con 2 la suma daría 15 y la respuesta marcada como correcta es 14. Receta en guía 02 §5.
+
+</details>
+</details>
+
+<details>
+<summary>C.2 Valor de AX y BX hasta la instrucción 3 inclusive. a) AX = A132h, BX = 0030h · b) AX = 0030h, BX = A132h · c) AX = 0000h, BX = A132h</summary>
+
+<details>
+<summary>Resolución</summary>
+
+**AX = A132h, BX = 0030h.** `MOV AX,[0200]` trae 2 bytes de memoria en little endian: el byte de la dirección más baja (`32h`) es la parte baja y el de la más alta (`A1h`) la parte alta, o sea `A132h`. `MOV BX,0030` es una carga en modo inmediato. Receta en guía 01 §6 y guía 02 §8.
+
+</details>
+</details>
+
+<details>
+<summary>C.3 ¿Cuál es la dirección física de la instrucción MOV [0300],AX (línea 5)? a) 0CAB9h · b) 89FGAh · c) 765A3h</summary>
+
+<details>
+<summary>Resolución</summary>
+
+**0CAB9h.** La instrucción está en `0C9B:0109`:
+
+$$
+\text{0C9B0h} + \text{0109h} = \text{0CAB9h}
+$$
+
+Receta en guía 02 §2.
+
+</details>
+</details>
+
+<details>
+<summary>C.4 ¿Cuántos accesos a memoria de datos se producen y cuántos modifican el registro eflags? a) 2 y ninguno · b) 0 y 0 · c) 1 y 1</summary>
+
+<details>
+<summary>Resolución</summary>
+
+**2 accesos, y ninguno modifica las banderas.** Acceden a memoria de datos `MOV AX,[0200]` (lectura) y `MOV [0300],AX` (escritura). `MOV` no toca los flags; la única instrucción del código que los modifica es `ADD AX,BX`, que no accede a memoria de datos.
+
+</details>
+</details>
+
+<details>
+<summary>C.5 ¿Cuál es el valor final de AX? a) A162h · b) B2C8h · c) A165h</summary>
+
+<details>
+<summary>Resolución</summary>
+
+**A162h.** `ADD AX,BX`:
+
+$$
+\text{A132h} + \text{0030h} = \text{A162h}
+$$
+
+Después `MOV [0300],AX` guarda `62h` en `0300` y `A1h` en `0301` sin cambiar AX.
+
+</details>
+</details>
+
+---
+
 ## Resumen en una página
 
 | Si preguntan… | Se contesta… |
@@ -729,7 +817,7 @@ Permite transferir datos **directamente entre un dispositivo de E/S y la memoria
 
 ---
 
-*Guía generada el 2026-12-18. Fuentes: `final/examenes/INDICE.md` (sección "Parciales de 2026": 32 preguntas, todas resueltas acá; no se usó ningún ítem de los finales reservados 2024-07-23, 2024-07-30 y 2025-07-29); presentaciones de la cátedra U12.1, U12.3 y U12.4 de 2026 y la autoevaluación de procesadores avanzados; Quiroga caps. 9 (§9.6), 13 (§13.3.6, §13.4.3 y §13.5) y 14 (§14.2, §14.3 y §14.4.1.10); presentación de la Unidad XI (2024); Angulo caps. 7, 8, 9, 14 y 17 y la hoja de instrucciones del cap. 17. Sin fuente (⚠): el protocolo MESI y la expresión "punto a punto". Las correcciones "bien / mal" son las de una hoja de alumno del recuperatorio; no hay clave oficial. Cuentas en hexadecimal, potencias y selectores verificados con Python.*
+*Guía generada el 2026-12-18. Fuentes: `final/examenes/INDICE.md` (sección "Parciales de 2026": 32 preguntas, todas resueltas acá; no se usó ningún ítem de los finales reservados 2024-07-23, 2024-07-30 y 2025-07-29); presentaciones de la cátedra U12.1, U12.3 y U12.4 de 2026 y la autoevaluación de procesadores avanzados; Quiroga caps. 9 (§9.6), 13 (§13.3.6, §13.4.3 y §13.5) y 14 (§14.2, §14.3 y §14.4.1.10); presentación de la Unidad XI (2024); Angulo caps. 7, 8, 9, 14 y 17 y la hoja de instrucciones del cap. 17. Sin fuente (⚠): el protocolo MESI y la expresión "punto a punto". Las correcciones "bien / mal" son las de una hoja de alumno del recuperatorio; no hay clave oficial. Cuentas en hexadecimal, potencias y selectores verificados con Python. Parte C agregada el 2026-12-18: "Cuestionario Assembler #1" del aula general, con las respuestas oficiales que muestra al terminar el intento.*
 
 </script>
 
