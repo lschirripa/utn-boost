@@ -16,6 +16,7 @@ cursar Comunicación de Datos (planificada para el 1C de 2027).
 
 ## Estructura del examen
 
+- **Material permitido:** se puede usar **calculadora** (dato del usuario, 2026-12-18; tiene una científica con modo Base-N de 32 bits). No se permiten apuntes. Las guías 02 y 03 dicen "sin calculadora" en dos lugares: quedó viejo.
 - **Final:** escrito presencial, una hoja con **16 preguntas cortas** (respuesta breve, cuenta
   corta, V/F con justificación; algunas con opciones), 1 punto cada una y sin puntaje parcial.
   **Se aprueba con 9 de 16** (grillas de 2023-03-07, 2024-07-30, 2024-12-03 y 2025-07-29:
