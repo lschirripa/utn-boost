@@ -521,6 +521,50 @@ Lo que se repite se vuelve a tomar. Familias con el mismo enunciado (cambian los
 - **2022 a 2025:** escrito presencial, una hoja, **16 preguntas cortas** de 1 punto (a veces una vale 2). Se aprueba con **10 de 16** en 2022 y con **9 de 16** desde marzo de 2023 (grillas de 2023-03-07, 2024-07-30, 2024-12-03 y 2025-07-29: 9→6, 8→5). No hay puntaje parcial por pregunta.
 - **Variante con apartados (sin-fecha, sin-fecha-2, 2022-05, 2024-12-10):** A "responder de manera concisa" (8–9 preguntas) y B "resolver" (bloques de 1 a 4 puntos); hay que aprobar cada apartado (mínimo 5 puntos en cada uno) y sumar 10 de 17.
 
+## Parciales de 2026 (no son finales: no cuentan en las frecuencias)
+
+> Segundo parcial y su recuperatorio de la comisión K1001, cursada 2026, conseguidos el 2026-12-18 por un grupo de la materia (fotos no versionadas: una tiene la letra de un alumno). Mismo formato que el final: 16 preguntas cortas, se aprueba con 9. Un alumno que rindió en diciembre de 2026 contó que en el final "tomaron casi todo del segundo parcial: caché, assembler, PUSHA/POPF, direccionamiento". Sirven como predictor del final del 2026-12-22 y como práctica; están resueltos en la guía `07`.
+
+### 2026-11-26 · Segundo parcial K1001 (hoja en blanco)
+
+- **P1)** ¿Qué tamaño en bits tienen los registros de segmento en modo real y qué tamaño en modo protegido? → #Registros #ModosProcesador
+- **P2)** ¿Se atiende una interrupción no enmascarable (NMI) si el flag IF es cero? Justifique → #Interrupciones
+- **P3)** ¿Qué operación realiza la instrucción `PUSH` y cuándo actualiza el SP, antes o después del PUSH? → #Pila
+- **P4)** ¿Dónde está ubicada la MMU y qué unidades la componen? → #Segmentacion #Paginacion
+- **P5)** Si el código de una aplicación ocupa 26000 bytes, sus datos 10000 bytes y la pila 2400 bytes y se gestiona la memoria en forma paginada con páginas de 4 KB, ¿cuántas páginas utiliza de memoria? → #Paginacion
+- **P6)** Si la CPU pide un dato de una página que no se encuentra en memoria, ¿qué tipo de interrupción se produce? → #Excepciones #Paginacion
+- **P7)** ¿Un hilo/thread puede pertenecer a varios procesos? Justifique → #Paralelismo
+- **P8)** Se accede a una instrucción a través de la dirección virtual segmentada `0056:0000DFBA`. Indique a qué tabla de descriptores se accede y cuál es el índice → #Segmentacion
+- **P9)** ¿Qué problema presenta la topología de conexión del tipo bus con respecto a la de punto a punto? → #ES
+- **P10)** Para solucionar los problemas de saltos en la técnica de pipeline se usa predicción. ¿Qué diferencia hay entre predicción estática y predicción dinámica? → #Pipeline
+- **P11–P13)** Estado inicial `AX=FFFF BX=00F0 CX=000A DX=0000 BP=0000 SI=0000 DI=0000 DS=1000 ES=0900 SP=FFFE CS=0500 SS=0700 IP=0100`; código `0500:0100 MOV AX,0004` / `0500:0102 MOV BX,0002` / `0500:0104 ADD AX,BX` / `0500:0106 SHR AX,2`. P11) dirección física de la 1ra instrucción; P12) modo de direccionamiento de la tercera instrucción; P13) ¿qué valor queda en AX y en BX? → #DirFisicaModoReal #ModoDireccionamiento #Assembler #Rotaciones
+- **P14)** ¿Para qué se utiliza el bit G de los atributos de un descriptor de segmento? → #Segmentacion
+- **P15)** Se tiene un sistema de memoria caché de correspondencia directa de 1 MB, una memoria principal de 8 GB y el bloque es de 32 bytes. Indique cuántos bits identifican la etiqueta y cuántos bits tiene la dirección física → #Cache #DimMemoria
+- **P16)** ¿Qué función cumple la DMA? → #ES
+
+Grilla: 16→10, 15→9, 14–13→8, 12→7, 11–10–9→6, 8→5, 7–6→4, 5–4→3, 3–2→2, 1→1.
+
+### 2026-12-01 · Recuperatorio del segundo parcial K1001 (foto de una hoja corregida, nota 6)
+
+- **P1)** Clasificación de las arquitecturas de computadoras según la taxonomía de Flynn (alumno: en blanco, mal) → #Paralelismo
+- **P2)** Si se tiene un bus de direcciones de 36 bits, ¿cuál es el tamaño máximo de memoria física que se puede direccionar? (r. alumno, bien: `2³⁶` posiciones) → #DimMemoria
+- **P3)** Indique en hexadecimal la dirección inicial y final de la memoria del punto anterior (r. alumno, bien: `000000000h` a `FFFFFFFFFh`) → #DimMemoria
+- **P4)** Mencione los 3 componentes de un sistema de memoria caché (r. alumno, **mal**: "etiqueta / línea / palabra") → #Cache
+- **P5)** Mencione un protocolo de coherencia de caché cuando trabajamos con más de un núcleo (r. alumno, bien: MESI) → #Cache #Paralelismo
+- **P6)** ¿Cómo se denomina el módulo que recibe los IRQ de los dispositivos de entrada y decide cuál enviarle al procesador para pedir la interrupción? (r. alumno, bien: el PIC) → #Interrupciones
+- **P7)** Si el procesador acepta el pedido de interrupción del punto anterior, ¿por dónde le llega la identificación del tipo de interrupción? (r. alumno, **mal**: "de la tabla de vectores de interrupción") → #Interrupciones
+- **P8)** ¿Cuál es el modo de direccionamiento de la instrucción `MOV CX,0005`? (r. alumno, bien: inmediato) → #ModoDireccionamiento
+- **P9)** ¿Qué característica presentan los procesadores llamados superescalares? (r. alumno, **mal**, 0: "su ejecución es dinámica y el procesador decide qué instrucciones pasan; su hardware es más complejo") → #Paralelismo #Pipeline
+- **P10)** Se accede a una instrucción cuya dirección física es `A002E7C0`. Si la dirección segmentada virtual es `A003:0001D6B0`, indicar el valor del campo base del descriptor de segmento, sabiendo que trabaja en modo segmentado puro (r. alumno, bien: `A0011110h`) → #Segmentacion
+- **P11)** Para el ejercicio anterior, indicar en qué tabla se encuentra el descriptor de segmento y su justificación (r. alumno, bien: TI = 0, GDT) → #Segmentacion
+- **P12)** Para el ejercicio 10, si ahora se activa la unidad de paginación con páginas de 4 KB y la página está presente en memoria, ¿cuál será la dirección física si el campo base del descriptor de la tabla de páginas es igual a `C800F`? (alumno: en blanco, mal) → #Paginacion
+- **P13)** Se dispone de una memoria principal de 8 GB direccionada al byte. Si la memoria caché tiene 1 K líneas, que contiene bloques de 64 bytes y está organizada como correspondencia directa, indique el nombre de los campos y la cantidad de bits de los campos en los que dividimos la dirección física (r. alumno, bien: etiqueta / línea / palabra, 17 / 10 / 6) → #Cache
+- **P14)** Para el ejercicio anterior, indique la capacidad de la memoria caché (r. alumno, bien: 64 KB) → #Cache
+- **P15)** `CS=B500 DS=A000 SS=073F IP=0200 SP=FA00 AX=000A BX=BCDE`; la siguiente instrucción a ejecutar es `ADD [BX],AX`. Indicar la dirección física a partir de donde se guarda el dato y cuántos bytes ocupa (r. alumno, **mal** ≈: `C0CDEh`, 2 bytes) → #DirFisicaModoReal
+- **P16)** En modo real, ¿cómo se activa la unidad de paginación? Justifique (r. alumno, bien: no se puede en modo real; el bit PE activa el modo protegido y PG la paginación, en CR0) → #ModosProcesador #Paginacion
+
+---
+
 ## Fuera de dataset
 
 - Ninguno. Los 32 archivos recibidos el 2026-12-10 son finales de ADC o resoluciones de esos finales.

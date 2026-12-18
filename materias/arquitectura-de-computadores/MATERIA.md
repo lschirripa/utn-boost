@@ -86,7 +86,8 @@ materia): se vuelven a bajar con el MCP `utn` desde el curso 27718.
 | 04 Segmentación y paginación | `u10-memorias/` | Angulo cap. 8 y 9, guías de estudio de segmentación y de paginación 2022, Quiroga C9 | — |
 | 05 Interrupciones | `u08-u09-cpu-assembler/` | Angulo cap. 14 | — |
 | 06 Lógica, reloj y sueltos | `u05-u07-logica-reloj/` y `u11-entrada-salida/` | Quiroga C5 (solo compuertas, sumador completo y maxitérminos), C6, C7 modificado y C14; "Preguntas de circuitos lógicos"; MUX/DEMUX y decodificadores resueltos; "HA y FA implementados en PLD"; para entrada/salida, Quiroga C12 y C13, PPT de la unidad XI 2024 y TP11 (bajados el 2026-12-18) | PPT de combinacionales y secuenciales, `dispositivos_PLD.pdf`, Stallings cap. 7 |
-| Paralelismo en detalle (U12), introducción (U1) | — | _(no se bajó nada: se cubren con Quiroga C14 y las respuestas oficiales del índice en la guía 06)_ | Quiroga C1; PPT U12.1 a U12.4 |
+| 07 Parciales de 2026 (paralelismo y entrada/salida) | `u12-paralelismo/` y `u11-entrada-salida/` | PPT 2026 U12.1 a U12.4, autoevaluación del cap. 14, Quiroga C14, C13 y C9, Angulo caps. 14 y 17 (bajados el 2026-12-18) | Video y texto de threads |
+| Introducción (U1) | — | _(no se bajó nada)_ | Quiroga C1 |
 
 No accesibles sin sesión: el **programa analítico** (OneDrive) y el **reglamento de
 evaluaciones** (Google Docs) del aula piden login. El programa se leyó de la versión pública
@@ -106,4 +107,4 @@ institucional.
 
 | Evaluación | Apuntes | INDICE | Estrategia | Poda | Plan | Registro | Flashcards | Machete | Simulacros |
 |---|---|---|---|---|---|---|---|---|---|
-| Final | ✅ 6 guías desde cero (01 números, 02 CPU y assembler, 03 memoria y caché, 04 segmentación y paginación, 05 interrupciones, 06 lógica y reloj) | ✅ 24 finales, 318 ítems | ✅ 2026-12-10 | — | ✅ 2026-12-18 (del 18 al 22/12) | ✅ vacío | — | — | — |
+| Final | ✅ 7 guías desde cero (01 números, 02 CPU y assembler, 03 memoria y caché, 04 segmentación y paginación, 05 interrupciones, 06 lógica y reloj, 07 parciales de 2026 con paralelismo y entrada/salida) | ✅ 24 finales, 318 ítems | ✅ 2026-12-10 | — | ✅ 2026-12-18 (del 18 al 22/12) | ✅ vacío | — | — | — |
