@@ -5,8 +5,8 @@
     "average": 7.89,
     "overallProgress": "48%",
     "counts": {
-      "aprobadas": 22,
-      "regularizadas": 6,
+      "aprobadas": 23,
+      "regularizadas": 5,
       "cursando": 1,
       "bloqueadas": 12,
       "total": 41
@@ -97,8 +97,8 @@
       "code": "AM2",
       "name": "Análisis Matemático II",
       "level": 2,
-      "status": "regularizada",
-      "grade": null,
+      "status": "aprobada",
+      "grade": 6,
       "year": 2026,
       "slug": "analisis-matematico-2",
       "intentosFinal": 1

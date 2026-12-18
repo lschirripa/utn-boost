@@ -1,6 +1,6 @@
 # Plan de carrera — Ingeniería en Sistemas de Información
 
-> Plan K08 (Sistemas) · Generado el **2026-12-07** · Motor `tools/planificador` v2.0.
+> Plan K08 (Sistemas) · Generado el **2026-12-18** · Motor `tools/planificador` v2.0.
 > Documento REGENERABLE: se rehace con `/carrera` (no editar a mano).
 
 ## ⚠️ Datos: cosas a revisar
@@ -11,8 +11,8 @@
 ## Hoy
 
 - **Cursando:** AN
-- **Con final pendiente (regularizadas):** AM2, AdC, BD, F2, SSOO, SySL
-- **Se podría anotar ya (cumple correlativas):** —
+- **Con final pendiente (regularizadas):** AdC, BD, F2, SSOO, SySL
+- **Se podría anotar ya (cumple correlativas):** Sim
 
 ## Regularidades e intentos de final
 
@@ -21,7 +21,6 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 | Materia | Cursada en | Hace | Intentos de final | Situación |
 |---|---|---|---|---|
 | AdC | 2020 | ~6 años | 0 de 4 | 🟠 contenido de hace 6 años: refrescar antes de rendir |
-| AM2 | 2026 | ~0 años | 1 de 4 | 🟢 |
 | SySL | 2021 | ~5 años | 0 de 4 | 🟠 contenido de hace 5 años: refrescar antes de rendir |
 | F2 | 2025 | ~1 años | 0 de 4 | 🟢 |
 | SSOO | 2022 | ~4 años | 0 de 4 | 🟠 contenido de hace 4 años: refrescar antes de rendir |
@@ -31,50 +30,33 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 
 | Ventana | Fecha | Materia | Prepará desde | Carga | Score | Origen |
 |---|---|---|---|---|---|---|
-| dic-16 2026 | **2026-12-16** | AM2 — Análisis Matemático II | 2026-11-29 | 40 h (~17 días) | 68.6 | declarado |
-| dic-22 2026 | **2026-12-22** | AN — Análisis Numérico | 2026-12-08 | 35 h (~14 días) | 68.1 | declarado |
+| dic-22 2026 | **2026-12-22** | AN — Análisis Numérico | 2026-12-08 | 35 h (~14 días) | 68.8 | sugerido |
 
 - Sin ventana asignada todavía: AdC, BD, F2, SSOO, SySL (cargá más ventanas en `calendario.json` o entran en la proyección).
 
 ### Conflictos detectados
 
-- 🟠 **finales-pegados** (AM2 + AN): AM2 (2026-12-16) y AN (2026-12-22) quedan a 6 días: menos que el mínimo de 7.
-  - Sugerencia: mové AN a otro llamado o a la ventana siguiente.
-- 🟠 **preparacion-solapada** (AM2 + AN): la preparación de AM2 y la de AN se pisan 9 días: necesitarías ~6 h/día en ese tramo.
-  - Sugerencia: empezá AM2 antes o corré AN de ventana.
-- 🔴 **choque-con-parcial** (AM2 + AN): preparar AM2 (desde 2026-11-29) cae encima del AN P1 del 2026-12-15: 7 días compartidos.
-  - Sugerencia: adelantá el arranque de AM2 o rendilo en el llamado siguiente.
-- 🔴 **choque-con-parcial** (AN + AN): preparar AN (desde 2026-12-08) cae encima del AN P1 del 2026-12-15: 7 días compartidos.
-  - Sugerencia: adelantá el arranque de AN o rendilo en el llamado siguiente.
-- 🟠 **arranque-tardio** (AM2): AM2 necesita ~17 días de preparación y quedan 9 hasta el 2026-12-16.
-  - Sugerencia: subí a ~4.4 h/día o pasalo de ventana.
+- 🔴 **arranque-tardio** (AN): AN necesita ~14 días de preparación y quedan 4 hasta el 2026-12-22.
+  - Sugerencia: subí a ~8.8 h/día o pasalo de ventana.
 
 ## Qué preparar primero (ranking explicado)
 
 | # | Materia | Score | Urgencia | Impacto | Proximidad | Esfuerzo |
 |---|---|---|---|---|---|---|
-| 1 | **AM2** | **68.6** | 8.3 | 30.9 | 24.4 | 5 |
-| 2 | **AN** | **62** | 5 | 26.8 | 24 | 6.2 |
-| 3 | **SySL** | **60.8** | 20.8 | 35 | 0 | 5 |
-| 4 | **AdC** | **55.6** | 25 | 26.8 | 0 | 3.8 |
-| 5 | **SSOO** | **34.1** | 16.7 | 12.4 | 0 | 5 |
-| 6 | **BD** | **29** | 12.5 | 10.3 | 0 | 6.2 |
-| 7 | **F2** | **15.4** | 4.2 | 6.2 | 0 | 5 |
+| 1 | **AN** | **68.8** | 5 | 32.9 | 24.7 | 6.2 |
+| 2 | **SySL** | **60.8** | 20.8 | 35 | 0 | 5 |
+| 3 | **AdC** | **55.6** | 25 | 26.8 | 0 | 3.8 |
+| 4 | **SSOO** | **34.1** | 16.7 | 12.4 | 0 | 5 |
+| 5 | **BD** | **29** | 12.5 | 10.3 | 0 | 6.2 |
+| 6 | **F2** | **15.4** | 4.2 | 6.2 | 0 | 5 |
 
 <details><summary>Desglose completo de cada score</summary>
 
-**AM2** → 68.6/100
-
-- urgencia (peso 0.25): sin intentos usados (4 disponibles) → aporta 8.3
-- impacto (peso 0.35): 1 inmediatas, 3 directas, 6 aguas abajo → Sim → aporta 30.9
-- proximidad (peso 0.25): final el 2026-12-16 (en 9 días) → aporta 24.4
-- esfuerzo (peso 0.15): 40 h estimadas (default por nivel 2 (config.json)) → aporta 5
-
-**AN** → 62/100
+**AN** → 68.8/100
 
 - urgencia (peso 0.25): cursando: sin apuro propio todavía → aporta 5
-- impacto (peso 0.35): 1 inmediatas, 3 directas, 4 aguas abajo → IO → aporta 26.8
-- proximidad (peso 0.25): final el 2026-12-22 (en 15 días) → aporta 24
+- impacto (peso 0.35): 2 inmediatas, 3 directas, 4 aguas abajo → IO, TpA → aporta 32.9
+- proximidad (peso 0.25): final el 2026-12-22 (en 4 días) → aporta 24.7
 - esfuerzo (peso 0.15): 35 h estimadas (default por nivel 3 (config.json)) → aporta 6.2
 
 **SySL** → 60.8/100
@@ -122,7 +104,7 @@ Piso teórico por correlativas: **3 cuatrimestres** (cadena crítica: CD → RD 
 
 | Cuatrimestre | Cursa | Cierra cursada | Finales |
 |---|---|---|---|
-| **2C 2026 *(en curso)*** | AN | AN | AM2 (2026-12-16)<br>AN (2026-12-22)<br>📌 AdC (2027-02-10, est.)<br>📌 SySL (2027-02-22, est.) |
+| **2C 2026 *(en curso)*** | AN | AN | AN (2026-12-22)<br>📌 AdC (2027-02-10, est.)<br>📌 SySL (2027-02-22, est.) |
 | **1C 2027** | 📌 CD, 📌 IO, 📌 IyCS | CD, IO, IyCS | 📌 BD (2027-05-19, est.)<br>📌 F2 (2027-07-13, est.)<br>📌 SSOO (2027-07-27, est.) |
 | **2C 2027** | 📌 RD, 📌 SI, 📌 Sim, 📌 TpA | RD, SI, Sim, TpA | — |
 | **1C 2028** | 📌 IA, 📌 PFinal, 📌 SSI | IA, SSI | — |
@@ -142,7 +124,7 @@ Supuestos de la simulación: máximo 4 materias por cuatrimestre; se aprueba la 
 
 ## Objetivos declarados
 
-- ❌ **am2-septiembre** (inalcanzable): la ventana 'sep 2026' ya pasó o es hoy.
+- ✅ **am2-septiembre** (alcanzable): AM2 ya está aprobada.
 - ❌ **f2-octubre** (inalcanzable): la ventana 'oct 2026 (esp.)' ya pasó o es hoy.
 - ❌ **adc-diciembre** (inalcanzable): la ventana 'dic' no está en calendario.json.
   - → cargala en finalExamWindows con sus fechas reales.
@@ -162,15 +144,10 @@ Acumuladas: **46 h** aprobadas — ELEC_QA, ELEC_UX, ELEC_TH.
 
 ⚠️ las horas cargadas mezclan escalas (ELEC_QA=40, ELEC_UX=3, ELEC_TH=3): parecen horas totales vs. horas semanales. Unificá el criterio en estado.json antes de confiar en el acumulado.
 
-## Siguiente paso en el sistema de estudio
-
-- **AM2** vive en `materias/analisis-matematico-2/`: usá `/estrategia` y `/plan` ahí para bajar este objetivo (final el 2026-12-16, arrancar el 2026-11-29) a un plan de días concreto.
-- Sin carpeta de materia todavía: AN → `/nueva-materia` cuando arranque la preparación.
-
 ## Ajustar el plan a mano
 
 Abrí **`carrera/exports/tablero.html`**: arrastrás cursadas a cuatrimestres y finales a mesas, marcás promociones ✨ y anotás intentos, con validación en vivo. Al exportar te da `plan-manual.json`; guardalo en `carrera/datos/` y volvé a correr `/carrera` para que este plan respete lo que fijaste.
 
 ---
 
-*Generado el 2026-12-07 desde `carrera/datos/` (estado.json, correlativas.json, calendario.json, config.json, objetivos.json, plan-manual.json (pins del tablero)). Regenerar con `/carrera`.*
+*Generado el 2026-12-18 desde `carrera/datos/` (estado.json, correlativas.json, calendario.json, config.json, objetivos.json, plan-manual.json (pins del tablero)). Regenerar con `/carrera`.*

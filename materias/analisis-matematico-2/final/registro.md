@@ -16,6 +16,7 @@
 | #EDOSegundoOrden | 3× | 🟡 | → |
 | Teóricos T-A…T-D | 0× | — | — |
 | **Final real 2026-09-29** | 1× (rendido) | ❌ desaprobado | — |
+| **Final real 2026-12-16** | 1× (rendido) | ✅ **aprobado con 6** | ↑ |
 
 **Errores recurrentes detectados:** _(sin detalle: las sesiones del 20 al 22 se informaron sólo con cantidades)_
 
@@ -24,6 +25,14 @@
 ---
 
 ## Sesiones
+
+## 2026-12-16 — Final rendido: **aprobado con 6** (informado el 2026-12-18)
+
+- **Material:** el final real del 2026-12-16 (3ª mesa de diciembre, 2º intento). El enunciado no está en el dataset: Lucho no lo pasó y no se indexó.
+- **Temas:** _(sin detalle: no se informó qué ítems tomaron ni cuáles eligió)_
+- **Resultado:** ✅ **aprobado con 6**. Materia aprobada; `carrera/datos/estado.json` actualizado el 2026-12-18.
+- **Errores puntuales:** no especificados.
+- **Nota:** cierra la preparación del final. Guías, machete, simulacros y estrategia quedan de archivo.
 
 ## 2026-09-29 — Final rendido: **desaprobado** (informado el 2026-12-07)
 

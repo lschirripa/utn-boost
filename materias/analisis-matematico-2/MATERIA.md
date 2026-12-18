@@ -1,7 +1,7 @@
 # Análisis Matemático II (AM2)
 
 - **Slug:** `analisis-matematico-2`
-- **Estado:** cursando
+- **Estado:** aprobada (final aprobado con **6** el 2026-12-16, 2º intento)
 - **Año/cuatrimestre:** 2026 · 1er cuatrimestre
 - **Carrera/facultad:** _(completar)_
 
@@ -15,7 +15,7 @@
 | Recuperatorio 2do parcial | `segundo-parcial/` | 2026-07-17 | rendido |
 | Recuperatorio 2do parcial (2ª instancia) | `segundo-parcial/` | 2026-07-31 | rendido (materia regularizada) |
 | Final (1er intento) | `final/` | 2026-09-29 | **desaprobado** |
-| Final (2º intento) | `final/` | **2026-12-16** | **próximo** |
+| Final (2º intento) | `final/` | 2026-12-16 | **aprobado con 6** — materia aprobada |
 
 > Los recuperatorios se preparan en la **carpeta de su parcial** (mismo temario, mismos
 > apuntes y mismo dataset de exámenes).
@@ -130,4 +130,4 @@ calcular).
 |---|---|---|---|---|---|---|---|---|---|
 | Segundo parcial (+recu) | ✅ 19 | ✅ 17 exámenes distintos | ✅ | ✅ | ✅ (recu 2ª inst. 2026-07-31) | ✅ (vacío, listo para usar) | ✅ 61 cartas | ✅ | ✅ 1 |
 | Primer parcial (+recu) | — | ✅ 16 reales + 2 sim. | ✅ | — | _(viejo, del 17/7)_ | — | — | ✅ | — |
-| **Final (2026-12-16, 2º intento)** | ✅ **7 guías "desde cero"** (terminadas y con el render verificado el 2026-12-07; `final/apuntes/md/01–07`: flujo, circulación, EDO, varias variables, extremos y Taylor, integrales múltiples, teóricos; organizadas por familia de ejercicio de final, con todos los ítems reales como "tu turno") | ✅ **27 finales** (el del 2026-12-09 indexado el 2026-12-10) + 12 resueltos | ✅ (actualizada 2026-12-10: Anexo D con la 2ª mesa de diciembre) | — | ✅ (recalculado 2026-12-10, 6 días; simulacro = final real del 2026-12-09 en `final/simulacros/`) | ✅ (final del 29/9 desaprobado, sin detalle) | ✅ 26 cartas | ✅ versión corta del 2026-12-14 desde las 7 guías (`final/repaso/machete.md`); la larga anterior, sobre 24 finales, quedó en `final/repaso/machete-largo.md` | ✅ 3 (2026-09) + simulacro 04 del 2026-12-15 («final más probable del 16», según el Anexo D) |
+| **Final (2026-12-16, 2º intento) — APROBADO con 6; todo queda de archivo** | ✅ **7 guías "desde cero"** (terminadas y con el render verificado el 2026-12-07; `final/apuntes/md/01–07`: flujo, circulación, EDO, varias variables, extremos y Taylor, integrales múltiples, teóricos; organizadas por familia de ejercicio de final, con todos los ítems reales como "tu turno") | ✅ **27 finales** (el del 2026-12-09 indexado el 2026-12-10) + 12 resueltos | ✅ (actualizada 2026-12-10: Anexo D con la 2ª mesa de diciembre) | — | ✅ (recalculado 2026-12-10, 6 días; simulacro = final real del 2026-12-09 en `final/simulacros/`) | ✅ (final del 29/9 desaprobado, sin detalle; final del 16/12 aprobado con 6) | ✅ 26 cartas | ✅ versión corta del 2026-12-14 desde las 7 guías (`final/repaso/machete.md`); la larga anterior, sobre 24 finales, quedó en `final/repaso/machete-largo.md` | ✅ 3 (2026-09) + simulacro 04 del 2026-12-15 («final más probable del 16», según el Anexo D) |
