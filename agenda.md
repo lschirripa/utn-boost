@@ -266,7 +266,7 @@ Si perdés un día entero, avisame y se recalcula.
 | Últimos exámenes | [2026-09-29](materias/analisis-matematico-2/final/examenes/2026-09-29_Final.pdf) · [2026-12-01](materias/analisis-matematico-2/final/examenes/2026-12-01_Final.pdf) · [2026-12-09 (foto)](materias/analisis-matematico-2/final/examenes/2026-12-09_Final.png) |
 | Para compartir | [agenda sólo de AM2](materias/analisis-matematico-2/final/exports/agenda-am2.html) |
 
-Otras materias: [ADC, final el mar 22/12 a las 19:00: plan del 17 al 22](materias/arquitectura-de-computadores/final/exports/plan.html) ·
+Otras materias: [ADC, final el mar 22/12 a las 19:00: plan del 18 al 22](materias/arquitectura-de-computadores/final/exports/plan.html) ·
 [AN, plan en pausa hasta febrero](materias/analisis-numerico/primer-parcial/exports/plan.html).
 
 ---
