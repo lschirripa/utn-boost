@@ -57,58 +57,68 @@ tbody tr:nth-child(even) { background: #f8f9fa; }
 <script type="text/markdown" id="md-source">
 # Plan de estudio — Final Arquitectura de Computadores
 
-> Examen: **2026-12-22, 19:00** · Hoy: 2026-12-18 · **4 días restantes** (5 útiles contando hoy a la noche y el martes de día).
-> Restricciones declaradas: todavía no arrancaste; hoy empezás a las 19 o 20 h; sábado 19 y domingo 20 de 8 h; lunes 21 y martes 22 no trabajás (día entero). Baja de la mesa posible hasta 24 h antes (lunes 21, 19:00).
+> Examen: **2026-12-22, 19:00** · Hoy: 2026-12-20, 17:00 · **2 días restantes** (hoy a la noche, lunes entero, martes de día).
+> Restricciones declaradas: al domingo 20 a las 17:00 está hecha solo la guía 01; lunes 21 y martes 22 sin trabajo. Baja de la mesa posible hasta el lunes 21 a las 19:00. En el final se puede usar calculadora (con modo Base-N).
 
-Total planificado: **32 h** contra 28 a 34 h necesarias (ver `viabilidad.md`). El jueves perdido y la hora de hoy se recuperan con el lunes y el martes libres, así que entra todo. Lo que cambia es que ya no queda ningún día de reserva: el contenido nuevo termina el domingo a la noche.
+## ⚠️ No entra todo
 
-## Cómo se usa cada guía
+Quedan unas **18 h** (5 hoy, 8 el lunes, 5 el martes) y lo que faltaba según el plan anterior eran unas 24 h. Así que se recorta, con este criterio: preguntas que suma cada hora de estudio.
 
-Cada bloque tiene una guía en `apuntes/html/` con una **ruta corta** al principio. En cada sesión, en este orden:
+| Bloque | Preguntas de 16 | Qué se hace |
+|---|---|---|
+| Números (guía 01) | 3 a 4 | ✅ Hecho |
+| Memoria y caché (guía 03) | 2 a 4 | Núcleo completo, hoy |
+| Segmentación y paginación (guía 04) | 2 a 3 | Núcleo completo, hoy y lunes |
+| CPU y assembler (guía 02) | 4 a 5 | **Reducida a 3 h:** dirección física, rotaciones, traza, IP y pila. El resto se lee del resumen |
+| Interrupciones (guía 05) | 2 | **Reducida a 1 h:** el resumen de memoria y los tu turno de §2 y §5 |
+| Teoría nueva de 2026 (guía 07, Parte A) | 1 a 3 (estimado con dos parciales) | 1 h de lectura, martes |
+| Lógica y reloj (guía 06) | 1 a 2 | **Cae casi entera:** solo §1 (la cuenta del reloj) y el resumen, 30 min el martes |
+| Finales con reloj | — | **De tres pasan a dos.** El del 2025-07-29 queda sin hacer |
 
-1. **Leer** las secciones que indica el día (idea + receta), en el orden de la ruta corta.
-2. **Ejemplos guiados tapados:** tapás la resolución, lo hacés vos, comparás.
-3. **Tu turno de la ruta corta:** los 🔴 que lista el día, sin mirar. Los 🟠 y ⚪ se leen con la respuesta a la vista.
-4. Al terminar, contame qué salió mal y lo anoto en el registro: el día siguiente arranca por ahí.
+Con memoria, números, la mitad de assembler e interrupciones bien hechos hay entre 10 y 12 preguntas a tiro; se aprueba con 9. El margen es chico: por eso el final con reloj del lunes decide si te presentás.
+
+## Regla para no volver a atrasarte
+
+- Solo los **tu turno 🔴** que lista cada día. Los 🟠 y ⚪ no se hacen: se lee la respuesta.
+- Cada bloque tiene tope de tiempo. Si se cumple, pasás al siguiente aunque no hayas terminado y anotás qué quedó.
+- Usá la calculadora desde ahora, como en el examen.
 
 ## Plan día por día
 
-| Día | Horas | Foco | Entregable del día |
+| Día | Horas | Foco | Entregable |
 |---|---|---|---|
-| Vie 2026-12-18 (noche) | 3 | 🟠 Números (guía 01), núcleo | **Leer:** §1 (tablas de memoria, 20 min) → §5 IEEE 754 → §4 suma y flags → §3 rangos y complemento a 2. **Tu turno:** 5.A a 5.H, 4.A a 4.H y 3.A a 3.F. Si se hace tarde, cortá en §4 y dejá §3 para mañana |
-| Sáb 2026-12-19 | 8 | 🟠 Cierre de números + CPU y assembler (guía 02) + memoria, primera parte (guía 03) | **¾ h, guía 01:** §6 endian y §2 cambios de base (ejemplos tapados), §7 de lectura, y el Checkpoint de la guía (5 preguntas con reloj). **5 h, guía 02:** §2 dirección física → §9 rotaciones → §8 trazar un código → §4 IP y §3 pila → §5 tamaño y código de máquina → §6 modos → §1 registros → §7 CMP y saltos → §10. Tu turno: 2.A a 2.C, 3.A a 3.C, 4.A a 4.C, 5.A a 5.C, 8.A y 8.B, 9.A a 9.D. Para cerrar, la Parte C de la guía 07 (el cuestionario de assembler del aula, 5 preguntas, 10 minutos). **2¼ h, guía 03:** §1 potencias de 2 → §2 y §3 bits, capacidad y rango en hexa → §8 etiqueta / línea / byte. Tu turno: 2.A, 2.B, 3.A, 3.B, 3.C, 3.F, 8.A a 8.D |
-| Dom 2026-12-20 | 8 | 🟠 Memoria completa (guías 03 y 04) + interrupciones (guía 05) + **punto de control** | **1 h, guía 03:** §9 caché dibujada, §10 y §11 (las dos preguntas de completar), §5 chips; §4, §6, §7 y §12 de lectura. Tu turno: 10.A, 10.B, 11.B. **3 h, guía 04:** §1 el mapa → §7 partir la dirección lineal → §3 y §4 selector y dirección lineal → §9 frames y páginas → §6 → §5 el bloque del segmento de 4096 bytes → §2 y §8. Tu turno: 3.A, 4.A, 5.A, 5.B, 6.A, 6.B, 7.A, 7.B, 8.B, 8.C, 9.A, 9.E, 9.F, 2.A, 2.B. **1½ h, guía 05:** §0 → §1 → §2 → §5 → §4 → §3. Tu turno: todos los de §2 y §5, más 4.A, 4.B y 3.A; el "Resumen en una página" escrito de memoria. **2½ h: final del 2024-07-23 completo, con reloj (90 minutos), sin apuntes**, corregido y registrado |
-| Lun 2026-12-21 | 8 | Segundo final con reloj + **decisión** + 🟡 lógica y reloj (guía 06) + refuerzo | **A la mañana:** 1 h para rehacer tapado lo que falló el domingo; después, **final del 2024-07-30 a ciegas, con reloj (90 minutos)**, corregido (2½ h en total). Con eso al mediodía ya sabés si te presentás. **2 h, guía 06:** §1 reloj → §2 "qué circuito es" → §3 flip-flops y contadores → §4 a §6 de lectura → Resumen y Checkpoint. **1½ h, guía 07 (parciales de 2026):** Parte A, la teoría de paralelismo y entrada/salida que las otras guías no tienen (Flynn, superescalares, predicción de saltos, hilos, MESI, DMA, bus contra punto a punto, PUSHA/POPF); de la Parte B, hacé tapadas las preguntas del recuperatorio del 2026-12-01. **1 h, refuerzo:** los tu turno 🔴 de las familias que fallaste en los dos finales. **Antes de las 19:00: decidir si te presentás o te das de baja** |
-| Mar 2026-12-22 (de día) | 5 | Tercer final + repaso | **A la mañana: final del 2025-07-29 a ciegas** (90 minutos) y su corrección contra la resolución corregida por el docente (2 h en total). **Antes del tercer final, si querés otro simulacro corto:** el segundo parcial del 2026-11-26 (guía 07, Parte B) con reloj. **2 h:** el "Resumen en una página" de las siete guías, escribiendo de memoria las tablas (campos de IEEE 754, selector 13 + 1 + 2, lineal 10 + 10 + 12, tipos de interrupción, potencias de 2). **1 h:** los errores del registro. Nada nuevo. **Cortá a las 16:00.** **19:00: final** |
+| Dom 2026-12-20 (17:00 a 23:00) | 5 | 🔴 Memoria: guía 03 y arranque de la 04 | **3 h, guía 03:** §1 potencias de 2 → §2 y §3 → §8 etiqueta / línea / byte → §9 caché dibujada → §10 y §11 → §7.2 (las tres partes de la caché: se tomó en 2026). Tu turno: 2.A, 2.B, 3.A, 3.B, 3.C, 3.F, 8.A a 8.D, 10.A, 10.B, 11.B. **2 h, guía 04:** §1 → §7 partir la dirección lineal → §3 y §4 selector y dirección lineal → §9 frames y páginas. Tu turno: 7.A, 7.B, 3.A, 4.A, 9.A, 9.E, 9.F |
+| Lun 2026-12-21 (mañana) | 4 | 🔴 Cierre de la 04 + assembler reducido | **1 h, guía 04:** §6 → §5 el bloque del segmento de 4096 bytes → §2 y §8. Tu turno: 6.A, 6.B, 5.A, 5.B, 2.A, 2.B, 8.B, 8.C. **3 h, guía 02:** §2 dirección física → §9 rotaciones → §8 trazar un código → §4 IP y §3 pila. Tu turno: 2.A a 2.C, 9.A a 9.D, 8.A y 8.B, 4.A a 4.C, 3.A a 3.C. Después, la Parte C de la guía 07 (10 minutos) y el "Resumen en una página" de la 02 para §5, §6, §1 y §7 |
+| Lun 2026-12-21 (tarde, hasta las 18:30) | 3½ | Interrupciones + **final con reloj + decisión** | **1 h, guía 05:** "Resumen en una página" escrito de memoria; tu turno de §2 y §5. **A las 15:30 como tarde: final del 2024-07-23 completo, 90 minutos, con calculadora y sin apuntes.** Corrección y conteo (1 h). **Antes de las 19:00: presentarte o darte de baja** (tabla de abajo) |
+| Lun 2026-12-21 (noche) | ½ a 1 | Solo si te presentás | Rehacer tapado lo que falló en el final |
+| Mar 2026-12-22 (de día) | 5 | Segundo final + teoría nueva + repaso | **2 h: final del 2024-07-30 a ciegas**, 90 minutos, y corrección. **1 h, guía 07:** Parte A (Flynn, superescalares, predicción de saltos, hilos, MESI, DMA, bus contra punto a punto, PUSHA/POPF). **30 min, guía 06:** §1 reloj y el resumen. **1½ h:** los "Resumen en una página" de las guías 01 a 05 y los errores de los dos finales. **Cortá a las 16:00.** **19:00: final** |
 
-## Punto de control (domingo 20 y lunes 21)
+## Decisión del lunes (antes de las 19:00)
 
 | Resultado en el final del 2024-07-23 | Qué se hace |
 |---|---|
-| 9 o más de 16 | Te presentás. El lunes es para subir el margen |
-| 7 u 8 | Depende del lunes a la mañana: si en el final del 2024-07-30 sacás 9 o más, te presentás; si no, baja antes de las 19:00 |
-| 6 o menos | Hacé igual el final del lunes a la mañana, porque llega con el refuerzo de lo que falló. Si tampoco llega a 9, baja antes de las 19:00 y lo estudiado queda para febrero |
+| 9 o más de 16 | Te presentás |
+| 7 u 8 | Mirá dónde fallaste. Si son cuentas de bloques ya estudiados (errores de distracción) o preguntas de lo que queda para el martes (guías 06 y 07), te presentás. Si son recetas que no salieron de memoria o assembler, baja |
+| 6 o menos | Baja. Lo estudiado queda para febrero, con todas las guías ya armadas |
 
-## Si un día se cae
+## Si se cae algo más
 
-- **Hoy no llegás a las 3 h:** lo que falte de la guía 01 pasa al sábado y sale la primera parte de la guía 03, que pasa entera al domingo. Ahí la guía 05 baja a 1 h (solo el Resumen y los tu turno de §2 y §5).
-- **Se pierde medio día del fin de semana:** sale la guía 06 entera (1 a 2 preguntas por final) y el lunes a la tarde se usa para lo que quedó; de la guía 06 se lee solo el Resumen el martes.
-- **Se pierde un día entero del fin de semana:** además sale el final del martes, y el punto de control pasa a ser solo el del lunes a la mañana, con el final del 2024-07-23.
-- **No se toca nunca:** memoria (guías 03 y 04) ni un final completo con reloj antes del lunes a las 19:00.
+- **Hoy no llegás a la guía 04:** pasa entera al lunes a la mañana y la guía 02 baja a 2 h (dirección física, rotaciones y traza).
+- **El lunes no llegás al final con reloj antes de las 15:30:** hacé igual un final, aunque sea más tarde. Sin un final hecho no hay forma de decidir; en ese caso la guía 05 pasa a la noche.
+- **No se toca nunca:** las guías 03 y 04 ni el final con reloj del lunes.
 
 ## Qué cambió respecto del plan anterior
 
-- **Arranca el viernes 18 a la noche, no el jueves 17** — no se estudió el jueves (se perdieron 4 h) y hoy entran 3 h en vez de 4.
-- **El lunes pasa de 4 a 8 h y el martes de 3 a 5 h** — no trabajás esos dos días. Total: 32 h contra las 31 de antes.
-- **CPU y assembler se hace en un solo bloque el sábado**, en vez de partido entre viernes y sábado.
-- **El segundo final con reloj pasa al lunes a la mañana** — así la decisión de presentarte o darte de baja se toma al mediodía, con dos finales hechos, y no contra el límite de las 19:00.
-- **El lunes a la tarde tiene un bloque de refuerzo nuevo** (2½ h), que antes no entraba.
-- **Guía 07 nueva el lunes a la tarde (1½ h, sale del refuerzo)** — aparecieron el segundo parcial y el recuperatorio de 2026 de una comisión, con unas 9 preguntas de paralelismo y entrada/salida que los finales viejos casi no tomaban, y un alumno contó que el final de diciembre se pareció a ese parcial.
-- **Los entregables citan las secciones y los "Tu turno" de cada guía**, en lugar de la lista de preguntas por fecha: las guías ya traen esas preguntas ordenadas por prioridad.
+- **Triaje** — al domingo a las 17:00 estaba hecha solo la guía 01; quedan unas 18 h contra 24 que faltaban.
+- **Guía 02 de 5 h a 3 h, guía 05 de 1½ h a 1 h, guía 06 casi afuera** — son los recortes que menos preguntas cuestan por hora.
+- **Memoria pasa adelante de assembler** — más preguntas por hora y recetas más cortas.
+- **Un solo final con reloj antes de la decisión (el lunes a la tarde) y otro el martes** — antes eran dos antes de decidir y un tercero el martes.
+- **Guía 07 pasa al martes y solo la Parte A.**
+- **Calculadora permitida** — las cuentas en hexa se verifican con el modo Base-N.
 
 ---
 
-*Generado el 2026-12-18 con: MATERIA.md (fecha del examen), estrategia.md (prioridades, banco y finales reservados: 2024-07-30 y 2025-07-29 a ciegas, 2024-07-23 para el punto de control), las rutas cortas de las guías 01 a 07, los parciales de 2026 del índice, registro.md (sin sesiones todavía), que-saltear.md (no hay), input del usuario (no arrancó; hoy desde las 19 o 20 h; lunes 21 y martes 22 libres).*
+*Generado el 2026-12-20 con: MATERIA.md (fecha del examen, calculadora permitida), estrategia.md (pesos por bloque, finales reservados: 2024-07-23 para la decisión, 2024-07-30 a ciegas; el 2025-07-29 queda sin usar), las rutas cortas de las guías 01 a 07, registro.md (sin sesiones registradas), que-saltear.md (no hay), input del usuario (domingo 17:00, solo la guía 01 hecha).*
 
 </script>
 

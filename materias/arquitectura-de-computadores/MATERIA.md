@@ -108,4 +108,4 @@ institucional.
 
 | Evaluación | Apuntes | INDICE | Estrategia | Poda | Plan | Registro | Flashcards | Machete | Simulacros |
 |---|---|---|---|---|---|---|---|---|---|
-| Final | ✅ 7 guías desde cero (01 números, 02 CPU y assembler, 03 memoria y caché, 04 segmentación y paginación, 05 interrupciones, 06 lógica y reloj, 07 parciales de 2026 con paralelismo y entrada/salida) | ✅ 24 finales, 318 ítems | ✅ 2026-12-10 | — | ✅ 2026-12-18 (del 18 al 22/12) | ✅ vacío | — | — | — |
+| Final | ✅ 7 guías desde cero (01 números, 02 CPU y assembler, 03 memoria y caché, 04 segmentación y paginación, 05 interrupciones, 06 lógica y reloj, 07 parciales de 2026 con paralelismo y entrada/salida) | ✅ 24 finales, 318 ítems | ✅ 2026-12-10 | — | ✅ 2026-12-20 (triaje: del 20 al 22/12) | ✅ vacío | — | — | — |
