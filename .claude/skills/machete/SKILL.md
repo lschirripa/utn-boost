@@ -71,11 +71,6 @@ internet — es la versión para imprimir/iPad. Confirmar la ruta escrita en `ex
 ## Estructura de `machete.md`
 
 ```markdown
-# MACHETE — <Materia> · <Evaluación>
-
-> Solo fórmulas y recetas, sin explicaciones. Orden: identificar → plantear → integrar.
-> Basado en el patrón real de <N> exámenes (`examenes/INDICE.md`).
-
 ## 0 · Tabla de decisión: ¿qué me están pidiendo?
 
 | El enunciado dice… | Herramienta |
@@ -121,8 +116,10 @@ La **tabla de decisión** inicial es obligatoria: es el índice mental del exame
 - **Denso pero entendible:** recetas explicadas en palabras, sin demostraciones completas
   ni ejercicios resueltos — para eso están apuntes y flashcards. Las secciones finales de
   resultados verificados y de errores son **opcionales**: van todas juntas al final (nunca
-  mezcladas en las recetas) y se sacan si el usuario no las quiere. Título y subtítulo
-  también son prescindibles: el documento puede arrancar en la tabla de decisión. Si una
+  mezcladas en las recetas) y se sacan si el usuario no las quiere. **Nunca lleva título
+  ni subtítulo** (ni `# MACHETE — …` ni el blockquote de presentación): el documento arranca
+  directo en la tabla de decisión, o a lo sumo en una línea de notación o formato del examen
+  (regla de Lucho, 2026-12-21). Si una
   demostración es checklist del examen, va solo el esqueleto (pasos clave en una línea).
 - **No inventar:** cada fórmula sale de `apuntes/md/` (o del INDICE para resultados de
   reciclados). Ante duda, se omite — un machete con una fórmula errada es peor que
