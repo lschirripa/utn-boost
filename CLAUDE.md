@@ -153,6 +153,9 @@ el usuario no la da:
   (simulacro para rendir sin las correcciones a la vista).
   En el PDF (A4) las fórmulas, tablas y figuras que no entran en el ancho se achican solas
   (zoom medido con las fuentes de KaTeX ya cargadas), así que nunca salen cortadas.
+- `md_to_reloj.py <machete-reloj.md> --out-dir <eval>/exports/reloj` — cada `## ` de un .md de texto
+  plano pasa a ser un PNG del tamaño del Apple Watch (fondo negro, letra que se ajusta sola), para
+  un álbum de Fotos sincronizado con el reloj. `--ancho/--alto` para otros modelos.
 - `transcribe_local.py <video.mp4>` — transcribe un video/audio LOCAL (SharePoint, Zoom, mp4 descargado) con Whisper en la Mac (`mlx-whisper`, large-v3-turbo; ~30× tiempo real) y emite el mismo JSON que `dump_transcript.py`, con marcadores `[mm:ss|Ns]` sin links. `--out <ruta.json> --title … --prompt "vocabulario de la materia"`. Los mp4 no se versionan (`.gitignore`).
 - `ajuste_mc.py <datos.csv>` — ajuste por mínimos cuadrados con desarrollo paso a paso
   (cambio de variables, tabla de sumatorias, sistema de ecuaciones normales, solución,
