@@ -8,7 +8,7 @@
 
 | Tema | Practicado | Último resultado | Tendencia |
 |---|---|---|---|
-| _(sin entradas todavía)_ | | | |
+| Final real (16 preguntas, todos los bloques) | 1 | ✅ aprobado con 6 (2026-12-22) | — |
 
 **Errores recurrentes detectados:** _(ninguno registrado aún)_
 
@@ -28,3 +28,11 @@
 - **Tiempo:** 25 min
 - **Nota:** libre.
 -->
+
+## 2026-12-22 — Final real: aprobado con 6
+
+- **Material:** final del 2026-12-22, 19:00 (1er intento).
+- **Temas:** todos los bloques.
+- **Resultado:** ✅ aprobado con **6**. Según las grillas indexadas, un 6 corresponde a entre 9 y 11 respuestas correctas de 16; la cantidad exacta no quedó anotada.
+- **Preparación real:** del 2026-12-19 al 2026-12-22. Guías 01, 03 y 04 completas, la 02 casi entera, machete, y el final del 2024-07-23 más la hoja con los del 2024-07-30 y 2025-07-29 el mismo día. Las guías 05, 06 y 07 quedaron sin hacer o solo leídas por el machete.
+- **Nota:** el enunciado del final todavía no está indexado; si aparece, va por `/indexar-examenes`.

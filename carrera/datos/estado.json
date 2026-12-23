@@ -5,8 +5,8 @@
     "average": 7.89,
     "overallProgress": "48%",
     "counts": {
-      "aprobadas": 23,
-      "regularizadas": 5,
+      "aprobadas": 24,
+      "regularizadas": 4,
       "cursando": 1,
       "bloqueadas": 12,
       "total": 41
@@ -49,9 +49,10 @@
       "code": "AdC",
       "name": "Arquitectura de Computadoras",
       "level": 1,
-      "status": "regularizada",
-      "grade": null,
-      "year": 2020
+      "status": "aprobada",
+      "grade": 6,
+      "year": 2026,
+      "slug": "arquitectura-de-computadores"
     },
     {
       "code": "AGA",

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final del 2024-07-23 — repaso con respuestas</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { color-scheme: light; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65; max-width: 820px; margin: 2.5rem auto; padding: 0 1.25rem;
+  color: #1a1a1a; background: #fff;
+}
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+h1 { border-bottom: 2px solid currentColor; padding-bottom: .3rem; }
+h2 { border-bottom: 1px solid #ddd; padding-bottom: .25rem; }
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid #ddd; color: #555; }
+code { background: #f3f4f6; padding: .12em .35em; border-radius: 4px; font-size: .9em; }
+details {
+  border: 1px solid #e1e4e8; border-radius: 8px; padding: 0 1rem; margin: .8rem 0;
+  background: #fafbfc;
+}
+details[open] { padding-bottom: .6rem; }
+summary {
+  cursor: pointer; font-weight: 600; padding: .7rem 1rem; margin: 0 -1rem;
+  background: #f1f3f5; border-radius: 8px; user-select: none;
+}
+details details { margin-left: .2rem; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
+.katex-error { color: #d1242f; }
+table { border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid #c9ccd1; padding: .35rem .65rem; text-align: left; vertical-align: top; }
+th { background: #f1f3f5; }
+tbody tr:nth-child(even) { background: #f8f9fa; }
+@media print {
+  body { margin: 1.2cm; max-width: none; color: #000; background: #fff; }
+  summary { background: none; margin: 0; padding: .2rem 0; }
+  details { border-color: #ccc; background: #fff; padding: 0; }
+  a { color: #000; }
+  tr, blockquote, .katex-display { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  h1, h2, h3 { page-break-after: avoid; }
+  th, td { border-color: #999; }
+  th { background: #ececec; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tbody tr:nth-child(even) { background: #f5f5f5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div id="content">Renderizando…</div>
+
+<script type="text/markdown" id="md-source">
+# Final del 2024-07-23 — repaso con respuestas
+
+> Fuente: `examenes/INDICE.md` (final real del 2024-07-23). Las respuestas son mías, armadas con las guías 01 a 05; no es una resolución oficial.
+
+**Cómo usarlo:** 60 minutos, con calculadora y sin apuntes. Contestá las 16 en una hoja y recién después abrí las respuestas. Se aprueba con 9 de 16, sin puntaje parcial. En cada respuesta poné unidad y base (`h` o decimal).
+
+---
+
+## Preguntas
+
+**1)** Exprese en potencias de 2 el rango de underflow para IEEE 754 de simple precisión e indique qué valor dentro de ese rango queda excluido.
+
+<details>
+<summary>Respuesta 1 — machete 1.4, guía 01 §5.4</summary>
+
+Underflow: −2⁻¹²⁶ < x < 2⁻¹²⁶. Queda excluido el **0**, que tiene representación propia.
+
+</details>
+
+**2)** Código en modo real. Indique cuántas veces se ejecuta la instrucción DEC y cuál es el valor final de AX.
+
+```
+01C0:0100 MOV BX,000B
+     0103 MOV AX,0000
+     0106 INC AX
+     0107 DEC BX
+     0108 JZ 010C
+     010A JMP 0107
+     010C ADD AX,BX
+```
+
+<details>
+<summary>Respuesta 2 — machete 4.8, guía 02 §8</summary>
+
+El salto vuelve a 0107 (DEC), no a 0106, así que INC se ejecuta una sola vez: AX = 1. BX arranca en 000Bh = 11 y baja de a uno; JZ recién salta cuando BX llega a 0.
+
+**DEC se ejecuta 11 veces.** Al salir, AX = 1 + BX = 1 + 0 → **AX = 0001h**.
+
+</details>
+
+**3 y 4)** Se suman dos variables en formato de 16 bits (negativos en complemento a 2) y las banderas quedan Z=0 S=0 V=1 C=1. a) ¿Se sumaron dos positivos, dos negativos o dos de distinto signo? b) Rango de representación del formato en potencias de 2.
+
+<details>
+<summary>Respuesta 3 y 4 — machete 1.2 y 1.3, guía 01</summary>
+
+a) V=1 solo aparece si los dos operandos tienen el mismo signo y el resultado sale con el otro. El resultado dio positivo (S=0), así que **se sumaron dos negativos**. C=1 lo confirma: dos números con bit de signo 1 siempre dan acarreo.
+
+b) Con n = 16: **de −2¹⁵ a 2¹⁵ − 1**.
+
+</details>
+
+**5)** Se accede a una instrucción con la dirección virtual segmentada `8C66:0000AA44`. a) ¿A qué tabla de descriptores de segmento se accede? b) Si el campo base del descriptor es `80004000`, determine la dirección lineal.
+
+<details>
+<summary>Respuesta 5 — machete 3.2 y 3.3, guía 04 §3 y §4</summary>
+
+a) Selector 8C66h = 1000 1100 0110 0**1**10. El bit 2 (TI) vale 1 → **LDT** (tabla local).
+
+b) Lineal = base + desplazamiento = 80004000h + 0000AA44h = **8000EA44h**.
+
+</details>
+
+**6)** ¿Cuántas pastillas necesito para implementar 8 MB de memoria con pastillas de 512K × 4?
+
+<details>
+<summary>Respuesta 6 — machete 2.1, guía 03 §5</summary>
+
+8 MB = 8M × 8 bits. Por posiciones: 8M / 512K = 16. Por ancho: 8 / 4 = 2. Total: 16 × 2 = **32 pastillas**.
+
+</details>
+
+**7)** Una memoria de 8 MB (se direcciona a byte) tiene un rango de direcciones en hexadecimal de…
+
+<details>
+<summary>Respuesta 7 — machete 2.1, guía 03 §3</summary>
+
+8 MB = 2²³ → 23 bits de dirección. Rango: **000000h a 7FFFFFh**.
+
+</details>
+
+**8)** Reloj de 4 GHz, ciclo de máquina de 8 ciclos de clock: período de un ciclo de máquina en segundos.
+
+<details>
+<summary>Respuesta 8 — machete 6.1</summary>
+
+T = 1 / (4 × 10⁹ Hz) = 0,25 ns. Ciclo de máquina = 8 × 0,25 ns = 2 ns = **2 × 10⁻⁹ s**.
+
+</details>
+
+**9)** Representar −4 en punto flotante IEEE 754.
+
+<details>
+<summary>Respuesta 9 — machete 1.4, guía 01 §5</summary>
+
+−4 = −1,0 × 2². Signo = 1. Exponente = 2 + 127 = 129 = 1000 0001. Mantisa = 23 ceros.
+
+1 10000001 000…0 → **C0800000h**.
+
+</details>
+
+**10)** Caché totalmente asociativa con etiqueta de 15 bits: ¿cuántos bytes deberá tener la línea si la MP es de 1 MB (se direcciona a byte)?
+
+<details>
+<summary>Respuesta 10 — machete 2.2, guía 03 §8</summary>
+
+1 MB = 2²⁰ → dirección de 20 bits. En totalmente asociativa no hay campo línea: 20 − 15 = 5 bits para el byte → 2⁵ = **32 bytes por línea**.
+
+</details>
+
+**11)** Registro de 8 bits con el hexadecimal 2B: se ejecuta ROR una vez y luego ROL 2 veces. Contenido final en hexadecimal.
+
+<details>
+<summary>Respuesta 11 — machete 4.9, guía 02 §9</summary>
+
+2Bh = 0010 1011. ROR: el bit de la derecha (1) pasa a la izquierda → 1001 0101 (95h). ROL: 0010 1011 (2Bh). ROL: 0101 0110.
+
+Atajo: un ROR y un ROL se anulan, queda un solo ROL sobre 2Bh. Resultado: **56h**.
+
+</details>
+
+**12)** Método de sustitución de una línea de caché en una organización de correspondencia directa o asociativa de una vía.
+
+<details>
+<summary>Respuesta 12 — machete 2.4, guía 03 §10</summary>
+
+**No hay política de sustitución.** Cada bloque tiene una única línea posible, fijada por la dirección, así que se reemplaza esa y no hay nada que elegir. (LRU, FIFO o aleatoria son para n vías o totalmente asociativa.)
+
+</details>
+
+**13)** ¿Cómo se denominan los programas que se ejecutan en la CPU cuando se atiende una interrupción externa?
+
+<details>
+<summary>Respuesta 13 — machete 5.1, guía 05</summary>
+
+**Subrutina (o rutina) de atención de interrupción**; también rutina de servicio de interrupción. Termina con IRET.
+
+</details>
+
+**14)** Modo de direccionamiento en el que el operando está directamente definido en el campo de referencia a dato de la instrucción.
+
+<details>
+<summary>Respuesta 14 — machete 4.6, guía 02 §6</summary>
+
+**Inmediato.** El dato viaja dentro de la propia instrucción (ej.: `MOV AX,0005`).
+
+</details>
+
+**15)** Para establecer la condición de desigualdad entre dos operandos, ¿qué operación entre los operandos se realiza?
+
+<details>
+<summary>Respuesta 15 — machete 4.7, guía 02 §7</summary>
+
+Una **resta** (es lo que hace `CMP`: resta sin guardar el resultado). Si Z = 0, son distintos.
+
+</details>
+
+**16)** ¿Qué bandera se utiliza para habilitar las interrupciones internas?
+
+<details>
+<summary>Respuesta 16 — guía 05 §2 (es una trampa)</summary>
+
+**Ninguna.** Las internas (excepciones) no se pueden enmascarar. IF solo habilita las externas enmascarables (INTR).
+
+</details>
+
+---
+
+## Cómo corregirte
+
+| Aciertos | Qué hacer |
+|---|---|
+| 9 o más | Rehacé tapadas solo las que fallaste y leé esas secciones del machete |
+| 7 u 8 | Lo mismo, y sumá los bloques 2 (memoria) y 4 (assembler) del machete enteros |
+| 6 o menos | Dejá de hacer ejercicios nuevos: machete completo, sección 0 primero |
+
+---
+
+*Generado el 2026-12-22 con: `examenes/INDICE.md` (enunciados del 2024-07-23), guías 01 a 05 y `repaso/machete.md`.*
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it-texmath@1.0.0/texmath.js"></script>
+<script>
+  const source = document.getElementById("md-source").textContent;
+  const md = window.markdownit({ html: true, linkify: true })
+    .use(window.texmath, {
+      engine: window.katex,
+      delimiters: "dollars",
+      katexOptions: { throwOnError: false },
+    });
+  document.getElementById("content").innerHTML = md.render(source);
+
+</script>
+</body>
+</html>

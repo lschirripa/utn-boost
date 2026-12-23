@@ -1,7 +1,7 @@
 # Arquitectura de Computadores (ADC)
 
 - **Slug:** `arquitectura-de-computadores`
-- **Estado:** final-pendiente
+- **Estado:** aprobada (final aprobado con **6** el 2026-12-22, 1er intento)
 - **Año/cuatrimestre:** regularizada en 2020 · final el 2026-12-22 (ver `final/viabilidad.md`)
 - **Carrera/facultad:** Ingeniería en Sistemas de Información · UTN FRBA (nivel 1, anual; en `carrera/` es `AdC`)
 
@@ -9,10 +9,10 @@
 
 | Evaluación | Carpeta | Fecha | Estado |
 |---|---|---|---|
-| **Final** | `final/` | **2026-12-22**, 19:00 _(si el punto de control del 20/12 da mal, pasa al turno de febrero-marzo de 2027)_ | **próximo** |
+| Final | `final/` | 2026-12-22, 19:00 | **aprobado con 6** |
 
-Intentos de final usados: 0 de 4. La regularidad no vence. ADC aprobada es correlativa para
-cursar Comunicación de Datos (planificada para el 1C de 2027).
+Materia cerrada: final aprobado en el primer intento. ADC aprobada era correlativa para
+cursar Comunicación de Datos (planificada para el 1C de 2027). El material de `final/` queda de archivo.
 
 ## Estructura del examen
 
@@ -108,4 +108,4 @@ institucional.
 
 | Evaluación | Apuntes | INDICE | Estrategia | Poda | Plan | Registro | Flashcards | Machete | Simulacros |
 |---|---|---|---|---|---|---|---|---|---|
-| Final | ✅ 7 guías desde cero (01 números, 02 CPU y assembler, 03 memoria y caché, 04 segmentación y paginación, 05 interrupciones, 06 lógica y reloj, 07 parciales de 2026 con paralelismo y entrada/salida) | ✅ 24 finales, 318 ítems | ✅ 2026-12-10 | — | ✅ 2026-12-20 (triaje: del 20 al 22/12) | ✅ vacío | — | ✅ 2026-12-21 | — |
+| Final | ✅ 7 guías desde cero (01 números, 02 CPU y assembler, 03 memoria y caché, 04 segmentación y paginación, 05 interrupciones, 06 lógica y reloj, 07 parciales de 2026 con paralelismo y entrada/salida) | ✅ 24 finales, 318 ítems | ✅ 2026-12-10 | — | ✅ 2026-12-20 (triaje: del 20 al 22/12) | ✅ 2026-12-22 (resultado del final) | — | ✅ 2026-12-21 | ✅ 2 hojas de repaso con finales reales (2026-12-22) |

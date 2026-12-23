@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Más ejercicios — finales del 2024-07-30 y del 2025-07-29</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { color-scheme: light; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65; max-width: 820px; margin: 2.5rem auto; padding: 0 1.25rem;
+  color: #1a1a1a; background: #fff;
+}
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+h1 { border-bottom: 2px solid currentColor; padding-bottom: .3rem; }
+h2 { border-bottom: 1px solid #ddd; padding-bottom: .25rem; }
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid #ddd; color: #555; }
+code { background: #f3f4f6; padding: .12em .35em; border-radius: 4px; font-size: .9em; }
+details {
+  border: 1px solid #e1e4e8; border-radius: 8px; padding: 0 1rem; margin: .8rem 0;
+  background: #fafbfc;
+}
+details[open] { padding-bottom: .6rem; }
+summary {
+  cursor: pointer; font-weight: 600; padding: .7rem 1rem; margin: 0 -1rem;
+  background: #f1f3f5; border-radius: 8px; user-select: none;
+}
+details details { margin-left: .2rem; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
+.katex-error { color: #d1242f; }
+table { border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid #c9ccd1; padding: .35rem .65rem; text-align: left; vertical-align: top; }
+th { background: #f1f3f5; }
+tbody tr:nth-child(even) { background: #f8f9fa; }
+@media print {
+  body { margin: 1.2cm; max-width: none; color: #000; background: #fff; }
+  summary { background: none; margin: 0; padding: .2rem 0; }
+  details { border-color: #ccc; background: #fff; padding: 0; }
+  a { color: #000; }
+  tr, blockquote, .katex-display { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  h1, h2, h3 { page-break-after: avoid; }
+  th, td { border-color: #999; }
+  th { background: #ececec; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tbody tr:nth-child(even) { background: #f5f5f5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div id="content">Renderizando…</div>
+
+<script type="text/markdown" id="md-source">
+# Más ejercicios — finales del 2024-07-30 y del 2025-07-29
+
+> Fuente: `examenes/INDICE.md` (dos finales reales). Las respuestas son mías, armadas con las guías; no es una resolución oficial. Donde había respuesta de un alumno corregida por el docente, lo aclaro.
+
+**Cómo usarlo:** tapá la respuesta, contestá y recién después abrila. Poné siempre unidad y base (`h` o decimal), y justificá los V o F.
+
+---
+
+## Final A — 2024-07-30 (16 preguntas)
+
+**A1)** Luego de una operación A − B con variables ENTERAS NO SIGNADAS los flags dieron V=1 C=1 Z=0 S=0. ¿A > B? Justificar.
+
+<details>
+<summary>Respuesta A1</summary>
+
+**No, A < B.** En enteros sin signo se mira C: en una resta, C=1 significa que hubo "pedido" (borrow), o sea que B era más grande. Z=0 dice que no son iguales. V y S no se miran en no signados.
+
+</details>
+
+**A2)** Cantidad de bits de una variable real en doble precisión: nombre de cada campo, bits de cada uno y total.
+
+<details>
+<summary>Respuesta A2</summary>
+
+Signo: 1 bit. Exponente: 11 bits (exceso 1023). Mantisa: 52 bits. **Total: 64 bits.**
+
+</details>
+
+**A3)** Memoria de 256 K × 16 bits: bits necesarios para direccionarla y capacidad total en KBytes.
+
+<details>
+<summary>Respuesta A3</summary>
+
+256 K = 2⁸ × 2¹⁰ = 2¹⁸ → **18 bits de dirección**. Capacidad: 256 K × 16 bits = 256 K × 2 bytes = **512 KB**.
+
+</details>
+
+**A4)** ¿Qué identifica una etiqueta en una memoria caché totalmente asociativa?
+
+<details>
+<summary>Respuesta A4</summary>
+
+Identifica **qué bloque de la memoria principal** está guardado en esa línea. Como en totalmente asociativa no hay campo línea, la etiqueta es toda la dirección menos los bits de byte (posición dentro del bloque).
+
+</details>
+
+**A5)** Si la unidad de segmentación y la de paginación están encendidas, la dirección lineal coincide con la física. ¿V o F? Justifique.
+
+<details>
+<summary>Respuesta A5</summary>
+
+**Falso.** Con la paginación encendida, la dirección lineal que sale de la segmentación entra a la unidad de paginación, que la traduce a la física (directorio → tabla de páginas → frame). Lineal = física solo con la paginación apagada.
+
+</details>
+
+**A6)** Variable A de 8 bits, entera signada (complemento a dos), A = 11101001: cómo queda representada como real en simple precisión, en hexadecimal.
+
+<details>
+<summary>Respuesta A6</summary>
+
+**Paso 1:** empieza con 1, es negativo. Complemento a 2: 00010111 = 23. Entonces A = −23.
+
+**Paso 2:** 23 = 10111 = 1,0111 × 2⁴.
+
+**Paso 3:** signo 1; exponente 4 + 127 = 131 = 1000 0011; mantisa 0111 seguido de ceros.
+
+1 10000011 01110000… = 1100 0001 1011 1000 0000… → **C1B80000h**.
+
+</details>
+
+**A7)** Se muestra la línea 5 (de 32 líneas) de una caché de correspondencia directa: Dato7 … Dato0 = AA C6 34 CD 3F F7 2B 55. La etiqueta de 8 bits de la línea 5 es A9. a) Dirección física de la RAM si hay acierto y el dato leído es F7. b) Tamaño de la memoria principal.
+
+<details>
+<summary>Respuesta A7</summary>
+
+Campos: etiqueta 8 bits · línea 5 bits (32 líneas) · byte 3 bits (8 datos por línea).
+
+F7 está en Dato2 (contando desde Dato0 = 55, Dato1 = 2B, Dato2 = F7) → byte = 010.
+
+a) Etiqueta A9 = 1010 1001 · línea 5 = 00101 · byte 010 → 1010 1001 0010 1010 = **A92Ah**.
+
+b) 8 + 5 + 3 = 16 bits → 2¹⁶ = **64 KB**.
+
+</details>
+
+**A8)** ¿A qué apunta un registro de segmento cuando el procesador trabaja en modo protegido?
+
+<details>
+<summary>Respuesta A8</summary>
+
+Contiene un **selector**, que apunta a un **descriptor de segmento** dentro de una tabla de descriptores (GDT o LDT). No es la base del segmento como en modo real.
+
+</details>
+
+**A9)** Dirección lineal A1289CFE que entra a la unidad de paginación (activa): a) a qué tablas accede con 2 niveles de acceso; b) qué parte de la dirección lineal coincide con la física con páginas de 16 KB.
+
+<details>
+<summary>Respuesta A9</summary>
+
+a) Al **directorio de páginas** y a la **tabla de páginas**.
+
+b) Coincide el **desplazamiento** dentro de la página. 16 KB = 2¹⁴ → los **14 bits menos significativos**. De 9CFE = 1001 1100 1111 1110 se toman los 14 de abajo: 01 1100 1111 1110 = **1CFEh**.
+
+(Con páginas de 4 KB serían 12 bits: CFEh.)
+
+</details>
+
+**A10)** Se accede a una instrucción con la dirección virtual segmentada 8C62:0000CAB5. a) ¿A qué tabla de descriptores se accede? b) Si el campo base del descriptor es 40004000, determine la dirección lineal.
+
+<details>
+<summary>Respuesta A10</summary>
+
+a) 8C62h termina en 0010: el bit 2 (TI) vale 0 → **GDT** (tabla global).
+
+b) 40004000h + 0000CAB5h = **40010AB5h**. Ojo con el acarreo: 4000h + CAB5h = 10AB5h, pasa de los 16 bits.
+
+</details>
+
+**A11)** ¿Cuál es la utilidad de los registros FS y GS?
+
+<details>
+<summary>Respuesta A11</summary>
+
+Son registros de segmento de 16 bits para **segmentos de datos extra** (como ES). Permiten tener más segmentos de datos activos sin recargar DS. Solo se usan si la instrucción los nombra.
+
+</details>
+
+**A12)** ¿Cómo se denomina el flag que indica si una interrupción puede o no ser atendida? ¿Qué valor toma para habilitar la atención?
+
+<details>
+<summary>Respuesta A12</summary>
+
+**IF** (flag de interrupción). Vale **1** para habilitar las interrupciones externas enmascarables (INTR).
+
+</details>
+
+**A13)** ¿Qué sucede con la estructura pipeline si, ante una instrucción de salto, se cumple el mismo?
+
+<details>
+<summary>Respuesta A13</summary>
+
+Las instrucciones que ya habían entrado al cauce detrás del salto (las que seguían en secuencia) **no sirven: se descartan y el pipeline se vacía**, y se vuelve a cargar desde la dirección de destino. Se pierden ciclos (ruptura de la secuencia).
+
+</details>
+
+**A14)** Registros CS=A500 DS=C800 SS=073F IP=0200 SP=FA00; la siguiente instrucción es ADD AX,[1000]. Indicar las direcciones físicas donde se encuentra la instrucción y donde está el dato.
+
+<details>
+<summary>Respuesta A14</summary>
+
+Instrucción: CS × 10h + IP = A5000h + 0200h = **A5200h**.
+
+Dato: DS × 10h + 1000h = C8000h + 1000h = **C9000h**.
+
+</details>
+
+**A15)** Modo de direccionamiento de la instrucción del punto anterior.
+
+<details>
+<summary>Respuesta A15</summary>
+
+**Directo**: entre corchetes viene la dirección (desplazamiento) del dato, no el dato.
+
+</details>
+
+**A16)** Si decimos que una interrupción puede detectarse y corregirse, ¿a cuál interrupción nos referimos?
+
+<details>
+<summary>Respuesta A16</summary>
+
+A una **falta** (fault): excepción que se detecta antes de ejecutar la instrucción, se corrige y la instrucción se reintenta. Ejemplo: fallo de página.
+
+</details>
+
+---
+
+## Final B — 2025-07-29 (15 preguntas)
+
+**B1)** ¿Qué tipo y dimensión es un circuito combinacional que permite encauzar la información de una única línea de entrada en una de 1000 líneas posibles de salida?
+
+<details>
+<summary>Respuesta B1</summary>
+
+Un **demultiplexor de 1 a 1000** (necesita 10 líneas de selección, porque 2¹⁰ = 1024 ≥ 1000).
+
+</details>
+
+**B2)** V o F, justificando: con n = 8 bits en complemento a 1, el −0 y el +0 tienen la misma representación.
+
+<details>
+<summary>Respuesta B2</summary>
+
+**Falso.** +0 = 00000000 y −0 = 11111111. (Corregido así por el docente.)
+
+</details>
+
+**B3)** Primer valor en el que una variable tipo Word entera signada (C2) arroja overflow por el lado negativo: a) −2¹⁶+1, b) −2¹⁵+1, c) −2¹⁶, d) −2¹⁵, e) ninguna.
+
+<details>
+<summary>Respuesta B3</summary>
+
+**e) ninguna.** El rango del Word es de −2¹⁵ a 2¹⁵−1, así que −2¹⁵ todavía es representable; el primero que da overflow es −2¹⁵ − 1. (Al que marcó d se la corrigieron mal.)
+
+</details>
+
+**B4)** En una comparación de A y B enteras sin signo los flags indican Z=0 V=1 S=1 C=0: a) qué operación aritmética realiza la ALU; b) cómo es A respecto de B, justificar.
+
+<details>
+<summary>Respuesta B4</summary>
+
+a) Una **resta** (A − B).
+
+b) Sin signo se mira C: C=0 → no hubo pedido → A ≥ B; y Z=0 → no son iguales. Entonces **A > B**.
+
+</details>
+
+**B5)** ¿Qué función cumple el módulo PIC o APIC?
+
+<details>
+<summary>Respuesta B5</summary>
+
+Es el **controlador de interrupciones**: recibe los pedidos de los periféricos, los ordena por prioridad, le pide la interrupción a la CPU (INTR) y le entrega el número de vector.
+
+</details>
+
+**B6)** MOV AX,[3000] con AX=0110 BX=3000 CX=00AA IP=0500 SP=FF00 CS=C050 DS=D200 SS=A000: dirección segmentada y física donde se encuentra el operando.
+
+<details>
+<summary>Respuesta B6</summary>
+
+Segmentada: **D200:3000**. Física: D2000h + 3000h = **D5000h**.
+
+</details>
+
+**B7)** Una interrupción NMI, ¿consulta el IF? Justifique.
+
+<details>
+<summary>Respuesta B7</summary>
+
+**No.** NMI es no enmascarable: se atiende siempre, valga lo que valga IF. IF solo afecta a INTR.
+
+</details>
+
+**B8)** Si CL = AF, al ejecutarse SAR CL,1 ¿cómo queda CL?
+
+<details>
+<summary>Respuesta B8</summary>
+
+AF = 1010 1111. SAR corre a la derecha y **repite el bit de signo** por la izquierda: 1101 0111 = **D7h**.
+
+</details>
+
+**B9)** Si una dirección segmentada tiene un campo desplazamiento de 64 bits, ¿a cuántos bytes en el segmento podría direccionar?
+
+<details>
+<summary>Respuesta B9</summary>
+
+**2⁶⁴ bytes.**
+
+</details>
+
+**B10)** Una dirección de memoria es 3FC0h; si se le resta un offset de 1101011 en binario, ¿cuál es la nueva dirección en hexadecimal?
+
+<details>
+<summary>Respuesta B10</summary>
+
+1101011 = 0110 1011 = 6Bh. 3FC0h − 6Bh = **3F55h**.
+
+</details>
+
+**B11)** Un multiplexor de 16 entradas: cuántas entradas de selección necesita y cuántas salidas posee.
+
+<details>
+<summary>Respuesta B11</summary>
+
+**4 de selección** (2⁴ = 16) y **1 salida**.
+
+</details>
+
+**B12)** Qué mecanismo optimiza o reduce la sobrecarga de la paginación: a) TLB, b) aumentar el tamaño de página, c) desactivar la memoria virtual, d) usar solo segmentación, e) ninguna.
+
+<details>
+<summary>Respuesta B12</summary>
+
+**a) TLB**: guarda las traducciones recientes y evita los dos accesos a memoria (directorio y tabla).
+
+</details>
+
+**B13)** Caché de correspondencia directa con la vía dividida en 8 líneas de 8 bytes y memoria principal de 16 KB: formato (campos y bits por campo) de la dirección.
+
+<details>
+<summary>Respuesta B13</summary>
+
+16 KB = 2¹⁴ → 14 bits. Byte: 3 bits (8 bytes). Línea: 3 bits (8 líneas). Etiqueta: 14 − 3 − 3 = 8 bits.
+
+**Etiqueta 8 · línea 3 · byte 3.**
+
+</details>
+
+**B14)** Para el ejercicio anterior, capacidad de la memoria caché. ¿Es igual a la capacidad de una vía? Justifique.
+
+<details>
+<summary>Respuesta B14</summary>
+
+8 líneas × 8 bytes = **64 bytes**. **Sí**, es igual: correspondencia directa es asociativa de **una** vía, así que la caché entera es esa única vía.
+
+</details>
+
+**B15)** En paginación, para qué sirve el directorio de páginas: a) almacenar datos de usuario, b) contener referencias a tablas de páginas, c) gestionar la memoria caché, d) traducir direcciones IP, e) ninguna.
+
+<details>
+<summary>Respuesta B15</summary>
+
+**b)** Cada entrada del directorio apunta a una tabla de páginas.
+
+</details>
+
+---
+
+*Generado el 2026-12-22 con: `examenes/INDICE.md` (finales del 2024-07-30 y del 2025-07-29; del segundo se omitió la pregunta de flip-flop JK, que tiene la corrección en disputa) y guías 01 a 05.*
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it-texmath@1.0.0/texmath.js"></script>
+<script>
+  const source = document.getElementById("md-source").textContent;
+  const md = window.markdownit({ html: true, linkify: true })
+    .use(window.texmath, {
+      engine: window.katex,
+      delimiters: "dollars",
+      katexOptions: { throwOnError: false },
+    });
+  document.getElementById("content").innerHTML = md.render(source);
+
+</script>
+</body>
+</html>
