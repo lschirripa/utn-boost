@@ -26,6 +26,7 @@ from . import correr
 from .grafo import validar as validar_datos
 from .modelo import ErrorDeDatos, cargar
 from .salidas import Resultado, a_ics, a_json, a_markdown
+from .comparador import ARCHIVO as ARCHIVO_ESCENARIOS, a_escenarios_html
 from .tablero import a_tablero_html
 from .visual import a_html
 
@@ -189,6 +190,16 @@ def cmd_tablero(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_escenarios(args: argparse.Namespace) -> int:
+    ruta_datos = Path(args.datos)
+    SALIDA_EXPORTS.mkdir(parents=True, exist_ok=True)
+    ruta = SALIDA_EXPORTS / "comparador-escenarios.html"
+    ruta.write_text(a_escenarios_html(ruta_datos), encoding="utf-8")
+    print(f"✓ {ruta.relative_to(RAIZ)}")
+    print(f"Escenarios definidos en {ruta_datos / ARCHIVO_ESCENARIOS}.")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     comunes = argparse.ArgumentParser(add_help=False)
     comunes.add_argument("--datos", default=str(DATOS_DEFAULT), help="Carpeta con los JSON de entrada.")
@@ -208,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("proyeccion", parents=[comunes], help="Cursada futura y graduación (texto).").set_defaults(fn=cmd_proyeccion)
     sub.add_parser("objetivos", parents=[comunes], help="Validar los targets declarados.").set_defaults(fn=cmd_objetivos)
     sub.add_parser("json", parents=[comunes], help="JSON completo a stdout.").set_defaults(fn=cmd_json)
+    sub.add_parser("escenarios", parents=[comunes], help="Comparador visual de escenarios (exports/comparador-escenarios.html).").set_defaults(fn=cmd_escenarios)
     sub.add_parser("tablero", parents=[comunes], help="Regenerar solo el tablero arrastrable (exports/tablero.html).").set_defaults(fn=cmd_tablero)
 
     args = parser.parse_args(argv)

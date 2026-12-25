@@ -21,6 +21,7 @@ O directo por CLI (mismo motor):
 ```bash
 venv/bin/python -m tools.planificador.cli plan
 venv/bin/python -m tools.planificador.cli tablero     # regenerar solo el tablero arrastrable
+venv/bin/python -m tools.planificador.cli escenarios  # comparador visual de escenarios (¿y si…?)
 venv/bin/python -m tools.planificador.cli ranking -v
 venv/bin/python -m tools.planificador.cli proyeccion --max 4
 venv/bin/python -m tools.planificador.cli objetivos
@@ -42,9 +43,11 @@ carrera/
     calendario.json     ← fechas del cuatrimestre en curso (se recarga cada cuatri)
     objetivos.json      ← tus targets ("AM2 en sep", "recibirme en 2028")
     plan-manual.json    ← lo que FIJASTE en el tablero (lo exporta tablero.html)
+    escenarios.json     ← los "¿y si…?" del comparador: cada uno pisa estado/pins/tope sobre los datos actuales
     config.json         ← parámetros de reglas, con defaults documentados
   exports/              ← regenerables, no editar a mano
     tablero.html        ← EL TABLERO arrastrable: editor visual del plan
+    comparador-escenarios.html ← fecha de graduación de cada escenario en una línea de tiempo + su plan comparado con el fijado
     plan-carrera.json   ← salida estructurada completa (para otras apps)
     plan-carrera.html   ← vista visual: Gantt + proyección + mapa de correlativas
     plan-carrera.ics    ← calendario (finales, arranques de preparación, parciales)
