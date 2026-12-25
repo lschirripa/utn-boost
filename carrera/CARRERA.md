@@ -47,7 +47,7 @@ carrera/
     config.json         ← parámetros de reglas, con defaults documentados
   exports/              ← regenerables, no editar a mano
     tablero.html        ← EL TABLERO arrastrable: editor visual del plan
-    comparador-escenarios.html ← fecha de graduación de cada escenario en una línea de tiempo + su plan comparado con el fijado
+    comparador-escenarios.html ← escenarios en una sola vista (lista + tablero por cuatrimestre) y, abajo, hasta qué mesa llega cada final y qué cursada no se puede correr
     plan-carrera.json   ← salida estructurada completa (para otras apps)
     plan-carrera.html   ← vista visual: Gantt + proyección + mapa de correlativas
     plan-carrera.ics    ← calendario (finales, arranques de preparación, parciales)
@@ -205,7 +205,8 @@ candidatas o fijes en el tablero (configurable con `finales.usar_mesas_especiale
   "finales":   { "AM2": "sep-2026" },     // materia → mesa fijada (id-año)
   "promociones": ["GG"],                  // se asume que promocionan (sin final)
   "intentosFinal": { "SySL": 2 },         // finales desaprobados (pisa estado.json)
-  "maxMateriasPorCuatrimestre": 4         // opcional: tope elegido en el tablero
+  "maxMateriasPorCuatrimestre": 4,        // opcional: tope elegido en el tablero
+  "topesPorCuatrimestre": {"1C-2028": 6} // opcional: tope propio de un cuatrimestre (botones − / + de cada columna del tablero)
 }
 ```
 

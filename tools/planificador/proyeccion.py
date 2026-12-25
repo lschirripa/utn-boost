@@ -216,6 +216,9 @@ def proyectar(
     manual = datos.plan_manual if usar_pins else datos.plan_manual.__class__()
     tope = max_materias or manual.max_materias or config.max_materias_por_cuatrimestre
     limite = int(config.horizonte["max_cuatrimestres"])
+    tope_general = tope
+    # Un tope pedido a mano (--max, escenarios 3/4/5) manda sobre los topes por cuatrimestre.
+    topes_propios = {} if max_materias else dict(manual.topes)
 
     # Arrancamos en el cuatrimestre que se está cursando o, si estamos en el
     # hueco (diciembre-febrero, julio), en el que acaba de cerrar: sus mesas de
@@ -282,6 +285,7 @@ def proyectar(
 
     actual = cuatri
     for _ in range(limite):
+        tope = topes_propios.get(actual.clave, tope_general)
         inicio = inicio_cuatrimestre(actual, config)
         fin = fin_cuatrimestre(actual, config)
         siguiente_inicio = inicio_cuatrimestre(actual.siguiente(), config)

@@ -139,7 +139,8 @@
     },
     "promociones": [],
     "intentosFinal": {},
-    "maxMateriasPorCuatrimestre": 4
+    "maxMateriasPorCuatrimestre": 4,
+    "topesPorCuatrimestre": {}
   },
   "electivas": {
     "aprobadas": [

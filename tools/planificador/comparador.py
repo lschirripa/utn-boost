@@ -23,12 +23,14 @@ from __future__ import annotations
 import copy
 import json
 import tempfile
+from datetime import date
 from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Any
 
 from .modelo import ARCHIVO_PLAN_MANUAL, ErrorDeDatos, cargar
 from .proyeccion import proyectar
+from .reglas import ventanas_efectivas
 
 ARCHIVO = "escenarios.json"
 PLANTILLA = Path(__file__).parent / "plantilla_comparador.html"
@@ -105,12 +107,8 @@ def aplicar_cambios(estado: dict, manual: dict, escenario: dict) -> tuple[dict, 
     return estado, manual
 
 
-def correr_escenario(directorio: Path | str, escenario: dict) -> dict:
-    """Corre la proyección de UN escenario y devuelve su resumen serializable."""
-    base = Path(directorio)
-    estado, manual = aplicar_cambios(
-        _leer(base / "estado.json", {}), _leer(base / ARCHIVO_PLAN_MANUAL, {}), escenario
-    )
+def _proyectar(base: Path, estado: dict, manual: dict):
+    """Corre la proyección sobre una copia temporal de los datos con estado/pins pisados."""
     with tempfile.TemporaryDirectory() as tmp:
         destino = Path(tmp)
         for nombre in _ENTRADAS:
@@ -119,7 +117,16 @@ def correr_escenario(directorio: Path | str, escenario: dict) -> dict:
         (destino / "estado.json").write_text(json.dumps(estado, ensure_ascii=False), encoding="utf-8")
         (destino / ARCHIVO_PLAN_MANUAL).write_text(json.dumps(manual, ensure_ascii=False), encoding="utf-8")
         datos = cargar(destino)
-    proy = proyectar(datos)
+    return datos, proyectar(datos)
+
+
+def correr_escenario(directorio: Path | str, escenario: dict) -> dict:
+    """Corre la proyección de UN escenario y devuelve su resumen serializable."""
+    base = Path(directorio)
+    estado, manual = aplicar_cambios(
+        _leer(base / "estado.json", {}), _leer(base / ARCHIVO_PLAN_MANUAL, {}), escenario
+    )
+    datos, proy = _proyectar(base, estado, manual)
 
     periodos = []
     for p in proy.periodos:
@@ -132,6 +139,7 @@ def correr_escenario(directorio: Path | str, escenario: dict) -> dict:
                 "recursa": list(p.recursa),
                 "promociona": list(p.promociona),
                 "sinCupo": [c for c in p.cursa if datos.materia(c).actividad],
+                "cupo": p.cupo,
                 "finales": [
                     {"codigo": f.codigo, "fecha": f.fecha.isoformat(), "estimada": f.ventana_estimada}
                     for f in sorted(p.finales, key=lambda f: f.fecha)
@@ -153,6 +161,105 @@ def correr_escenario(directorio: Path | str, escenario: dict) -> dict:
     }
 
 
+def fechas_limite(directorio: Path | str, mesas_a_probar: int = 9) -> dict:
+    """Qué hay que aprobar/cursar sí o sí y hasta cuándo, probando contra el motor.
+
+    · Finales adeudados (materia regularizada o en curso): se fija el final en cada
+      mesa siguiente a la del plan y se mira cuándo te recibirías. El resto del
+      plan queda libre para que el motor lo reacomode.
+    · Cursadas en curso: qué pasa si no se regulariza (hay que recursarla).
+    · Cursadas futuras: qué pasa si se corre un cuatrimestre (un año si es anual).
+    """
+    base = Path(directorio)
+    estado0 = _leer(base / "estado.json", {})
+    manual0 = _leer(base / ARCHIVO_PLAN_MANUAL, {}) or {}
+    estado0.pop("summary", None)
+    datos, plan = _proyectar(base, estado0, manual0)
+    if not plan.graduacion:
+        return {"graduacion": None, "finales": [], "regularizar": [], "cursadas": []}
+    ref = plan.graduacion
+
+    def graduacion_con(estado=None, **pisar) -> str | None:
+        manual = copy.deepcopy(manual0)
+        manual["cursadas"] = {}
+        manual.update(pisar)
+        _, proy = _proyectar(base, estado or estado0, manual)
+        return proy.graduacion.isoformat() if proy.graduacion and proy.completa else None
+
+    horizonte = date(ref.year + 2, 12, 31)
+    ventanas = [
+        v for v in ventanas_efectivas(datos.calendario, datos.config, horizonte)
+        if not v.especial and v.hasta >= datos.calendario.hoy
+    ]
+    mesas = [{"clave": v.clave, "etiqueta": f"{v.id} {v.anio}", "hasta": v.hasta.isoformat()} for v in ventanas]
+
+    estado_de = {m["code"]: m.get("status") for m in estado0.get("subjects", [])}
+    finales = []
+    for periodo in plan.periodos:
+        for final in periodo.finales:
+            if estado_de.get(final.codigo) not in ("regularizada", "cursando"):
+                continue
+            desde = next((i for i, v in enumerate(ventanas) if v.clave == final.ventana_clave), None)
+            if desde is None:
+                continue
+            resultados = {}
+            for v in ventanas[desde : desde + mesas_a_probar]:
+                resultados[v.clave] = (
+                    ref.isoformat()
+                    if v.clave == final.ventana_clave
+                    else graduacion_con(finales={final.codigo: v.clave})
+                )
+            materia = datos.materia(final.codigo)
+            finales.append(
+                {
+                    "codigo": final.codigo,
+                    "plan": final.fecha.isoformat(),
+                    "mesaPlan": final.ventana_clave,
+                    "intentos": materia.intentos_final,
+                    "porMesa": resultados,
+                }
+            )
+    finales.sort(key=lambda f: f["plan"])
+
+    regularizar = []
+    for codigo, st in estado_de.items():
+        if st != "cursando":
+            continue
+        estado = copy.deepcopy(estado0)
+        for m in estado["subjects"]:
+            if m["code"] == codigo:
+                m["status"] = "bloqueada"
+        sin_final = {k: v for k, v in (manual0.get("finales") or {}).items() if k != codigo}
+        regularizar.append({"codigo": codigo, "siNo": graduacion_con(estado, finales=sin_final)})
+
+    cursadas = []
+    for periodo in plan.periodos:
+        for codigo in periodo.nuevas:
+            materia = datos.materia(codigo)
+            if not periodo.inscripcion_abierta or materia.actividad:
+                continue
+            destino = periodo.cuatrimestre.siguiente()
+            if materia.es_anual:
+                destino = destino.siguiente()
+            cursadas.append(
+                {
+                    "codigo": codigo,
+                    "plan": periodo.cuatrimestre.clave,
+                    "etiqueta": periodo.cuatrimestre.etiqueta,
+                    "siSeCorre": graduacion_con(cursadas={codigo: destino.clave}),
+                    "aDonde": destino.etiqueta,
+                }
+            )
+    return {
+        "graduacion": ref.isoformat(),
+        "mesas": mesas,
+        "finales": finales,
+        "regularizar": regularizar,
+        "cursadas": cursadas,
+        "maxIntentos": int(datos.config.intentos["maximo"]),
+    }
+
+
 def construir_payload(directorio: Path | str) -> dict:
     """Todos los escenarios corridos. El primero es la referencia para comparar."""
     base = Path(directorio)
@@ -170,6 +277,7 @@ def construir_payload(directorio: Path | str) -> dict:
             for m in datos.materias
         },
         "escenarios": resultados,
+        "limites": fechas_limite(base),
     }
 
 

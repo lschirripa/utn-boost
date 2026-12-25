@@ -7,235 +7,145 @@
 <title>Escenarios de carrera — __CARRERA__</title>
 <style>
 :root {
-  --fondo: #f6f6f4; --sup: #ffffff; --borde: #e3e3df; --grilla: #ecece8;
-  --texto: #191919; --texto2: #666666;
-  --serie: #257de0; --serie-suave: #e9f2fd;
+  --fondo: #ffffff; --tinta: #1a1a1a; --suave: #667085; --linea: #e4e7ec; --zona: #f1f5f9;
+  --cur-fondo: #fff7ea; --cur-borde: #f5d9a8; --fin-fondo: #eef5ff; --fin-borde: #c5dcfb;
+  --sel: #257de0; --sel-suave: #e9f2fd;
   --bien: #0aac23; --aviso: #fbb315; --serio: #f18a59; --critico: #dc3c3d;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--fondo); color: var(--texto);
-  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
-h1 { font-size: 26px; margin: 0 0 4px; }
-h2 { font-size: 18px; margin: 0 0 4px; }
-.sub { color: var(--texto2); margin: 0 0 18px; }
-.tarjeta { background: var(--sup); border: 1px solid var(--borde); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
-
-/* ---------- resumen ---------- */
-.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
-.dato { background: var(--sup); border: 1px solid var(--borde); border-radius: 10px; padding: 12px 16px; }
-.dato .n { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.dato .l { color: var(--texto2); font-size: 13px; }
-
-/* ---------- línea de tiempo ---------- */
-.leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--texto2); margin: 10px 0 14px; }
-.leyenda span { white-space: nowrap; }
-.marca { font-size: 15px; line-height: 1; display: inline-block; width: 16px; text-align: center; }
+body { margin: 0; background: var(--fondo); color: var(--tinta);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { padding: 10px 14px 24px; max-width: 1700px; margin: 0 auto; }
+h1 { font-size: 17px; margin: 0; }
+h2 { font-size: 14px; margin: 0 0 6px; }
+.suave { color: var(--suave); }
+.marca { display: inline-block; width: 14px; text-align: center; font-size: 13px; line-height: 1; }
 .m-bien { color: var(--bien); } .m-aviso { color: var(--aviso); } .m-serio { color: var(--serio); } .m-critico { color: var(--critico); }
-.linea { position: relative; }
-.fila, .eje, .grupo { display: grid; grid-template-columns: minmax(200px, 330px) 1fr; column-gap: 14px; align-items: center; }
-.grupo { margin-top: 12px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--texto2); }
-.fila { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; padding: 3px 6px; margin: 0 -6px;
-  border-radius: 6px; cursor: pointer; min-height: 30px; }
-.fila:hover { background: #f3f3f0; }
-.fila:focus-visible { outline: 2px solid var(--serie); outline-offset: 1px; }
-.fila.sel { background: var(--serie-suave); }
-.fila.sel .nombre { font-weight: 700; }
-.nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pista { position: relative; height: 24px; }
-.pista::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--grilla); }
-.punto { position: absolute; top: 50%; transform: translate(-50%, -50%); font-size: 17px; line-height: 1;
-  text-shadow: 0 0 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff, 0 2px 0 #fff, 0 -2px 0 #fff; }
-.rot { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; white-space: nowrap;
-  font-variant-numeric: tabular-nums; background: var(--sup); padding: 0 4px; }
-.fila.sel .rot, .fila:hover .rot { background: transparent; }
-.rot b { font-weight: 600; } .rot i { font-style: normal; color: var(--texto2); }
-.eje { font-size: 12px; color: var(--texto2); height: 22px; }
-.eje .pista::before { border: 0; }
-.tick { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; }
-.capa { position: absolute; top: 22px; bottom: 0; right: 0; pointer-events: none; }
-.ref { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed #9a9a96; }
-.gtick { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--grilla); }
 
-/* ---------- detalle ---------- */
-.cab { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; }
-.pildora { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--borde); border-radius: 999px; padding: 2px 11px;
-  font-size: 13px; background: #fafaf8; white-space: nowrap; }
-.texto { margin: 10px 0 0; max-width: 78ch; }
-.texto b { font-weight: 600; }
-.alerta { margin-top: 10px; border-left: 3px solid var(--critico); padding: 4px 10px; font-size: 13px; background: #fdf3f3; }
-.tabla { overflow-x: auto; margin-top: 16px; }
-.plan { display: grid; gap: 0; min-width: 760px; }
-.plan > div { padding: 8px 8px; border-top: 1px solid var(--borde); }
-.plan .colcab { font-weight: 700; font-size: 13px; border-top: 0; }
-.plan .lado { font-size: 12px; font-weight: 700; color: var(--texto2); text-transform: uppercase; letter-spacing: .04em; padding-left: 0; }
-.plan .ref-fila { background: #fafaf8; }
-.et { font-size: 11px; color: var(--texto2); text-transform: uppercase; letter-spacing: .04em; margin: 6px 0 3px; }
-.et:first-child { margin-top: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 4px; }
-.chip { font-size: 12.5px; border: 1px solid var(--borde); border-radius: 5px; padding: 1px 6px; background: var(--sup); white-space: nowrap;
-  font-variant-numeric: tabular-nums; cursor: default; }
-.chip.cur { background: #f3f3f0; }
-.chip.cambio { border: 1.5px solid var(--serie); background: var(--serie-suave); font-weight: 600; }
-.chip small { color: var(--texto2); font-weight: 400; font-size: 11.5px; }
-.vacio { color: #a4a4a0; font-size: 12.5px; }
-.nota { font-size: 13px; color: var(--texto2); margin-top: 10px; }
-#tip { position: fixed; z-index: 10; pointer-events: none; background: #191919; color: #fff; font-size: 12.5px; line-height: 1.4;
-  padding: 6px 9px; border-radius: 6px; max-width: 300px; opacity: 0; transition: opacity .08s; }
-#tip.on { opacity: 1; }
-#tip span { color: #c8c8c8; }
-details { margin-top: 4px; }
-summary { cursor: pointer; color: var(--texto2); font-size: 13px; }
-table { border-collapse: collapse; font-size: 13px; margin-top: 8px; width: 100%; }
-th, td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--grilla); font-variant-numeric: tabular-nums; }
-th { color: var(--texto2); font-weight: 600; }
-footer { color: var(--texto2); font-size: 12.5px; margin-top: 8px; }
-@media (max-width: 720px) {
-  .fila, .eje, .grupo { grid-template-columns: 1fr; }
-  .eje .hueco { display: none; } .capa { display: none; }
-}
+.barra { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 8px; }
+.pildora { display: inline-flex; gap: 5px; align-items: center; border: 1px solid var(--linea); border-radius: 999px; padding: 1px 10px; white-space: nowrap; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; color: var(--suave); margin-left: auto; }
+
+.arriba { display: grid; grid-template-columns: 300px 1fr; gap: 12px; align-items: start; }
+/* ---- lista de escenarios ---- */
+.lista { border: 1px solid var(--linea); border-radius: 8px; padding: 4px; }
+.grupo { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--suave); padding: 5px 6px 1px; }
+.esc { display: grid; grid-template-columns: 16px 1fr auto; gap: 4px; align-items: center; width: 100%; border: 0; background: none; font: inherit; color: inherit;
+  text-align: left; padding: 2px 6px; border-radius: 5px; cursor: pointer; }
+.esc:hover { background: var(--zona); }
+.esc:focus-visible { outline: 2px solid var(--sel); }
+.esc.sel { background: var(--sel-suave); font-weight: 700; }
+.esc .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.esc .f { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--suave); font-weight: 400; }
+/* ---- tablero ---- */
+.cab { border: 1px solid var(--linea); border-radius: 8px; padding: 7px 10px; margin-bottom: 8px; }
+.cab .linea1 { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.cab h2 { margin: 0; font-size: 15px; }
+.cab p { margin: 3px 0 0; }
+.alerta { margin-top: 4px; border-left: 3px solid var(--critico); padding: 2px 8px; background: #fdf3f3; }
+.tablero { display: grid; gap: 6px; }
+.col { background: var(--zona); border-radius: 8px; padding: 6px; min-width: 0; }
+.col h3 { margin: 0 0 4px; font-size: 13px; display: flex; justify-content: space-between; align-items: baseline; }
+.col h3 small { font-weight: 400; color: var(--suave); }
+.rot { font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); margin: 5px 0 2px; }
+.t-cur, .t-fin { display: flex; justify-content: space-between; gap: 4px; border-radius: 5px; padding: 2px 6px; margin-bottom: 3px; border: 1px solid; cursor: default; }
+.t-cur { background: var(--cur-fondo); border-color: var(--cur-borde); }
+.t-fin { background: var(--fin-fondo); border-color: var(--fin-borde); }
+.t-cur b, .t-fin b { font-weight: 600; white-space: nowrap; }
+.t-cur span, .t-fin span { color: var(--suave); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.cambio { border: 2px solid var(--sel); padding: 1px 5px; }
+.cambio b::before { content: "↔ "; color: var(--sel); }
+.nada { color: #a0a7b4; font-size: 12px; padding: 1px 2px; }
+/* ---- límites ---- */
+.abajo { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; margin-top: 12px; align-items: start; }
+.panel { border: 1px solid var(--linea); border-radius: 8px; padding: 8px 10px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 3px 6px; border-bottom: 1px solid var(--linea); text-align: left; white-space: nowrap; }
+th { font-size: 11px; color: var(--suave); font-weight: 600; }
+td.c, th.c { text-align: center; padding: 3px 2px; }
+td.plan { outline: 2px solid var(--sel); outline-offset: -2px; border-radius: 4px; }
+td.v { color: #c8ccd4; }
+tr:last-child td { border-bottom: 0; }
+.nota { font-size: 12px; color: var(--suave); margin: 6px 0 0; }
+#tip { position: fixed; z-index: 10; pointer-events: none; background: #1a1a1a; color: #fff; font-size: 12px; padding: 5px 8px; border-radius: 6px; max-width: 300px; opacity: 0; }
+#tip.on { opacity: 1; } #tip span { color: #c8c8c8; }
+footer { color: var(--suave); font-size: 11.5px; margin-top: 10px; }
+@media (max-width: 1000px) { .arriba, .abajo { grid-template-columns: 1fr; } .tablero { overflow-x: auto; } .col { min-width: 130px; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>Escenarios de carrera</h1>
-  <p class="sub">__CARRERA__ · simulado con los datos del <span id="hoy"></span>. Cada escenario cambia una sola cosa del plan y el motor reacomoda el resto.</p>
-
-  <div class="resumen" id="resumen"></div>
-
-  <section class="tarjeta">
-    <h2>¿Cuándo te recibís en cada escenario?</h2>
-    <div class="leyenda" id="leyenda"></div>
-    <div class="linea" id="linea"></div>
-    <details>
-      <summary>Ver como tabla</summary>
-      <table id="tabla"></table>
-    </details>
-  </section>
-
-  <section class="tarjeta" id="detalle" aria-live="polite"></section>
-
-  <footer>Generado el __HOY__ con <code>tools/planificador</code> desde <code>carrera/datos/</code> (escenarios en <code>escenarios.json</code>).
-  Regenerar: <code>venv/bin/python -m tools.planificador.cli escenarios</code>. Supone que aprobás la cursada de lo que cursás y cada final en la mesa indicada;
-  las mesas futuras son estimadas y la oferta por cuatrimestre no está verificada.</footer>
+  <div class="barra">
+    <h1>Escenarios de carrera</h1>
+    <span class="suave">datos del <span id="hoy"></span> · elegí un escenario a la izquierda</span>
+    <span class="leyenda" id="leyenda"></span>
+  </div>
+  <div class="arriba">
+    <nav class="lista" id="lista" aria-label="Escenarios"></nav>
+    <div>
+      <div class="cab" id="cab" aria-live="polite"></div>
+      <div class="tablero" id="tablero"></div>
+    </div>
+  </div>
+  <div class="abajo">
+    <section class="panel" id="finales"></section>
+    <section class="panel" id="cursadas"></section>
+  </div>
+  <footer>Generado el __HOY__ con <code>tools/planificador</code> (<code>cli escenarios</code>; escenarios en <code>carrera/datos/escenarios.json</code>).
+  Supone que aprobás la cursada de lo que cursás y cada final en la mesa indicada; las mesas futuras son estimadas y la oferta y los horarios de cada cuatrimestre no están contemplados.</footer>
 </main>
 <div id="tip" role="tooltip"></div>
-
 <script>
 const DATOS = __DATOS__;
-const E = DATOS.escenarios;
+const E = DATOS.escenarios, L = DATOS.limites;
 const BASE = E.find(e => e.id === DATOS.meta.base) || E[0];
-const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const dia = iso => new Date(iso + "T00:00:00");
 const fmt = iso => { const [y, m, d] = iso.split("-"); return `${d}/${m}/${y}`; };
-const fmtCorto = iso => { const [y, m, d] = iso.split("-"); return `${+d}/${+m}/${y.slice(2)}`; };
+const corto = iso => { const [y, m, d] = iso.split("-"); return `${+d}/${+m}/${y.slice(2)}`; };
 const dias = (a, b) => Math.round((dia(a) - dia(b)) / 864e5);
 const nombre = c => (DATOS.materias[c] || {}).nombre || c;
 
-// Demora respecto del plan base → categoría de estado (forma + color + texto, nunca color solo).
 const NIVELES = [
-  { clave: "bien", marca: "●", texto: "sin demora" },
-  { clave: "aviso", marca: "▲", texto: "hasta 2 meses más" },
-  { clave: "serio", marca: "◆", texto: "entre 2 y 8 meses más" },
+  { clave: "bien", marca: "●", texto: "no atrasa" },
+  { clave: "aviso", marca: "▲", texto: "hasta 2 meses" },
+  { clave: "serio", marca: "◆", texto: "2 a 8 meses" },
   { clave: "critico", marca: "■", texto: "cerca de un año o más" },
 ];
-function nivelDe(e) {
-  if (!e.graduacion) return NIVELES[3];
-  const d = dias(e.graduacion, BASE.graduacion);
+function nivel(grad) {
+  if (!grad) return NIVELES[3];
+  const d = dias(grad, BASE.graduacion);
   return d <= 0 ? NIVELES[0] : d <= 75 ? NIVELES[1] : d <= 250 ? NIVELES[2] : NIVELES[3];
 }
-function demora(e) {
-  if (!e.graduacion) return "no termina en el horizonte";
-  const d = dias(e.graduacion, BASE.graduacion);
-  if (d === 0) return e === BASE ? "plan de referencia" : "misma fecha";
-  const meses = Math.max(1, Math.round(Math.abs(d) / 30.4));
-  if (d < 0) return `${Math.abs(d)} días antes`;
-  return `+${meses} ${meses === 1 ? "mes" : "meses"}`;
+function demora(grad) {
+  if (!grad) return "no termina";
+  const d = dias(grad, BASE.graduacion);
+  if (d === 0) return "igual";
+  if (d < 0) return `${-d} días antes`;
+  const m = Math.max(1, Math.round(d / 30.4));
+  return `+${m} ${m === 1 ? "mes" : "meses"}`;
 }
+const marca = grad => { const n = nivel(grad); return `<span class="marca m-${n.clave}" aria-hidden="true">${n.marca}</span>`; };
 
-/* ---------------- tooltip compartido ---------------- */
 const tip = $("#tip");
-function mostrarTip(html, ev) {
-  tip.innerHTML = html; tip.classList.add("on");
-  const r = tip.getBoundingClientRect();
-  let x = ev.clientX + 14, y = ev.clientY + 14;
-  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
-  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
-  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
-}
 document.addEventListener("mousemove", ev => {
   const t = ev.target.closest?.("[data-tip]");
-  if (t) mostrarTip(t.dataset.tip, ev); else tip.classList.remove("on");
+  if (!t) return tip.classList.remove("on");
+  tip.innerHTML = t.dataset.tip; tip.classList.add("on");
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 12, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 6) x = ev.clientX - r.width - 12;
+  if (y + r.height > innerHeight - 6) y = ev.clientY - r.height - 12;
+  tip.style.left = Math.max(6, x) + "px"; tip.style.top = Math.max(6, y) + "px";
 });
 
-/* ---------------- resumen ---------------- */
-function renderResumen() {
-  const con = E.filter(e => e.graduacion);
-  const peor = con.reduce((a, b) => a.graduacion > b.graduacion ? a : b);
-  const sinDemora = con.filter(e => e !== BASE && dias(e.graduacion, BASE.graduacion) <= 0).length;
-  const anio = con.filter(e => dias(e.graduacion, BASE.graduacion) > 250).length;
-  const datos = [
-    [fmt(BASE.graduacion), "te recibís con el plan fijado"],
-    [fmt(peor.graduacion), "en el peor escenario simulado"],
-    [`${sinDemora} de ${E.length - 1}`, "escenarios no atrasan la fecha"],
-    [`${anio} de ${E.length - 1}`, "escenarios cuestan cerca de un año"],
-  ];
-  $("#resumen").innerHTML = datos.map(([n, l]) => `<div class="dato"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
-  $("#hoy").textContent = fmt(DATOS.meta.hoy);
-}
+/* ---- columnas fijas: todos los cuatrimestres que aparecen en algún escenario ---- */
+const ordenQ = k => { const [c, a] = k.split("-"); return +a * 10 + parseInt(c); };
+const CUATRIS = [];
+for (const e of E) for (const p of e.periodos) if (!CUATRIS.some(q => q.clave === p.clave)) CUATRIS.push({ clave: p.clave, etiqueta: p.etiqueta });
+CUATRIS.sort((a, b) => ordenQ(a.clave) - ordenQ(b.clave));
 
-/* ---------------- línea de tiempo ---------------- */
-let seleccion = BASE.id;
-function renderLinea() {
-  const fechas = E.filter(e => e.graduacion).map(e => dia(e.graduacion));
-  const min = new Date(Math.min(...fechas)); const max = new Date(Math.max(...fechas));
-  const ini = new Date(min.getFullYear(), min.getMonth() - 1, 1);
-  const fin = new Date(max.getFullYear(), max.getMonth() + 4, 1);   // aire a la derecha para los rótulos
-  const pos = f => (f - ini) / (fin - ini) * 100;
-
-  const ticks = [];
-  for (let f = new Date(ini.getFullYear(), ini.getMonth() + 1, 1); f < fin; f = new Date(f.getFullYear(), f.getMonth() + 1, 1))
-    if (f.getMonth() % 3 === 0) ticks.push(f);
-
-  $("#leyenda").innerHTML = NIVELES.map(n => `<span><span class="marca m-${n.clave}">${n.marca}</span> ${n.texto}</span>`).join("")
-    + `<span>┊ línea punteada: fecha del plan fijado</span>`;
-
-  let html = `<div class="eje"><div class="hueco"></div><div class="pista">`
-    + ticks.map(f => `<span class="tick" style="left:${pos(f)}%">${MESES[f.getMonth()]} ${String(f.getFullYear()).slice(2)}</span>`).join("")
-    + `</div></div>`;
-  let grupo = null;
-  for (const e of E) {
-    if (e.grupo !== grupo) { grupo = e.grupo; html += `<div class="grupo"><div>${esc(grupo)}</div><div></div></div>`; }
-    const n = nivelDe(e);
-    const x = e.graduacion ? pos(dia(e.graduacion)) : 100;
-    const rot = e.graduacion ? `<b>${fmt(e.graduacion)}</b> <i>· ${demora(e)}</i>` : `<i>no termina</i>`;
-    html += `<button class="fila${e.id === seleccion ? " sel" : ""}" data-id="${e.id}" aria-pressed="${e.id === seleccion}"
-        data-tip="<b>${esc(e.titulo)}</b><br><span>${esc(e.detalle)}</span>">
-      <span class="nombre">${esc(e.titulo)}</span>
-      <span class="pista"><span class="punto m-${n.clave}" style="left:${x}%" aria-hidden="true">${n.marca}</span>
-        <span class="rot" style="left:calc(${x}% + 13px)">${rot}</span></span>
-    </button>`;
-  }
-  html += `<div class="capa" id="capa">`
-    + ticks.map(f => `<span class="gtick" style="left:${pos(f)}%"></span>`).join("")
-    + `<span class="ref" style="left:${pos(dia(BASE.graduacion))}%"></span></div>`;
-  const cont = $("#linea");
-  cont.innerHTML = html;
-  // La capa de grilla ocupa exactamente la columna de las pistas, detrás de las filas.
-  const pista = cont.querySelector(".fila .pista");
-  const capa = $("#capa");
-  const ajustar = () => { capa.style.left = (pista.getBoundingClientRect().left - cont.getBoundingClientRect().left) + "px"; };
-  ajustar(); addEventListener("resize", ajustar);
-  cont.querySelectorAll(".fila").forEach(b => b.onclick = () => { seleccion = b.dataset.id; renderLinea(); renderDetalle(); });
-
-  $("#tabla").innerHTML = `<tr><th>Grupo</th><th>Escenario</th><th>Graduación</th><th>Respecto del plan fijado</th></tr>`
-    + E.map(e => `<tr><td>${esc(e.grupo)}</td><td>${esc(e.titulo)}</td><td>${e.graduacion ? fmt(e.graduacion) : "no termina"}</td><td>${demora(e)}</td></tr>`).join("");
-}
-
-/* ---------------- detalle ---------------- */
-// materia → cuatrimestre donde ARRANCA la cursada, y materia → fecha de final, de un escenario.
 function indices(e) {
   const cur = {}, fin = {};
   for (const p of e.periodos) {
@@ -244,58 +154,92 @@ function indices(e) {
   }
   return { cur, fin };
 }
-function celda(p, propio, otro, marcar) {
-  if (!p) return `<span class="vacio">—</span>`;
-  const cursa = p.cursa.map(c => {
-    const antes = otro.cur[c];
-    const sigue = p.continua.includes(c);
-    const cambio = marcar && !sigue && (!antes || antes.clave !== p.clave);
-    const extra = [sigue ? "continúa (anual)" : "", p.recursa.includes(c) ? "recursada" : "", p.promociona.includes(c) ? "se aprueba sin final" : "",
-      p.sinCupo.includes(c) ? "no ocupa cupo" : ""].filter(Boolean).join(" · ");
-    const donde = cambio ? `<br><span>en el plan fijado: ${antes ? esc(antes.etiqueta) : "no se cursa (ya estaba cursada)"}</span>` : "";
-    return `<span class="chip cur${cambio ? " cambio" : ""}" data-tip="<b>${esc(nombre(c))}</b>${extra ? `<br><span>${extra}</span>` : ""}${donde}">${esc(c)}${sigue ? " <small>cont.</small>" : ""}${p.recursa.includes(c) ? " <small>recursa</small>" : ""}</span>`;
-  }).join("");
-  const finales = p.finales.map(f => {
-    const antes = otro.fin[f.codigo];
-    const cambio = marcar && antes !== f.fecha;
-    const donde = cambio ? `<br><span>en el plan fijado: ${antes ? fmt(antes) : "sin final"}</span>` : "";
-    return `<span class="chip${cambio ? " cambio" : ""}" data-tip="<b>Final de ${esc(nombre(f.codigo))}</b><br><span>${fmt(f.fecha)}${f.estimada ? " (mesa estimada)" : ""}</span>${donde}">${esc(f.codigo)} <small>${fmtCorto(f.fecha)}</small></span>`;
-  }).join("");
-  return `<div class="et">Cursás</div><div class="chips">${cursa || '<span class="vacio">nada</span>'}</div>`
-    + `<div class="et">Finales</div><div class="chips">${finales || '<span class="vacio">ninguno</span>'}</div>`;
-}
-function renderDetalle() {
-  const e = E.find(x => x.id === seleccion);
-  const n = nivelDe(e);
-  const esBase = e === BASE;
-  const claves = [];
-  for (const p of [...e.periodos, ...(esBase ? [] : BASE.periodos)]) if (!claves.some(k => k.clave === p.clave)) claves.push({ clave: p.clave, etiqueta: p.etiqueta });
-  const orden = k => { const [c, a] = k.clave.split("-"); return +a * 10 + parseInt(c); };
-  claves.sort((a, b) => orden(a) - orden(b));
-  const por = (esc_, k) => esc_.periodos.find(p => p.clave === k.clave);
-  const iE = indices(e), iB = indices(BASE);
+const IB = indices(BASE);
+let sel = BASE.id;
 
-  let grid = `<div class="plan" style="grid-template-columns: 96px repeat(${claves.length}, minmax(128px, 1fr))">`
-    + `<div class="colcab"></div>` + claves.map(k => `<div class="colcab">${esc(k.etiqueta)}</div>`).join("")
-    + `<div class="lado">${esBase ? "Plan fijado" : "Este escenario"}</div>` + claves.map(k => `<div>${celda(por(e, k), iE, iB, !esBase)}</div>`).join("");
-  if (!esBase)
-    grid += `<div class="lado ref-fila">Plan fijado</div>` + claves.map(k => `<div class="ref-fila">${celda(por(BASE, k), iB, iE, false)}</div>`).join("");
-  grid += `</div>`;
-
-  $("#detalle").innerHTML = `
-    <div class="cab"><h2>${esc(e.titulo)}</h2>
-      <span class="pildora"><span class="marca m-${n.clave}">${n.marca}</span>${e.graduacion ? "te recibís el <b>" + fmt(e.graduacion) + "</b>" : "no termina en el horizonte"}</span>
-      ${esBase ? "" : `<span class="pildora">${demora(e)} respecto del plan fijado</span>`}
-      <span class="pildora">hasta ${e.maxMaterias} materias por cuatrimestre</span></div>
-    <p class="texto">${esc(e.detalle)}</p>
-    ${e.accion ? `<p class="texto"><b>Qué implica:</b> ${esc(e.accion)}</p>` : ""}
-    ${e.violaciones.length ? `<div class="alerta">El motor marcó reglas rotas en este escenario: ${e.violaciones.map(esc).join("; ")}</div>` : ""}
-    ${!e.completa ? `<div class="alerta">Queda sin resolver: ${e.pendientes.map(esc).join(", ")}</div>` : ""}
-    <div class="tabla">${grid}</div>
-    ${esBase ? "" : `<p class="nota"><span class="chip cambio">así</span> = cambió de cuatrimestre o de fecha respecto del plan fijado. Pasá el mouse por una materia para ver el nombre y dónde estaba.</p>`}`;
+function renderLista() {
+  let h = "", g = null;
+  for (const e of E) {
+    if (e.grupo !== g) { g = e.grupo; h += `<div class="grupo">${esc(g)}</div>`; }
+    h += `<button class="esc${e.id === sel ? " sel" : ""}" data-id="${e.id}" aria-pressed="${e.id === sel}" data-tip="${esc(e.detalle)}">
+      ${marca(e.graduacion)}<span class="t">${esc(e.titulo)}</span><span class="f">${e.graduacion ? corto(e.graduacion) : "—"}</span></button>`;
+  }
+  $("#lista").innerHTML = h;
+  $("#lista").querySelectorAll(".esc").forEach(b => b.onclick = () => { sel = b.dataset.id; renderLista(); renderTablero(); });
 }
 
-renderResumen(); renderLinea(); renderDetalle();
+function renderTablero() {
+  const e = E.find(x => x.id === sel), esBase = e === BASE, n = nivel(e.graduacion);
+  $("#cab").innerHTML = `<div class="linea1"><h2>${esc(e.titulo)}</h2>
+      <span class="pildora">${marca(e.graduacion)}${e.graduacion ? "te recibís el <b>" + fmt(e.graduacion) + "</b>" : "no termina"}</span>
+      ${esBase ? "" : `<span class="pildora">${demora(e.graduacion)} que el plan fijado</span>`}
+      ${esBase ? "" : `<span class="suave">↔ recuadro azul = cambió respecto del plan fijado</span>`}</div>
+    <p>${esc(e.detalle)} ${e.accion ? "<b>Qué implica:</b> " + esc(e.accion) : ""}</p>
+    ${e.violaciones.length ? `<div class="alerta">Reglas rotas: ${e.violaciones.map(esc).join("; ")}</div>` : ""}
+    ${!e.completa ? `<div class="alerta">Queda sin resolver: ${e.pendientes.map(esc).join(", ")}</div>` : ""}`;
+
+  const t = $("#tablero");
+  t.style.gridTemplateColumns = `repeat(${CUATRIS.length}, minmax(0, 1fr))`;
+  t.innerHTML = CUATRIS.map(q => {
+    const p = e.periodos.find(x => x.clave === q.clave);
+    if (!p) return `<div class="col"><h3>${esc(q.etiqueta)}</h3><div class="nada">ya recibido</div></div>`;
+    const carga = p.cursa.filter(c => !p.sinCupo.includes(c)).length;
+    const cur = p.cursa.map(c => {
+      const antes = IB.cur[c], sigue = p.continua.includes(c);
+      const cambio = !esBase && !sigue && (!antes || antes.clave !== p.clave);
+      const nota = sigue ? "continúa" : p.recursa.includes(c) ? "recursa" : p.promociona.includes(c) ? "sin final" : p.sinCupo.includes(c) ? "sin cupo" : "";
+      return `<div class="t-cur${cambio ? " cambio" : ""}" data-tip="<b>${esc(nombre(c))}</b>${nota ? `<br><span>${nota}</span>` : ""}${cambio ? `<br><span>plan fijado: ${antes ? esc(antes.etiqueta) : "no se cursaba"}</span>` : ""}">
+        <b>${esc(c)}</b><span>${nota || esc(nombre(c))}</span></div>`;
+    }).join("");
+    const fin = p.finales.map(f => {
+      const antes = IB.fin[f.codigo], cambio = !esBase && antes !== f.fecha;
+      return `<div class="t-fin${cambio ? " cambio" : ""}" data-tip="<b>Final de ${esc(nombre(f.codigo))}</b><br><span>${fmt(f.fecha)}${f.estimada ? " (mesa estimada)" : ""}</span>${cambio ? `<br><span>plan fijado: ${antes ? fmt(antes) : "sin final"}</span>` : ""}">
+        <b>${esc(f.codigo)}</b><span>${corto(f.fecha)}</span></div>`;
+    }).join("");
+    return `<div class="col"><h3>${esc(q.etiqueta)} <small>${carga} mat.</small></h3>
+      <div class="rot">📚 Cursás</div>${cur || '<div class="nada">nada</div>'}
+      <div class="rot">📝 Finales</div>${fin || '<div class="nada">ninguno</div>'}</div>`;
+  }).join("");
+}
+
+/* ---- qué aprobar sí o sí y hasta cuándo ---- */
+function renderLimites() {
+  if (!L || !L.graduacion) return;
+  const usadas = L.mesas.filter(m => L.finales.some(f => m.clave in f.porMesa));
+  const etq = m => m.etiqueta.replace("feb-mar", "feb").replace("mayo", "may").replace(/ 20(\d\d)$/, " $1");
+  let h = `<h2>Finales pendientes: hasta qué mesa podés llegar</h2>
+    <table><tr><th>Final</th><th>Límite sin atrasar</th>${usadas.map(m => `<th class="c">${esc(etq(m))}</th>`).join("")}</tr>`;
+  for (const f of L.finales) {
+    const ok = usadas.filter(m => f.porMesa[m.clave] && dias(f.porMesa[m.clave], L.graduacion) <= 0);
+    const ult = ok[ok.length - 1];
+    const int = f.intentos ? ` <span class="suave" data-tip="Finales ya desaprobados de esta materia. Al llegar a ${L.maxIntentos} hay que recursarla.">· ${f.intentos}/${L.maxIntentos} intentos</span>` : "";
+    h += `<tr><td data-tip="<b>${esc(nombre(f.codigo))}</b><br><span>en el plan: ${fmt(f.plan)}</span>"><b>${esc(f.codigo)}</b>${int}</td>
+      <td>${ult ? `<b>${esc(ult.etiqueta)}</b> <span class="suave">(${corto(ult.hasta)})</span>` : "—"}</td>`
+      + usadas.map(m => {
+        if (!(m.clave in f.porMesa)) return `<td class="c v">·</td>`;
+        const g = f.porMesa[m.clave];
+        return `<td class="c${m.clave === f.mesaPlan ? " plan" : ""}" data-tip="<b>${esc(f.codigo)} en ${esc(m.etiqueta)}</b><br><span>${g ? "te recibís el " + fmt(g) + " (" + demora(g) + ")" : "no termina en el horizonte"}${m.clave === f.mesaPlan ? "<br>es la mesa del plan" : ""}</span>">${marca(g)}</td>`;
+      }).join("") + `</tr>`;
+  }
+  h += `</table><p class="nota">Cada celda: qué pasa con la fecha de graduación si ese final se aprueba recién en esa mesa (el motor reacomoda el resto). Recuadro azul = mesa del plan. Pasá el mouse para ver la fecha.</p>`;
+  $("#finales").innerHTML = h;
+
+  const fila = (cod, que, grad, tipExtra) => `<tr><td data-tip="<b>${esc(nombre(cod))}</b>"><b>${esc(cod)}</b></td><td>${que}</td>
+    <td data-tip="${grad ? "te recibirías el " + fmt(grad) : "no termina en el horizonte"}${tipExtra || ""}">${marca(grad)} ${demora(grad)}</td></tr>`;
+  const criticas = L.cursadas.filter(c => !c.siSeCorre || dias(c.siSeCorre, L.graduacion) > 0);
+  const libres = L.cursadas.filter(c => !criticas.includes(c));
+  let c = `<h2>Cursadas: qué no se puede correr</h2><table><tr><th>Materia</th><th>Sí o sí</th><th>Si no</th></tr>`;
+  for (const r of L.regularizar) c += fila(r.codigo, "regularizarla en esta cursada", r.siNo, "<br><span>si hay que recursarla</span>");
+  for (const x of criticas.sort((a, b) => dias(b.siSeCorre || "2999-01-01", a.siSeCorre || "2999-01-01")))
+    c += fila(x.codigo, `cursarla en <b>${esc(x.etiqueta)}</b>`, x.siSeCorre, `<br><span>si pasa a ${esc(x.aDonde)}</span>`);
+  c += `</table>`;
+  if (libres.length) c += `<p class="nota">Se pueden correr un cuatrimestre sin atrasar: ${libres.map(x => `<b data-tip="${esc(nombre(x.codigo))}">${esc(x.codigo)}</b>`).join(", ")}.</p>`;
+  $("#cursadas").innerHTML = c;
+}
+
+$("#hoy").textContent = fmt(DATOS.meta.hoy);
+$("#leyenda").innerHTML = NIVELES.map(n => `<span><span class="marca m-${n.clave}">${n.marca}</span> ${n.texto}</span>`).join("");
+renderLista(); renderTablero(); renderLimites();
 </script>
 </body>
 </html>

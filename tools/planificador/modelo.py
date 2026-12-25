@@ -455,6 +455,7 @@ class PlanManual:
       finales:     codigo → clave de mesa ("dic-2026", ver Ventana.clave)
       promociones: materias que se asume que promocionan (sin final)
       intentos:    codigo → finales ya desaprobados (pisa intentosFinal de estado.json)
+      topes:       cuatrimestre → tope de materias solo para ese cuatrimestre
     """
 
     cursadas: dict[str, str] = field(default_factory=dict)
@@ -462,6 +463,8 @@ class PlanManual:
     promociones: tuple[str, ...] = ()
     intentos: dict[str, int] = field(default_factory=dict)
     max_materias: int | None = None
+    # cuatrimestre ("1C-2028") → tope propio de ese cuatrimestre (pisa max_materias)
+    topes: dict[str, int] = field(default_factory=dict)
     generado: str | None = None
     archivo: str | None = None  # de qué archivo se cargó (para avisar si no es el canónico)
 
@@ -477,6 +480,7 @@ class PlanManual:
             "promociones": list(self.promociones),
             "intentosFinal": dict(self.intentos),
             "maxMateriasPorCuatrimestre": self.max_materias,
+            "topesPorCuatrimestre": dict(self.topes),
         }
 
 
@@ -647,6 +651,7 @@ def parsear_plan_manual(crudo: dict[str, Any] | None, archivo: str | None = None
         promociones=tuple(crudo.get("promociones") or ()),
         intentos={str(k): int(v) for k, v in (crudo.get("intentosFinal") or {}).items()},
         max_materias=int(tope) if tope else None,
+        topes={str(k): int(v) for k, v in (crudo.get("topesPorCuatrimestre") or {}).items() if v},
         generado=crudo.get("generado"),
     )
 
