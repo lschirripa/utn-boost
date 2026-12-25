@@ -87,37 +87,35 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 
 ## Proyección de cursada (cuatrimestre por cuatrimestre)
 
-**Fecha estimada de graduación: 2029-07-27** (6 cuatrimestres, máx. 4 materias c/u).
+**Fecha estimada de graduación: 2028-12-22** (5 cuatrimestres, máx. 4 materias c/u).
 
 Piso teórico por correlativas: **3 cuatrimestres** (cadena crítica: CD → RD → ELEC5_1).
 
 | Cuatrimestre | Cursa | Cierra cursada | Finales |
 |---|---|---|---|
 | **2C 2026 *(en curso)*** | AN | AN | 📌 AN (2027-02-10)<br>📌 SySL (2027-02-22) |
-| **1C 2027** | 📌 CD, 📌 IO, 📌 IyCS | CD, IO, IyCS | 📌 BD (2027-05-19, est.)<br>📌 F2 (2027-07-13, est.)<br>📌 SSOO (2027-07-27, est.) |
-| **2C 2027** | 📌 RD, 📌 Sim, 📌 TpA | RD, Sim, TpA | — |
-| **1C 2028** | ELEC5_1, 📌 IA, 📌 PFinal, 📌 SSI | ELEC5_1, IA, SSI | — |
-| **2C 2028** | ELEC5_2, ELEC5_3, PFinal, 📌 PPS, 📌 SG | ELEC5_2, ELEC5_3, PFinal, SG, ✨PPS | — |
-| **1C 2029** | ELEC5_4 | ELEC5_4 | — |
+| **1C 2027** | 📌 CD, 📌 IO, 📌 IyCS, 📌 Sim | CD, IO, IyCS, Sim | 📌 BD (2027-05-19, est.)<br>📌 F2 (2027-07-13, est.)<br>📌 SSOO (2027-07-27, est.) |
+| **2C 2027** | 📌 IA, 📌 RD, 📌 SG, 📌 TpA | IA, RD, SG, TpA | — |
+| **1C 2028** | 📌 ELEC5_1, 📌 ELEC5_2, 📌 ELEC5_3, 📌 PFinal, 📌 PPS | ELEC5_1, ELEC5_2, ELEC5_3, ✨PPS | — |
+| **2C 2028** | 📌 ELEC5_4, PFinal, 📌 SSI | ELEC5_4, PFinal, SSI | — |
 
 La columna **Finales** lista solo los que adeudás hoy (materias ya cursadas o en curso). Hay **14 finales de materias todavía sin cursar** que no se muestran: el plan los sigue contando para la fecha de graduación (para verlos, `vista.finales_de_materias_sin_cursar: true` en `config.json`).
 
-Supuestos de la simulación: máximo 4 materias por cuatrimestre; se aprueba la cursada de todo lo que se cursa; se aprueba cada final en el primer intento; no hay inscripción a materias nuevas en un cuatrimestre ya empezado; las anuales arrancan en 1C; no cuentan para recibirse (opcionales, solo entran si las fijás): SI; se acreditan sin ocupar cupo ni rendir final: PPS; Proyecto Final se rinde con todo el resto del plan aprobado; se respetan 11 cursada(s) y 5 final(es) fijados en el tablero.
+Supuestos de la simulación: máximo 4 materias por cuatrimestre; se aprueba la cursada de todo lo que se cursa; se aprueba cada final en el primer intento; no hay inscripción a materias nuevas en un cuatrimestre ya empezado; las anuales arrancan en 1C; no cuentan para recibirse (opcionales, solo entran si las fijás): SI; se acreditan sin ocupar cupo ni rendir final: PPS; Proyecto Final se rinde con todo el resto del plan aprobado; se respetan 15 cursada(s) y 5 final(es) fijados en el tablero.
 
 ### Escenarios (¿y si curso más/menos por cuatrimestre?)
 
 | Materias/cuatrimestre | Graduación | Cuatrimestres |
 |---|---|---|
-| 3 | 2029-12-01 | 7 |
-| 4 | 2029-07-27 | 6 |
-| 5 | 2029-02-22 | 5 |
+| 3 | 2028-12-22 | 5 |
+| 4 | 2028-12-22 | 5 |
+| 5 | 2028-12-22 | 5 |
 
 ## Objetivos declarados
 
-- ❌ **recibirme-2028** (inalcanzable): ni cursando 8 materias por cuatrimestre se llega antes del 2028-12-31: la cadena crítica de correlativas (CD → RD → ELEC5_1) impone un piso de ~3 cuatrimestres.
-  - → mover el límite de fecha.
-  - → verificar si alguna correlativa admite equivalencia/excepción.
-- ✅ **cursar-ia-1c2028** (alcanzable): la proyección ya la ubica en 1C 2028 (pedido: 1C 2028).
+- 🟡 **recibirme-2028** (ajustado): la proyección con 4 materias/cuatrimestre termina el 2028-12-22 (9 días antes del límite).
+  - → no hay margen para recursar ni desaprobar finales.
+- ✅ **cursar-ia-1c2028** (alcanzable): la proyección ya la ubica en 2C 2027 (pedido: 1C 2028).
 
 ## Electivas
 
