@@ -180,12 +180,13 @@
     },
     {
       "code": "SI",
-      "name": "Seminario Integrador",
+      "name": "Seminario Integrador (título intermedio)",
       "level": 3,
       "status": "bloqueada",
       "promocionable": true,
       "grade": null,
-      "year": null
+      "year": null,
+      "opcional": true
     },
     {
       "code": "CD",
@@ -309,7 +310,8 @@
       "level": 5,
       "status": "aprobada",
       "grade": 6,
-      "year": 2024
+      "year": 2024,
+      "porEquivalencia": true
     },
     {
       "code": "PFinal",
@@ -319,7 +321,8 @@
       "promocionable": true,
       "grade": null,
       "year": null,
-      "duration": "anual"
+      "duration": "anual",
+      "rindeUltima": true
     },
     {
       "code": "IA",
@@ -361,9 +364,9 @@
       "name": "Práctica Profesional Supervisada",
       "level": 5,
       "status": "bloqueada",
-      "promocionable": true,
       "grade": null,
-      "year": null
+      "year": null,
+      "actividad": true
     },
     {
       "code": "ELEC5_1",

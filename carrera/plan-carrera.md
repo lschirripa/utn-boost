@@ -3,10 +3,6 @@
 > Plan K23 (Sistemas, Plan 2023) · Generado el **2026-12-25** · Motor `tools/planificador` v2.0.
 > Documento REGENERABLE: se rehace con `/carrera` (no editar a mano).
 
-## ⚠️ Datos: cosas a revisar
-
-- 🟠 CdD: figura como aprobada pero falta regularizar Sim; falta aprobar BD (equivalencia, excepción o dato viejo: revisá)
-
 ## Hoy
 
 - **Cursando:** AN
@@ -23,6 +19,8 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 | F2 | 2025 | ~1 años | 2 de 4 | 🟠 2 de 4 intentos usados: quedan 2 |
 | SSOO | 2022 | ~4 años | 0 de 4 | 🟠 contenido de hace 4 años: refrescar antes de rendir |
 | BD | 2023 | ~3 años | 0 de 4 | 🟢 |
+
+✨ **Promociones asumidas (sin final):** PPS — si alguna promoción se cae, sacale la marca y recalculá.
 
 ## Plan de finales
 
@@ -89,7 +87,7 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 
 ## Proyección de cursada (cuatrimestre por cuatrimestre)
 
-**Fecha estimada de graduación: 2029-09-22** (7 cuatrimestres, máx. 4 materias c/u).
+**Fecha estimada de graduación: 2029-07-27** (6 cuatrimestres, máx. 4 materias c/u).
 
 Piso teórico por correlativas: **3 cuatrimestres** (cadena crítica: CD → RD → ELEC5_1).
 
@@ -97,23 +95,22 @@ Piso teórico por correlativas: **3 cuatrimestres** (cadena crítica: CD → RD 
 |---|---|---|---|
 | **2C 2026 *(en curso)*** | AN | AN | 📌 AN (2027-02-10)<br>📌 SySL (2027-02-22) |
 | **1C 2027** | 📌 CD, 📌 IO, 📌 IyCS | CD, IO, IyCS | 📌 BD (2027-05-19, est.)<br>📌 F2 (2027-07-13, est.)<br>📌 SSOO (2027-07-27, est.) |
-| **2C 2027** | 📌 RD, 📌 SI, 📌 Sim, 📌 TpA | RD, SI, Sim, TpA | — |
+| **2C 2027** | 📌 RD, 📌 Sim, 📌 TpA | RD, Sim, TpA | — |
 | **1C 2028** | ELEC5_1, 📌 IA, 📌 PFinal, 📌 SSI | ELEC5_1, IA, SSI | — |
-| **2C 2028** | ELEC5_2, PFinal, 📌 PPS, 📌 SG | ELEC5_2, PFinal, PPS, SG | — |
-| **1C 2029** | ELEC5_3, ELEC5_4 | ELEC5_3, ELEC5_4 | — |
-| **2C 2029** | — | — | — |
+| **2C 2028** | ELEC5_2, ELEC5_3, PFinal, 📌 PPS, 📌 SG | ELEC5_2, ELEC5_3, PFinal, SG, ✨PPS | — |
+| **1C 2029** | ELEC5_4 | ELEC5_4 | — |
 
-La columna **Finales** lista solo los que adeudás hoy (materias ya cursadas o en curso). Hay **16 finales de materias todavía sin cursar** que no se muestran: el plan los sigue contando para la fecha de graduación (para verlos, `vista.finales_de_materias_sin_cursar: true` en `config.json`).
+La columna **Finales** lista solo los que adeudás hoy (materias ya cursadas o en curso). Hay **14 finales de materias todavía sin cursar** que no se muestran: el plan los sigue contando para la fecha de graduación (para verlos, `vista.finales_de_materias_sin_cursar: true` en `config.json`).
 
-Supuestos de la simulación: máximo 4 materias por cuatrimestre; se aprueba la cursada de todo lo que se cursa; se aprueba cada final en el primer intento; no hay inscripción a materias nuevas en un cuatrimestre ya empezado; las anuales arrancan en 1C; se respetan 12 cursada(s) y 5 final(es) fijados en el tablero.
+Supuestos de la simulación: máximo 4 materias por cuatrimestre; se aprueba la cursada de todo lo que se cursa; se aprueba cada final en el primer intento; no hay inscripción a materias nuevas en un cuatrimestre ya empezado; las anuales arrancan en 1C; no cuentan para recibirse (opcionales, solo entran si las fijás): SI; se acreditan sin ocupar cupo ni rendir final: PPS; Proyecto Final se rinde con todo el resto del plan aprobado; se respetan 11 cursada(s) y 5 final(es) fijados en el tablero.
 
 ### Escenarios (¿y si curso más/menos por cuatrimestre?)
 
 | Materias/cuatrimestre | Graduación | Cuatrimestres |
 |---|---|---|
-| 3 | 2029-12-11 | 7 |
-| 4 | 2029-09-22 | 7 |
-| 5 | 2029-05-19 | 6 |
+| 3 | 2029-12-01 | 7 |
+| 4 | 2029-07-27 | 6 |
+| 5 | 2029-02-22 | 5 |
 
 ## Objetivos declarados
 

@@ -47,7 +47,7 @@
 
   "cuatrimestres": {
     "_doc": "Ventanas de dictado (MM-DD). 1C ≈ fines de marzo–julio (2027: clases desde el 22/03), 2C ≈ agosto–noviembre.",
-    "1": { "inicio": "03-22", "fin": "07-15" },
+    "1": { "inicio": "03-22", "fin": "07-11" },
     "2": { "inicio": "08-01", "fin": "11-30" }
   },
 

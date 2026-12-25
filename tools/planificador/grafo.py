@@ -348,6 +348,8 @@ def validar(datos: DatosCarrera) -> Validacion:
     estado = datos.estado_inicial()
     for codigo in grafo.codigos():
         if estado.al_menos(codigo, "regularizada"):
+            if datos.materia(codigo).por_equivalencia:
+                continue  # reconocida por equivalencia: las correlativas no aplican
             disp = grafo.disponibilidad(codigo, estado)
             if not disp.puede:
                 v.problemas.append(

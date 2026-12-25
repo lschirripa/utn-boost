@@ -196,6 +196,41 @@ def elegibles_para(
 # --------------------------------------------------------------------------
 
 
+def faltan_para_rendir_ultima(datos: DatosCarrera, estado: EstadoAcademico, codigo: str) -> list[str]:
+    """Asignaturas del plan todavía sin aprobar que traban el final de `codigo`.
+
+    Aplica a las materias `rindeUltima` (Proyecto Final: "es condición para
+    rendir, aprobar todas las asignaturas previas del Plan de Estudios"). No
+    cuentan las opcionales ni las actividades que se acreditan (PPS).
+    """
+    return [
+        m.codigo
+        for m in datos.materias
+        if m.codigo != codigo and m.es_asignatura and not estado.al_menos(m.codigo, "aprobada")
+    ]
+
+
+def _con_ultimas_al_final(
+    datos: DatosCarrera, estado: EstadoAcademico, orden: list[str], cupo: int, pins: set[str]
+) -> list[str]:
+    """Recorta `orden` al cupo de la mesa dejando las `rindeUltima` en el último llamado.
+
+    Una materia que se rinde última entra en la mesa solo si todo lo que le
+    falta ya está aprobado o se rinde en un llamado anterior de esta misma
+    mesa; si no, espera a la siguiente. Un pin del tablero manda igual.
+    """
+    ultimas = [c for c in orden if datos.materia(c).rinde_ultima and c not in pins]
+    if not ultimas:
+        return orden[:cupo]
+    comunes = [c for c in orden if c not in ultimas]
+    for codigo in ultimas:
+        faltan = set(faltan_para_rendir_ultima(datos, estado, codigo))
+        antes = comunes[: max(cupo - 1, 0)]
+        if cupo >= 1 and faltan <= set(antes):
+            return antes + [codigo]
+    return comunes[:cupo]
+
+
 def asignar_ventana(
     datos: DatosCarrera,
     grafo: Grafo,
@@ -251,8 +286,9 @@ def asignar_ventana(
     orden = pins + declaradas + resto
 
     cupo = min(max(cupo_de_ventana(ventana, config), len(pins)), len(fechas))
+    seleccion = _con_ultimas_al_final(datos, estado, orden, cupo, set(pins))
     planificados: list[FinalPlanificado] = []
-    for indice, codigo in enumerate(orden[:cupo]):
+    for indice, codigo in enumerate(seleccion):
         materia = datos.materia(codigo)
         fecha = fechas[min(indice, len(fechas) - 1)]
         prep = preparacion(materia, fecha, config)

@@ -143,15 +143,18 @@ def seleccionar_materias(
     materias de la cadena crítica → recursadas pendientes → mayor impacto aguas
     abajo → nivel más bajo. `vetadas` (pins a otros cuatrimestres) no se tocan.
     """
-    if cupo <= 0:
-        return []
     config = datos.config
     arranque_anual = int(config.cursada["anual_empieza_en_cuatrimestre"])
     critica = set(_cadena_critica(grafo, estado))
     niveles = grafo.niveles_topologicos()
     vetadas = vetadas or set()
 
-    candidatas = [c for c in grafo.cursables(estado) if c not in en_curso and c not in vetadas]
+    # Las opcionales (Seminario del título intermedio) solo entran si se fijan a mano.
+    candidatas = [
+        c
+        for c in grafo.cursables(estado)
+        if c not in en_curso and c not in vetadas and not datos.materia(c).opcional
+    ]
     candidatas += [c for c in (recursables or []) if c not in en_curso and c not in vetadas]
     disponibles = []
     for codigo in candidatas:
@@ -172,7 +175,11 @@ def seleccionar_materias(
             codigo,
         )
 
-    return sorted(disponibles, key=clave)[:cupo]
+    # Las actividades (PPS) no ocupan cupo: entran siempre, además de las `cupo` materias.
+    ordenadas = sorted(disponibles, key=clave)
+    actividades = [c for c in ordenadas if datos.materia(c).actividad]
+    comunes = [c for c in ordenadas if not datos.materia(c).actividad]
+    return comunes[: max(cupo, 0)] + actividades
 
 
 # --------------------------------------------------------------------------
@@ -235,6 +242,24 @@ def proyectar(
         materia = datos.materia(codigo)
         cierre = fin_cuatrimestre(cuatri.siguiente() if materia.es_anual else cuatri, config)
         en_curso[codigo] = (inicio_cuatrimestre(cuatri, config), cierre, False)
+
+    def carga(codigos) -> int:
+        """Materias que ocupan cupo: las actividades (PPS) no cuentan."""
+        return sum(1 for c in codigos if not datos.materia(c).actividad)
+
+    def requeridas_pendientes() -> list[str]:
+        """Lo que falta para recibirse. Una opcional solo cuenta si ya está en marcha."""
+        return [
+            c
+            for c in grafo.codigos()
+            if not estado.al_menos(c, "aprobada")
+            and (
+                datos.materia(c).cuenta_para_recibirse
+                or c in en_curso
+                or estado.estado(c) in ("cursando", "regularizada")
+                or c in codigos_pin_cursada
+            )
+        ]
 
     proyeccion = Proyeccion(max_materias=tope)
     cadena = _cadena_critica(grafo, estado)
@@ -343,13 +368,13 @@ def proyectar(
                     )
                 anotar(codigo, es_pin=True)
 
-            if len(activas) + len(nuevas) > tope:
+            if carga(activas) + carga(nuevas) > tope:
                 proyeccion.violaciones.append(
                     {
                         "tipo": "cupo-excedido",
                         "codigo": ", ".join(fijadas),
                         "donde": actual.clave,
-                        "motivo": f"los pins llevan la carga a {len(activas) + len(nuevas)} materias (tope {tope})",
+                        "motivo": f"los pins llevan la carga a {carga(activas) + carga(nuevas)} materias (tope {tope})",
                     }
                 )
 
@@ -363,7 +388,7 @@ def proyectar(
                 grafo,
                 estado,
                 actual,
-                tope - len(activas) - len(nuevas),
+                tope - carga(activas) - carga(nuevas),
                 set(en_curso),
                 vetadas=codigos_pin_cursada - set(nuevas),
                 recursables=recursables,
@@ -436,8 +461,7 @@ def proyectar(
         if not periodo.vacio:
             proyeccion.periodos.append(periodo)
 
-        pendientes = [c for c in grafo.codigos() if not estado.al_menos(c, "aprobada")]
-        if not pendientes:
+        if not requeridas_pendientes():
             break
         actual = actual.siguiente()
 
@@ -451,10 +475,13 @@ def proyectar(
             }
         )
 
-    pendientes = tuple(sorted(c for c in grafo.codigos() if not estado.al_menos(c, "aprobada")))
+    pendientes = tuple(sorted(requeridas_pendientes()))
     proyeccion.pendientes = pendientes
     proyeccion.completa = not pendientes
-    fechas_aprobacion = list(estado.aprobada_desde.values())
+    # La graduación la marca lo último que hace falta: las opcionales no la corren.
+    fechas_aprobacion = [
+        f for c, f in estado.aprobada_desde.items() if datos.materia(c).cuenta_para_recibirse
+    ]
     proyeccion.graduacion = max(fechas_aprobacion) if fechas_aprobacion and proyeccion.completa else None
     proyeccion.cuatrimestres_restantes = len(proyeccion.periodos)
 
@@ -466,6 +493,23 @@ def proyectar(
         "no hay inscripción a materias nuevas en un cuatrimestre ya empezado",
         f"las anuales arrancan en {config.cursada['anual_empieza_en_cuatrimestre']}C",
     ]
+    opcionales = sorted(
+        m.codigo for m in datos.materias if m.opcional and not m.al_menos("aprobada")
+    )
+    actividades = sorted(
+        m.codigo for m in datos.materias if m.actividad and not m.al_menos("aprobada")
+    )
+    promovidas = [c for c in promovidas if c not in actividades]
+    if opcionales:
+        supuestos.append(
+            "no cuentan para recibirse (opcionales, solo entran si las fijás): " + ", ".join(opcionales)
+        )
+    if actividades:
+        supuestos.append(
+            "se acreditan sin ocupar cupo ni rendir final: " + ", ".join(actividades)
+        )
+    if any(m.rinde_ultima and not m.al_menos("aprobada") for m in datos.materias):
+        supuestos.append("Proyecto Final se rinde con todo el resto del plan aprobado")
     if promovidas:
         supuestos.append("promocionan por parciales (sin final): " + ", ".join(promovidas))
     if usar_pins and not manual.vacio:

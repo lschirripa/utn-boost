@@ -51,6 +51,19 @@ class Materia:
     intentos_final: int = 0  # finales ya rendidos y desaprobados de esta materia
     promocionable: bool | None = None  # la cátedra ofrece promoción (None = sin dato)
     asumir_promocion: bool = False  # el plan asume que promociona (sin final)
+    opcional: bool = False  # no hace falta para recibirse (p. ej. Seminario del título intermedio)
+    actividad: bool = False  # se acredita, no se cursa (PPS): sin cupo de cursada y sin final
+    rinde_ultima: bool = False  # su final exige todo el resto del plan aprobado (Proyecto Final)
+    por_equivalencia: bool = False  # aprobada/regularizada por equivalencia: no se le exigen correlativas
+
+    @property
+    def cuenta_para_recibirse(self) -> bool:
+        return not self.opcional
+
+    @property
+    def es_asignatura(self) -> bool:
+        """Materia común del plan: obligatoria y con cursada y final propios."""
+        return not self.opcional and not self.actividad
 
     @property
     def es_anual(self) -> bool:
@@ -513,6 +526,7 @@ class DatosCarrera:
             return False
         return (
             materia.asumir_promocion
+            or materia.actividad  # una actividad se acredita al cerrar: nunca tiene final
             or codigo in self.plan_manual.promociones
             or bool(self.config.cursada["asumir_promocion"])
         )
@@ -563,6 +577,10 @@ def parsear_materias(crudo: dict[str, Any], config: Config) -> tuple[Materia, ..
                 intentos_final=int(item.get("intentosFinal") or 0),
                 promocionable=None if promocionable is None else bool(promocionable),
                 asumir_promocion=bool(item.get("asumirPromocion", False)),
+                opcional=bool(item.get("opcional", False)),
+                actividad=bool(item.get("actividad", False)),
+                rinde_ultima=bool(item.get("rindeUltima", False)),
+                por_equivalencia=bool(item.get("porEquivalencia", False)),
             )
         )
     if not materias:

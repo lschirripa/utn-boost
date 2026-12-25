@@ -357,7 +357,14 @@ function columnaDeFecha(iso) {
 }
 
 /* ---------------- semántica ---------------- */
-const esPromo = c => S.promociones.includes(c);
+// Una actividad (PPS) se acredita al cerrar: nunca tiene final, sin pasar por la lista de promociones.
+const esPromo = c => S.promociones.includes(c) || !!porCodigo[c].actividad;
+// ¿Cuenta para recibirse? Una opcional (Seminario del título intermedio) solo si la ubicaste.
+const cuentaParaRecibirse = c => !porCodigo[c].opcional || !!S.cursadas[c];
+// Asignatura común del plan: obligatoria, con cursada y final propios.
+const esAsignatura = c => !porCodigo[c].opcional && !porCodigo[c].actividad;
+// Lo que tiene que estar aprobado antes de rendir una materia que va última (Proyecto Final).
+const previasDe = u => DATOS.materias.map(m => m.codigo).filter(c => c !== u && esAsignatura(c) && mat(c).estado !== "aprobada");
 const intentosDe = c => S.intentos[c] ?? (porCodigo[c].intentos || 0);
 const agotada = c => intentosDe(c) >= DATOS.config.intentosMaximo;
 const mat = c => porCodigo[c];
@@ -376,6 +383,7 @@ function necesitaCursada(c) {
 function necesitaFinal(c) {
   const m = mat(c);
   if (m.estado === "aprobada") return false;
+  if (m.opcional && m.estado === "bloqueada" && !S.cursadas[c]) return false; // opcional sin cursada: no hay final
   return !esPromo(c);
 }
 
@@ -427,6 +435,7 @@ function finalesEn(claveMesa) {
   const mesa = mesas[claveMesa];
   const clave = c => {
     if (S.fijadas.includes("f:" + c)) return "0" + c;
+    if (mat(c).rindeUltima) return "2" + c;   // va en el último llamado de la mesa
     const f = fechasMotor[c];
     return "1" + (f && mesa.fechas.includes(f) ? f : "9999") + c;
   };
@@ -453,20 +462,35 @@ function aprobadaParaCursar(c) {
 function acomodarOcultos() {
   if (UI.futuros) return;
   const cierre = c => S.cursadas[c] ? cierreDeCursada(c, S.cursadas[c]) : null;
-  const orden = c => (cierre(c) || "9999") + c;
+  const orden = c => (mat(c).rindeUltima ? "1" : "0") + (cierre(c) || "9999") + c;
   const codigos = DATOS.materias.map(m => m.codigo).filter(c => esFuturo(c) && necesitaFinal(c))
     .sort((a, b) => orden(a) < orden(b) ? -1 : 1);
   const comunes = DATOS.mesas.filter(m => !m.especial).sort((a, b) => a.desde < b.desde ? -1 : 1);
+  // Fecha en que queda aprobado todo lo que una materia "última" necesita; null = algo no está en el plan.
+  const previasListas = u => {
+    let max = "0000-01-01";
+    for (const p of previasDe(u)) { const a = aprobadaEn(p); if (!a) return null; if (a > max) max = a; }
+    return max;
+  };
   for (const c of codigos) {
     const fin = cierre(c);
     const clave = S.finales[c];
-    if (fin && clave && mesas[clave] && fechaDeLlamado(c, clave) >= fin) continue;
+    const ultima = mat(c).rindeUltima;
+    const listas = ultima ? previasListas(c) : "0000-01-01";
+    const sirve = k => mesas[k] && fechaDeLlamado(c, k) >= fin && (!ultima || (listas && fechaDeLlamado(c, k) > listas));
+    if (fin && clave && sirve(clave)) continue;
     delete S.finales[c];
     S.fijadas = S.fijadas.filter(f => f !== "f:" + c);
-    if (!fin) continue;
+    if (!fin || (ultima && !listas)) continue;
     const candidatas = comunes.filter(m => m.fechas[0] >= fin);
-    const destino = candidatas.find(m => finalesEn(m.clave).length < m.llamados) || candidatas[0];
-    if (destino) S.finales[c] = destino.clave;
+    let destino = null;
+    for (const m of candidatas) {
+      if (finalesEn(m.clave).length >= m.llamados) continue;
+      S.finales[c] = m.clave;
+      if (sirve(m.clave)) { destino = m; break; }
+      delete S.finales[c];
+    }
+    if (!destino && !ultima && candidatas[0]) S.finales[c] = candidatas[0].clave;
   }
 }
 
@@ -515,7 +539,7 @@ function validar() {
   for (const bloque of cuatris) {
     let carga = bloque.actual ? cursandoAhora.length : 0;
     for (const [c, q] of Object.entries(S.cursadas)) {
-      if (!necesitaCursada(c)) continue;
+      if (!necesitaCursada(c) || mat(c).actividad) continue;   // una actividad (PPS) no ocupa cupo
       if (q === bloque.clave || continuaEn(c, bloque)) carga++;
     }
     bloque._carga = carga;
@@ -540,6 +564,11 @@ function validar() {
     if (!regDesde) marca(c, "err", "no llega regularizada: ubicá antes su cursada", "f");
     else if (regDesde > fecha) marca(c, "err", `la cursada cierra el ${fmt(regDesde)}, después de esta mesa`, "f");
     if (rec && fecha < rec) marca(c, "err", `recursada: recién puede rendir después del ${fmt(rec)}`, "f");
+    if (mat(c).rindeUltima) {
+      const traban = previasDe(c).filter(p => { const a = aprobadaEn(p); return !a || a >= fecha; });
+      if (traban.length)
+        marca(c, "err", `se rinde con todo el resto aprobado: para el ${fmt(fecha)} todavía falta ${traban.slice(0, 5).join(", ")}${traban.length > 5 ? "…" : ""}`, "f");
+    }
     if (oculto(c)) continue;   // tentativo y fuera de la vista: sin avisos de mesa ni de preparación
     if (mesa.especial) marca(c, "warn", "mesa especial: aplican pocas materias, confirmá que la tuya entra", "f");
     if (!agotada(c) && intentosDe(c) === DATOS.config.intentosMaximo - 1)
@@ -570,7 +599,7 @@ function validar() {
   // Graduación estimada + pendientes.
   let grad = "0000-01-01"; let pendientes = [];
   for (const m of DATOS.materias) {
-    if (m.estado === "aprobada") continue;
+    if (m.estado === "aprobada" || !cuentaParaRecibirse(m.codigo)) continue;
     const aEn = aprobadaEn(m.codigo);
     const tieneErr = (errs[m.codigo] || []).some(e => e.nivel === "err");
     if (!aEn || tieneErr) pendientes.push(m.codigo);
@@ -697,13 +726,17 @@ function tarjetaCursada(c) {
       <span class="cod">${c}</span>
       ${m.anual ? '<span class="tag">anual</span>' : ""}
       ${rec ? '<span class="tag rojo">recursar</span>' : ""}
+      ${m.opcional ? '<span class="tag" title="No hace falta para recibirte: solo cuenta si la ubicás en un cuatrimestre">opcional</span>' : ""}
+      ${m.actividad ? '<span class="tag" title="Se acredita: no ocupa cupo de cursada ni tiene final">sin cupo</span>' : ""}
       <span class="sep"></span>
-      <button class="promobtn ${esPromo(c) ? "on" : ""}" title="Asumir promoción por parciales (sin final)">✨</button>
+      ${m.actividad ? "" : `<button class="promobtn ${esPromo(c) ? "on" : ""}" title="Asumir promoción por parciales (sin final)">✨</button>`}
       <button class="pinbtn ${fija ? "on" : ""}" title="Fijada: va al export y el motor la respeta">📌</button>
     </div>
     <span class="nom">${m.nombre}</span>`,
-    `${m.nombre} — nivel ${m.nivel}` + (m.anual ? " · ANUAL (2 cuatrimestres)" : ""));
-  div.querySelector(".promobtn").onclick = () => togglePromo(c);
+    `${m.nombre} — nivel ${m.nivel}` + (m.anual ? " · ANUAL (2 cuatrimestres)" : "")
+      + (m.opcional ? " · OPCIONAL (no cuenta para recibirte)" : "") + (m.actividad ? " · se acredita, sin cupo ni final" : ""));
+  const promo = div.querySelector(".promobtn");
+  if (promo) promo.onclick = () => togglePromo(c);
   div.querySelector(".pinbtn").onclick = () => toggleFija("c:" + c);
   return div;
 }

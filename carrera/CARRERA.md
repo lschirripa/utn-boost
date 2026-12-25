@@ -133,6 +133,10 @@ acomodás. Se abre en cualquier navegador, sin internet ni servidor.
       "intentosFinal": 0,          // opcional: finales ya desaprobados de esta materia
       "promocionable": true,       // opcional: la cátedra ofrece promoción (solo informativo: NO saca el final del plan)
       "asumirPromocion": false,    // opcional: el plan asume que promocionás (sin final)
+      "opcional": true,            // opcional: NO hace falta para recibirse (Seminario Integrador, del título intermedio). Se ve en el tablero, pero solo se cursa si la fijás
+      "actividad": true,           // opcional: se acredita, no se cursa (PPS): no ocupa cupo de cursada ni tiene final
+      "rindeUltima": true,         // opcional: su final exige todo el resto del plan aprobado (Proyecto Final)
+      "porEquivalencia": true,     // opcional: aprobada por equivalencia; el validador no le exige correlativas
       "regularidadHasta": "2027-03-01" // opcional: solo se usa si vigencia modo "anios"
     }
   ]
@@ -246,7 +250,16 @@ condiciones explícitas) / ❌ inalcanzable (con qué haría falta cambiar).
    abril/octubre como mesas especiales que no se auto-asignan.
 7. **Electivas:** requisito acumulado por nivel — en horas cátedra anuales (una electiva cuatrimestral = 3 h): N3: 3 h, N4: 9 h, N5: 20 h (K23 en FRBA: 1 + 2 + 4 electivas)
    (configurable en `electivas.horas_requeridas_por_nivel`).
-8. **Pins del tablero:** lo fijado en `plan-manual.json` manda sobre lo
+8. **Opcionales, actividades y Proyecto Final** (Ord. 1877/1878 y página del plan 2023):
+   - una materia `opcional` (Seminario Integrador, del título intermedio) no
+     cuenta para la graduación ni se agenda sola: queda en "sin ubicar" y solo
+     entra si la fijás en un cuatrimestre;
+   - una `actividad` (PPS, 200 h acreditables) entra apenas cumple sus
+     correlativas, sin ocupar cupo y sin final;
+   - una materia `rindeUltima` (Proyecto Final) rinde su final recién cuando
+     todo el resto de las asignaturas está aprobado: va en el último llamado
+     de la mesa o espera a la siguiente.
+9. **Pins del tablero:** lo fijado en `plan-manual.json` manda sobre lo
    sugerido. Un pin que rompe una regla se ejecuta igual pero queda reportado
    como violación (en el tablero, en plan-carrera.md y en el JSON).
 
