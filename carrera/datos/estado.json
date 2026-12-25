@@ -1,15 +1,15 @@
 {
-  "plan": "K08 (Sistemas)",
+  "plan": "K23 (Sistemas, Plan 2023)",
   "career": "Ingeniería en Sistemas de Información",
   "summary": {
-    "average": 7.89,
-    "overallProgress": "48%",
+    "average": 7.96,
+    "overallProgress": "53%",
     "counts": {
       "aprobadas": 24,
       "regularizadas": 4,
       "cursando": 1,
-      "bloqueadas": 12,
-      "total": 41
+      "bloqueadas": 16,
+      "total": 45
     }
   },
   "subjects": [
@@ -27,7 +27,7 @@
       "level": 1,
       "status": "aprobada",
       "grade": 8,
-      "year": 2021
+      "year": 2020
     },
     {
       "code": "LyED",
@@ -127,7 +127,8 @@
       "status": "regularizada",
       "grade": null,
       "year": 2025,
-      "slug": "fisica-2"
+      "slug": "fisica-2",
+      "intentosFinal": 2
     },
     {
       "code": "SSOO",
@@ -213,13 +214,13 @@
     },
     {
       "code": "ELEC_QA",
-      "name": "Química Ambiental",
+      "name": "Química Ambiental (equiv. Química plan 2008)",
       "level": 3,
       "status": "aprobada",
       "grade": 9,
       "year": 2019,
       "elective": true,
-      "electiveHours": 40
+      "electiveHours": 3
     },
     {
       "code": "RD",
@@ -284,17 +285,17 @@
     },
     {
       "code": "ELEC_UX",
-      "name": "UX/UI",
+      "name": "Experiencia de Usuario y Accesibilidad",
       "level": 4,
       "status": "aprobada",
-      "grade": 8,
+      "grade": 9,
       "year": 2026,
       "elective": true,
       "electiveHours": 3
     },
     {
       "code": "ELEC_TH",
-      "name": "Gestión Talento Humano",
+      "name": "Gestión del Talento Humano",
       "level": 4,
       "status": "aprobada",
       "grade": 9,
@@ -363,6 +364,50 @@
       "promocionable": true,
       "grade": null,
       "year": null
+    },
+    {
+      "code": "ELEC5_1",
+      "name": "Electiva de 5º nivel (1 de 4, a elegir)",
+      "level": 5,
+      "status": "bloqueada",
+      "promocionable": true,
+      "grade": null,
+      "year": null,
+      "elective": true,
+      "electiveHours": 3
+    },
+    {
+      "code": "ELEC5_2",
+      "name": "Electiva de 5º nivel (2 de 4, a elegir)",
+      "level": 5,
+      "status": "bloqueada",
+      "promocionable": true,
+      "grade": null,
+      "year": null,
+      "elective": true,
+      "electiveHours": 3
+    },
+    {
+      "code": "ELEC5_3",
+      "name": "Electiva de 5º nivel (3 de 4, a elegir)",
+      "level": 5,
+      "status": "bloqueada",
+      "promocionable": true,
+      "grade": null,
+      "year": null,
+      "elective": true,
+      "electiveHours": 3
+    },
+    {
+      "code": "ELEC5_4",
+      "name": "Electiva de 5º nivel (4 de 4, a elegir)",
+      "level": 5,
+      "status": "bloqueada",
+      "promocionable": true,
+      "grade": null,
+      "year": null,
+      "elective": true,
+      "electiveHours": 3
     }
   ]
 }

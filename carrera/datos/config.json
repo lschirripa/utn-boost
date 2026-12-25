@@ -46,8 +46,8 @@
   },
 
   "cuatrimestres": {
-    "_doc": "Ventanas de dictado (MM-DD). 1C ≈ marzo–julio, 2C ≈ agosto–noviembre.",
-    "1": { "inicio": "03-01", "fin": "07-15" },
+    "_doc": "Ventanas de dictado (MM-DD). 1C ≈ fines de marzo–julio (2027: clases desde el 22/03), 2C ≈ agosto–noviembre.",
+    "1": { "inicio": "03-22", "fin": "07-15" },
     "2": { "inicio": "08-01", "fin": "11-30" }
   },
 
@@ -66,8 +66,8 @@
   },
 
   "electivas": {
-    "_doc": "Horas de electivas acumuladas requeridas al llegar a cada nivel. Los valores vienen del tracker original (N3 6, N4 12, N5 24).",
-    "horas_requeridas_por_nivel": { "3": 6, "4": 12, "5": 24 }
+    "_doc": "Horas de electivas ACUMULADAS requeridas al llegar a cada nivel, en horas cátedra ANUALES (una electiva cuatrimestral de 6 h semanales = 3 h anuales). Plan K23 en FRBA: 20 h en total = 1 electiva de 3º + 2 de 4º + 4 de 5º nivel (módulo 'Electivas K23 - 20 hs' de SIU Guaraní y página del plan 2023).",
+    "horas_requeridas_por_nivel": { "3": 3, "4": 9, "5": 20 }
   },
 
   "duracion_por_materia": {

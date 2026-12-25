@@ -38,7 +38,7 @@ carrera/
   plan-carrera.md       ← EL PLAN generado (verdad canónica legible, regenerable)
   datos/                ← LO QUE EDITÁS VOS
     estado.json         ← estado académico (se actualiza al aprobar/regularizar algo)
-    correlativas.json   ← correlatividades del plan K08 (casi nunca cambia)
+    correlativas.json   ← correlatividades del plan K23 (Plan 2023, Ord. 1877/1878) (casi nunca cambia)
     calendario.json     ← fechas del cuatrimestre en curso (se recarga cada cuatri)
     objetivos.json      ← tus targets ("AM2 en sep", "recibirme en 2028")
     plan-manual.json    ← lo que FIJASTE en el tablero (lo exporta tablero.html)
@@ -115,7 +115,7 @@ acomodás. Se abre en cualquier navegador, sin internet ni servidor.
 
 ```jsonc
 {
-  "plan": "K08 (Sistemas)",
+  "plan": "K23 (Sistemas, Plan 2023)",
   "career": "Ingeniería en Sistemas de Información",
   "summary": { ... },              // opcional; si está, el validador lo cruza contra subjects
   "subjects": [
@@ -244,7 +244,7 @@ condiciones explícitas) / ❌ inalcanzable (con qué haría falta cambiar).
 6. **Dos cuatrimestres por año** (1C mar–jul, 2C ago–nov, configurable) y las
    **8 mesas anuales reales** de la plantilla (ver tabla de arriba), con
    abril/octubre como mesas especiales que no se auto-asignan.
-7. **Electivas:** requisito acumulado por nivel — N3: 6 h, N4: 12 h, N5: 24 h
+7. **Electivas:** requisito acumulado por nivel — en horas cátedra anuales (una electiva cuatrimestral = 3 h): N3: 3 h, N4: 9 h, N5: 20 h (K23 en FRBA: 1 + 2 + 4 electivas)
    (configurable en `electivas.horas_requeridas_por_nivel`).
 8. **Pins del tablero:** lo fijado en `plan-manual.json` manda sobre lo
    sugerido. Un pin que rompe una regla se ejecuta igual pero queda reportado
@@ -269,7 +269,7 @@ condiciones explícitas) / ❌ inalcanzable (con qué haría falta cambiar).
 | | `usar_mesas_especiales` | false | Si el motor puede sugerir en abril/octubre |
 | `cursada` | `max_materias_por_cuatrimestre` | 5 | Cupo de la proyección |
 | | `asumir_promocion` | false | Default global (mejor marcar materia por materia) |
-| `electivas` | `horas_requeridas_por_nivel` | 6/12/24 | Requisito acumulado N3/N4/N5 |
+| `electivas` | `horas_requeridas_por_nivel` | 3/9/20 | Requisito acumulado N3/N4/N5 |
 | `scoring` | `pesos` | 0.25/0.35/0.25/0.15 | urgencia/impacto/proximidad/esfuerzo |
 | | `horizonte_antiguedad_anios` | 6 | A cuántos años de cursada la urgencia por olvido es máxima |
 | `horizonte` | `max_cuatrimestres` | 24 | Techo de la simulación |

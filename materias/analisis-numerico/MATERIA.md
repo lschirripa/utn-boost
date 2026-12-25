@@ -3,7 +3,7 @@
 - **Slug:** `analisis-numerico`
 - **Estado:** cursando
 - **Año/cuatrimestre:** 2026 · 2do cuatrimestre (clases los martes; profesor del repaso: Ing. Juan Paoli)
-- **Carrera/facultad:** Ingeniería en Sistemas de Información · UTN.BA (plan K08, nivel 3; la materia es la ex "Matemática Superior", los exámenes viejos llevan ese nombre o "Modelos Numéricos")
+- **Carrera/facultad:** Ingeniería en Sistemas de Información · UTN.BA (plan K23, nivel 3; la materia es la ex "Matemática Superior", los exámenes viejos llevan ese nombre o "Modelos Numéricos")
 
 ## Evaluaciones
 

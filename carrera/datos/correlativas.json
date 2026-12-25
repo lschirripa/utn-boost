@@ -27,5 +27,9 @@
   { "code": "GG", "requiresRegularized": ["Leg","AdmSI"], "requiresApproved": ["ECO"] },
   { "code": "SG", "requiresRegularized": ["ECO","IO"], "requiresApproved": ["DSI"] },
   { "code": "SSI", "requiresRegularized": ["RD","AdmSI"], "requiresApproved": ["DdS","CD"] },
-  { "code": "PPS", "requiresRegularized": ["IyCS","AdmSI","RD"], "requiresApproved": ["Inglés2","DdS","DSI"] }
+  { "code": "PPS", "requiresRegularized": ["IyCS","AdmSI","RD"], "requiresApproved": ["Inglés2","DdS","DSI"] },
+  { "code": "ELEC5_1", "requiresRegularized": ["RD","AdmSI","Sim","IyCS"], "requiresApproved": ["DSI","SSOO","BD"] },
+  { "code": "ELEC5_2", "requiresRegularized": ["RD","AdmSI","Sim","IyCS"], "requiresApproved": ["DSI","SSOO","BD"] },
+  { "code": "ELEC5_3", "requiresRegularized": ["RD","AdmSI","Sim","IyCS"], "requiresApproved": ["DSI","SSOO","BD"] },
+  { "code": "ELEC5_4", "requiresRegularized": ["RD","AdmSI","Sim","IyCS"], "requiresApproved": ["DSI","SSOO","BD"] }
 ]

@@ -4,19 +4,35 @@ PRODID:-//utn-boost//planificador-carrera//ES
 CALSCALE:GREGORIAN
 X-WR-CALNAME:Plan de carrera (utn-boost)
 BEGIN:VEVENT
-UID:utn-boost-an-2026-12-22-final
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
+UID:utn-boost-an-2027-02-10-final
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
 SUMMARY:🎓 Final AN — Análisis Numérico
-DESCRIPTION:Ventana dic-22 2026. Score 68.8. 68.8/100 = urgencia 5 + impacto 32.9 + proximidad 24.7 + esfuerzo 6.2
+DESCRIPTION:Ventana feb-mar 2027. Score 55.4. 55.4/100 = urgencia 5 + impacto 22.4 + proximidad 21.8 + esfuerzo 6.2
 END:VEVENT
 BEGIN:VEVENT
-UID:utn-boost-an-2026-12-22-prep
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261208
-DTEND;VALUE=DATE:20261209
-SUMMARY:📚 Arrancar AN (final el 2026-12-22)
+UID:utn-boost-an-2027-02-10-prep
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:📚 Arrancar AN (final el 2027-02-10)
 DESCRIPTION:35 h estimadas en ~14 días (default por nivel 3 (config.json)).
+END:VEVENT
+BEGIN:VEVENT
+UID:utn-boost-sysl-2027-02-22-final
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:🎓 Final SySL — Sintaxis y Semántica de Lenguajes
+DESCRIPTION:Ventana feb-mar 2027. Score 76.2. 76.2/100 = urgencia 20.8 + impacto 29.4 + proximidad 21 + esfuerzo 5
+END:VEVENT
+BEGIN:VEVENT
+UID:utn-boost-sysl-2027-02-22-prep
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:📚 Arrancar SySL (final el 2027-02-22)
+DESCRIPTION:40 h estimadas en ~17 días (default por nivel 2 (config.json)).
 END:VEVENT
 END:VCALENDAR
