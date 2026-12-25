@@ -21,7 +21,6 @@ O directo por CLI (mismo motor):
 ```bash
 venv/bin/python -m tools.planificador.cli plan
 venv/bin/python -m tools.planificador.cli tablero     # regenerar solo el tablero arrastrable
-venv/bin/python -m tools.planificador.cli escenarios  # comparador visual de escenarios (¿y si…?)
 venv/bin/python -m tools.planificador.cli ranking -v
 venv/bin/python -m tools.planificador.cli proyeccion --max 4
 venv/bin/python -m tools.planificador.cli objetivos
@@ -43,11 +42,9 @@ carrera/
     calendario.json     ← fechas del cuatrimestre en curso (se recarga cada cuatri)
     objetivos.json      ← tus targets ("AM2 en sep", "recibirme en 2028")
     plan-manual.json    ← lo que FIJASTE en el tablero (lo exporta tablero.html)
-    escenarios.json     ← los "¿y si…?" del comparador: cada uno pisa estado/pins/tope sobre los datos actuales
     config.json         ← parámetros de reglas, con defaults documentados
   exports/              ← regenerables, no editar a mano
     tablero.html        ← EL TABLERO arrastrable: editor visual del plan
-    comparador-escenarios.html ← escenarios en una sola vista (lista + tablero por cuatrimestre) y, abajo, hasta qué mesa llega cada final y qué cursada no se puede correr
     plan-carrera.json   ← salida estructurada completa (para otras apps)
     plan-carrera.html   ← vista visual: Gantt + proyección + mapa de correlativas
     plan-carrera.ics    ← calendario (finales, arranques de preparación, parciales)
@@ -78,6 +75,18 @@ acomodás. Se abre en cualquier navegador, sin internet ni servidor.
   anterior: sus finales son los que habilitan la cursada del 1C). Toda la carrera
   entra en una pantalla: se muestran las columnas con algo + una libre para correr
   cosas hacia adelante.
+- **Días de cursada.** Cada columna suma los días por semana de sus materias
+  (`diasSemana`) y avisa si pasan los disponibles (selector **días/semana**: 5 =
+  lunes a viernes, 6 = con sábado; default en `config.json` → `cursada.dias_por_semana`).
+  El motor tampoco arma solo una semana que no entra.
+- **Tope por cuatrimestre.** Los botones − / + de cada columna le dan un tope
+  propio (p. ej. 6 materias en un cuatrimestre de electivas).
+- **Abajo, "qué sostiene este plan"** (se recalcula con cada cambio): 🔒 lo que no
+  tiene margen (regularizar, finales y cursadas que si se corren rompen una
+  correlativa o atrasan la fecha), ⏳ lo que se puede atrasar y hasta cuándo, y ⇄
+  los pares de cursadas que da igual intercambiar. Cada prueba mueve una sola cosa
+  sobre el tablero tal como está; no hay planes de contingencia aparte: el plan
+  se rehace cuando cargás una nota o un final desaprobado.
 - **Arrastrás** cursadas entre columnas y finales entre mesas (o a "sin ubicar"
   para sacarlos del plan). **Clic en una tarjeta** abre el detalle: avisos, qué
   pide y qué destraba, finales desaprobados y un selector "mover a" (la
@@ -140,6 +149,7 @@ acomodás. Se abre en cualquier navegador, sin internet ni servidor.
       "actividad": true,           // opcional: se acredita, no se cursa (PPS): no ocupa cupo de cursada ni tiene final
       "rindeUltima": true,         // opcional: su final exige todo el resto del plan aprobado (Proyecto Final)
       "porEquivalencia": true,     // opcional: aprobada por equivalencia; el validador no le exige correlativas
+      "diasSemana": 2,             // opcional (default 1): días por semana que se cursa. En Sistemas FRBA, 6 hs cátedra semanales = 1 día y 8 hs = 2 días
       "regularidadHasta": "2027-03-01" // opcional: solo se usa si vigencia modo "anios"
     }
   ]
@@ -206,7 +216,8 @@ candidatas o fijes en el tablero (configurable con `finales.usar_mesas_especiale
   "promociones": ["GG"],                  // se asume que promocionan (sin final)
   "intentosFinal": { "SySL": 2 },         // finales desaprobados (pisa estado.json)
   "maxMateriasPorCuatrimestre": 4,        // opcional: tope elegido en el tablero
-  "topesPorCuatrimestre": {"1C-2028": 6} // opcional: tope propio de un cuatrimestre (botones − / + de cada columna del tablero)
+  "topesPorCuatrimestre": {"1C-2028": 6}, // opcional: tope propio de un cuatrimestre (botones − / + de cada columna del tablero)
+  "diasPorSemana": 6                      // opcional: días por semana que podés cursar (5 = lunes a viernes, 6 = con sábado)
 }
 ```
 

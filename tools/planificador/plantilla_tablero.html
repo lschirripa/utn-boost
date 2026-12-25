@@ -194,6 +194,17 @@ body.resaltando .tarjeta.rel-mismo { opacity: 1; box-shadow: 0 0 0 2px var(--tin
 body.resaltando .tarjeta.rel-pre { opacity: 1; box-shadow: 0 0 0 2px var(--violeta); }
 body.resaltando .tarjeta.rel-pos { opacity: 1; box-shadow: 0 0 0 2px var(--ok); }
 
+.requisitos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: .8rem; }
+.requisitos .caja { border: 1px solid var(--linea); border-radius: 8px; padding: .5rem .65rem; font-size: .78rem; }
+.requisitos h2 { font-size: .85rem; margin: 0 0 .1rem; }
+.requisitos .bajada { color: var(--suave); font-size: .72rem; margin: 0 0 .35rem; }
+.requisitos ul { list-style: none; margin: 0; padding: 0; }
+.requisitos li { padding: .22rem 0; border-top: 1px solid var(--linea); }
+.requisitos li:first-child { border-top: 0; }
+.requisitos .porque { color: var(--suave); font-size: .72rem; display: block; }
+.requisitos .vacio { color: var(--suave); }
+.requisitos .pie { grid-column: 1 / -1; color: var(--suave); font-size: .72rem; margin: 0; }
+@media (max-width: 900px) { .requisitos { grid-template-columns: 1fr; } }
 .leyenda { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .72rem; color: var(--suave); margin-top: .9rem; }
 .leyenda .cuad { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: .3rem; vertical-align: -1px; }
 footer { margin-top: 1.4rem; color: var(--suave); font-size: .74rem; border-top: 1px solid var(--linea); padding-top: .7rem; }
@@ -222,6 +233,9 @@ dialog pre {
   <button class="stat" id="statAvisos" title="Mostrar u ocultar el detalle de los avisos">…</button>
   <label class="stat" title="Tope de materias por cuatrimestre">materias/cuatri
     <select id="selMax"></select>
+  </label>
+  <label class="stat" title="Días por semana que podés cursar: 5 = lunes a viernes, 6 = también sábado">días/semana
+    <select id="selDias"><option>3</option><option>4</option><option>5</option><option>6</option></select>
   </label>
   <label class="stat" title="Abril y octubre: aplican pocas materias. Ocultas salvo que tengan un final ubicado."><input type="checkbox" id="chkEspeciales">mesas especiales</label>
   <label class="stat" id="lblFuturos" title="Finales de materias que todavía no cursaste. Destildado se ven solo los que adeudás: los otros se acomodan solos después de cada cursada y siguen contando para la fecha de graduación."><input type="checkbox" id="chkFuturos">finales sin cursar <span id="cntFuturos"></span></label>
@@ -253,6 +267,8 @@ dialog pre {
 </div>
 
 <div class="tablero" id="tablero"></div>
+
+<section class="requisitos" id="requisitos" aria-live="polite"></section>
 
 <div class="leyenda">
   <span><span class="cuad" style="background:var(--cur)"></span>cursada</span>
@@ -313,7 +329,7 @@ const UI = { especiales: false, futuros: DATOS.config.mostrarFinalesSinCursar !=
 function estadoDesde(base, conPins) {
   const s = {
     cursadas: { ...base.cursadas }, finales: { ...base.finales },
-    promociones: [], intentos: {}, fijadas: [], maxMaterias: DATOS.config.maxMaterias, topes: {},
+    promociones: [], intentos: {}, fijadas: [], maxMaterias: DATOS.config.maxMaterias, topes: {}, dias: DATOS.config.diasPorSemana,
   };
   DATOS.materias.forEach(m => {
     if (m.intentos) s.intentos[m.codigo] = m.intentos;
@@ -340,7 +356,7 @@ const estadoSugerido = () => estadoDesde(DATOS.sugerencia, false);
 
 function firmaDe(s) {
   const ord = o => Object.entries(o).sort();
-  return JSON.stringify([ord(s.cursadas), ord(s.finales), [...s.promociones].sort(), ord(s.intentos), [...s.fijadas].sort(), s.maxMaterias, ord(s.topes || {})]);
+  return JSON.stringify([ord(s.cursadas), ord(s.finales), [...s.promociones].sort(), ord(s.intentos), [...s.fijadas].sort(), s.maxMaterias, ord(s.topes || {}), s.dias]);
 }
 // Identifica contra qué plan generado se hizo un borrador: si /carrera regeneró, el borrador viejo no aplica.
 const BASE = JSON.stringify([DATOS.meta.hoy, DATOS.plan, DATOS.pins]);
@@ -543,11 +559,14 @@ function validar() {
   // Cupos por cuatrimestre (cursando actuales + colocadas + anuales que continúan).
   for (const bloque of cuatris) {
     let carga = bloque.actual ? cursandoAhora.length : 0;
+    let dias = bloque.actual ? cursandoAhora.reduce((n, c) => n + (mat(c).diasSemana || 1), 0) : 0;
     for (const [c, q] of Object.entries(S.cursadas)) {
       if (!necesitaCursada(c) || mat(c).actividad) continue;   // una actividad (PPS) no ocupa cupo
-      if (q === bloque.clave || continuaEn(c, bloque)) carga++;
+      if (q === bloque.clave || continuaEn(c, bloque)) { carga++; dias += mat(c).diasSemana || 1; }
     }
-    bloque._carga = carga;
+    bloque._carga = carga; bloque._dias = dias;
+    if (dias > S.dias && !bloque.actual)
+      globales.push({ nivel: "warn", msg: `${bloque.etiqueta}: ${dias} días de cursada por semana (tenés ${S.dias} disponibles)` });
     if (carga > topeDe(bloque.clave))
       globales.push({ nivel: "warn", msg: `${bloque.etiqueta}: ${carga} materias (tope ${topeDe(bloque.clave)})` });
   }
@@ -619,8 +638,123 @@ let V = null; // última validación
 const avisosDe = (c, tipo) => (V.errs[c] || []).filter(e => e.tipo === tipo);
 const nivelDe = lista => lista.some(e => e.nivel === "err") ? "err" : lista.some(e => e.nivel === "warn") ? "warn" : "";
 
+/* ---------------- qué sostiene este plan ---------------- */
+// Prueba un cambio sobre una copia del tablero y devuelve su validación. Los finales de materias
+// sin cursar se acomodan solos (como cuando están ocultos) para que mover una cursada arrastre el suyo.
+function probar(mutar) {
+  const guardado = S, futuros = UI.futuros;
+  S = JSON.parse(JSON.stringify(S)); UI.futuros = false;
+  try {
+    mutar(S);
+    // Los finales de materias sin cursar que no fijaste se reubican todos: así mover una cosa
+    // no deja el resto encadenado a mesas que ya no le sirven.
+    for (const c of Object.keys(S.finales)) if (esFuturo(c) && !S.fijadas.includes("f:" + c)) delete S.finales[c];
+    acomodarOcultos();
+    return validar();
+  }
+  finally { S = guardado; UI.futuros = futuros; }
+}
+const cuantosErr = v => Object.values(v.errs).flat().filter(e => e.nivel === "err").length;
+const mensajes = v => { const l = []; for (const [c, es] of Object.entries(v.errs)) for (const e of es) if (e.nivel === "err") l.push(`${c}: ${e.msg}`); return l; };
+function analizar() {
+  const base = probar(() => {});
+  if (!base.grad) return null;
+  const errBase = cuantosErr(base), msgBase = new Set(mensajes(base)), globBase = new Set(base.globales.map(g => g.msg));
+  const sirve = v => v.grad && v.grad <= base.grad && cuantosErr(v) <= errBase && v.globales.every(g => globBase.has(g.msg));
+  const porque = v => {
+    const nuevo = mensajes(v).find(m => !msgBase.has(m));
+    if (nuevo) return nuevo;
+    if (!v.grad) return "queda algo sin resolver en el plan";
+    if (v.grad > base.grad) return `te recibirías el ${fmt(v.grad)} en vez del ${fmt(base.grad)}`;
+    const g = v.globales.find(x => !globBase.has(x.msg));
+    return g ? g.msg : "rompe el plan";
+  };
+  const R = { grad: base.grad, regularizar: [], finales: [], cursadas: [], canjes: [] };
+
+  // Cursadas en curso: quién las necesita cerradas.
+  for (const c of cursandoAhora) {
+    const la = Object.keys(S.cursadas).filter(x => necesitaCursada(x) && correl[x] && (correl[x].reg.includes(c) || correl[x].apr.includes(c)));
+    if (la.length) R.regularizar.push({ c, necesitan: la.map(x => `${x} (${cuatris[idxCuatri[S.cursadas[x]]]?.etiqueta || "?"})`) });
+  }
+  // Finales que adeudás: hasta qué mesa pueden correrse sin tocar nada más.
+  const comunes = DATOS.mesas.filter(m => !m.especial).sort((a, b) => a.desde < b.desde ? -1 : 1);
+  for (const c of Object.keys(S.finales)) {
+    if (!necesitaFinal(c) || esFuturo(c) || !mesas[S.finales[c]]) continue;
+    const actual = mesas[S.finales[c]];
+    let limite = actual, motivo = null;
+    for (const m of comunes.filter(x => x.desde > actual.desde).slice(0, 14)) {
+      const v = probar(s => { s.finales[c] = m.clave; });
+      if (!sirve(v)) { motivo = porque(v); break; }
+      limite = m;
+    }
+    R.finales.push({ c, actual, limite, motivo, fecha: fechaDeLlamado(c, actual.clave) });
+  }
+  R.finales.sort((a, b) => a.fecha < b.fecha ? -1 : 1);
+  // Cursadas ubicadas: hasta qué cuatrimestre pueden correrse solas.
+  const movibles = Object.keys(S.cursadas).filter(c => necesitaCursada(c) && idxCuatri[S.cursadas[c]] != null && cuatris[idxCuatri[S.cursadas[c]]].abierta);
+  for (const c of movibles) {
+    const i = idxCuatri[S.cursadas[c]];
+    let limite = cuatris[i], motivo = null;
+    for (const q of cuatris.slice(i + 1, i + 7)) {
+      if (mat(c).anual && q.numero !== DATOS.config.anualArranca) continue;
+      const v = probar(s => { s.cursadas[c] = q.clave; });
+      if (!sirve(v)) { motivo = porque(v); break; }
+      limite = q;
+    }
+    R.cursadas.push({ c, actual: cuatris[i], limite, motivo });
+  }
+  // Pares que da igual intercambiar entre sí.
+  const canjeables = movibles.filter(c => !mat(c).anual && !mat(c).actividad);
+  for (let a = 0; a < canjeables.length; a++) for (let b = a + 1; b < canjeables.length; b++) {
+    const x = canjeables[a], y = canjeables[b];
+    if (S.cursadas[x] === S.cursadas[y] || (mat(x).electiva && mat(y).electiva)) continue;
+    const v = probar(s => { const t = s.cursadas[x]; s.cursadas[x] = s.cursadas[y]; s.cursadas[y] = t; });
+    if (sirve(v)) R.canjes.push(idxCuatri[S.cursadas[x]] <= idxCuatri[S.cursadas[y]] ? [x, y] : [y, x]);
+  }
+  return R;
+}
+const etqMesa = m => `${m.id} ${m.desde.slice(0, 4)}`;
+function renderRequisitos(R) {
+  const caja = $("#requisitos");
+  if (!R) {
+    caja.innerHTML = `<div class="caja" style="grid-column:1/-1"><h2>Qué sostiene este plan</h2><span class="vacio">El plan está incompleto o tiene algo en rojo: ubicá todo y resolvé los 🔴 para ver qué es obligatorio.</span></div>`;
+    return;
+  }
+  const n = c => `<b title="${mat(c).nombre}">${c}</b>`;
+  const li = (txt, por) => `<li>${txt}${por ? `<span class="porque">${por}</span>` : ""}</li>`;
+  const fijo = [], margen = [];
+  for (const r of R.regularizar) fijo.push(li(`Regularizar ${n(r.c)} en esta cursada`, `la necesitan cerrada: ${r.necesitan.join(", ")}`));
+  for (const f of R.finales) {
+    if (f.limite === f.actual) fijo.push(li(`Aprobar el final de ${n(f.c)} en <b>${etqMesa(f.actual)}</b> (${fmt(f.fecha)})`, f.motivo ? `si se pasa → ${f.motivo}` : "no hay otra mesa libre después"));
+    else margen.push(li(`Final de ${n(f.c)}: está en ${etqMesa(f.actual)}, aguanta hasta <b>${etqMesa(f.limite)}</b>`, f.motivo ? `después → ${f.motivo}` : ""));
+  }
+  // Las cursadas sin margen van agrupadas por cuatrimestre (el motivo de cada una, al pasar el mouse).
+  const porCuatri = {};
+  for (const x of R.cursadas) if (x.limite === x.actual) (porCuatri[x.actual.etiqueta] = porCuatri[x.actual.etiqueta] || []).push(x);
+  for (const [etq, lista] of Object.entries(porCuatri))
+    fijo.push(li(`Cursar en <b>${etq}</b>: ` + lista.map(x => `<b title="${mat(x.c).nombre} — si se corre: ${(x.motivo || "rompe el plan").replace(/"/g, "'")}">${x.c}</b>`).join(", "),
+      "correrlas solas rompe una correlativa, la semana o atrasa la fecha (pasá el mouse por cada una)"));
+  for (const x of R.cursadas) {
+    if (x.limite === x.actual) continue;
+    else margen.push(li(`Cursada de ${n(x.c)}: está en ${x.actual.etiqueta}, se puede correr hasta <b>${x.limite.etiqueta}</b>`, x.motivo ? `después → ${x.motivo}` : ""));
+  }
+  const canjes = R.canjes.slice(0, 16).map(([x, y]) => li(`${n(x)} <span class="vacio">(${cuatris[idxCuatri[S.cursadas[x]]].etiqueta})</span> ⇄ ${n(y)} <span class="vacio">(${cuatris[idxCuatri[S.cursadas[y]]].etiqueta})</span>`));
+  if (R.canjes.length > 16) canjes.push(li(`<span class="vacio">…y ${R.canjes.length - 16} pares más</span>`));
+  const lista = (items, vacio) => items.length ? `<ul>${items.join("")}</ul>` : `<span class="vacio">${vacio}</span>`;
+  caja.innerHTML = `
+    <div class="caja"><h2>🔒 Sí o sí <span class="vacio">(${fijo.length})</span></h2>
+      <p class="bajada">Sin margen: si falla una sola de estas, este plan ya no cierra para el ${fmt(R.grad)}.</p>${lista(fijo, "Nada: todo tiene margen.")}</div>
+    <div class="caja"><h2>⏳ Con margen <span class="vacio">(${margen.length})</span></h2>
+      <p class="bajada">Se pueden atrasar solas hasta donde dice, sin mover nada más ni cambiar la fecha.</p>${lista(margen, "Nada tiene margen.")}</div>
+    <div class="caja"><h2>⇄ Da igual intercambiar <span class="vacio">(${R.canjes.length})</span></h2>
+      <p class="bajada">Pares de cursadas que podés cruzar de cuatrimestre: no rompe correlativas, topes ni la fecha.</p>${lista(canjes, "Ningún par se puede cruzar sin romper algo.")}</div>
+    <p class="pie">Se recalcula con cada cambio del tablero. Cada prueba mueve una sola cosa y deja el resto como está; los finales de materias sin cursar se acomodan solos después de su cursada.</p>`;
+}
+
 function render() {
+  const requisitos = analizar();   // antes de validar(): las pruebas pisan los contadores por columna
   V = validar();
+  renderRequisitos(requisitos);
   renderBarra();
   renderAvisos();
   renderPool();
@@ -737,8 +871,8 @@ function tarjetaCursada(c) {
       ${m.actividad ? "" : `<button class="promobtn ${esPromo(c) ? "on" : ""}" title="Asumir promoción por parciales (sin final)">✨</button>`}
       <button class="pinbtn ${fija ? "on" : ""}" title="Fijada: va al export y el motor la respeta">📌</button>
     </div>
-    <span class="nom">${m.nombre}</span>`,
-    `${m.nombre} — nivel ${m.nivel}` + (m.anual ? " · ANUAL (2 cuatrimestres)" : "")
+    <span class="nom">${m.nombre}${(m.diasSemana || 1) > 1 && !m.actividad ? ` <span class="tag" title="Se cursa ${m.diasSemana} días por semana">${m.diasSemana} días</span>` : ""}</span>`,
+    `${m.nombre} — nivel ${m.nivel}` + (m.anual ? " · ANUAL (2 cuatrimestres)" : "") + (m.actividad ? "" : ` · ${m.diasSemana || 1} día(s) por semana`)
       + (m.opcional ? " · OPCIONAL (no cuenta para recibirte)" : "") + (m.actividad ? " · se acredita, sin cupo ni final" : ""));
   const promo = div.querySelector(".promobtn");
   if (promo) promo.onclick = () => togglePromo(c);
@@ -838,7 +972,8 @@ function celdaCursada(q) {
   div.dataset.tipo = "cursada"; div.dataset.zona = q.clave;
   const carga = q._carga ?? 0;
   div.innerHTML = `<div class="rot"><span>📚 Cursás</span>
-    <span class="cupo"><button class="mini" data-tope="-1" title="Bajar el tope solo de este cuatrimestre" aria-label="Bajar el tope de ${q.etiqueta}">−</button><span class="tag ${carga > topeDe(q.clave) ? "cupo-mal" : ""} ${q.clave in (S.topes || {}) ? "cupo-propio" : ""}" title="Materias en el cuatrimestre / tope${q.clave in (S.topes || {}) ? " propio de este cuatrimestre" : " general"}">${carga}/${topeDe(q.clave)}</span><button class="mini" data-tope="1" title="Subir el tope solo de este cuatrimestre" aria-label="Subir el tope de ${q.etiqueta}">+</button></span></div>`;
+    <span class="cupo"><button class="mini" data-tope="-1" title="Bajar el tope solo de este cuatrimestre" aria-label="Bajar el tope de ${q.etiqueta}">−</button><span class="tag ${carga > topeDe(q.clave) ? "cupo-mal" : ""} ${q.clave in (S.topes || {}) ? "cupo-propio" : ""}" title="Materias en el cuatrimestre / tope${q.clave in (S.topes || {}) ? " propio de este cuatrimestre" : " general"}">${carga}/${topeDe(q.clave)}</span><button class="mini" data-tope="1" title="Subir el tope solo de este cuatrimestre" aria-label="Subir el tope de ${q.etiqueta}">+</button></span>
+    <span class="tag ${(q._dias ?? 0) > S.dias && !q.actual ? "cupo-mal" : ""}" title="Días de cursada por semana que suman estas materias / días que tenés disponibles">${q._dias ?? 0} d/sem</span></div>`;
   div.querySelectorAll("button[data-tope]").forEach(b => b.onclick = ev => {
     ev.stopPropagation();
     const nuevo = Math.max(1, Math.min(8, topeDe(q.clave) + parseInt(b.dataset.tope)));
@@ -1041,6 +1176,7 @@ function planManual() {
   if (S.maxMaterias !== DATOS.config.maxMaterias) doc.maxMateriasPorCuatrimestre = S.maxMaterias;
   const propios = Object.fromEntries(Object.entries(S.topes || {}).filter(([, v]) => v !== S.maxMaterias));
   if (Object.keys(propios).length) doc.topesPorCuatrimestre = propios;
+  doc.diasPorSemana = S.dias;
   return doc;
 }
 $("#btnExportar").onclick = () => {
@@ -1063,7 +1199,7 @@ function reemplazarEstado(nuevo, base) {
   S = nuevo;
   fechasMotor = base.fechas || {};
   UI.abierta = null;
-  $("#selMax").value = S.maxMaterias;
+  $("#selMax").value = S.maxMaterias; $("#selDias").value = S.dias;
   cambio();
 }
 $("#btnDeshacer").onclick = () => {
@@ -1098,6 +1234,8 @@ $("#chkFuturos").onchange = ev => {
   }
   sel.value = S.maxMaterias;
   sel.onchange = () => { S.maxMaterias = parseInt(sel.value); cambio(); };
+  $("#selDias").value = S.dias;
+  $("#selDias").onchange = () => { S.dias = parseInt($("#selDias").value); cambio(); };
 
   try { UI.especiales = !!JSON.parse(leerLS(CLAVE_UI) || "{}").especiales; } catch { /* preferencia ilegible */ }
   $("#chkEspeciales").checked = UI.especiales;
@@ -1112,7 +1250,7 @@ $("#chkFuturos").onchange = ev => {
       const delBorrador = {
         cursadas: b.cursadas || {}, finales: b.finales || {},
         promociones: b.promociones || [], intentos: b.intentos || {},
-        fijadas: b.fijadas || [], maxMaterias: b.maxMaterias || DATOS.config.maxMaterias, topes: b.topes || {},
+        fijadas: b.fijadas || [], maxMaterias: b.maxMaterias || DATOS.config.maxMaterias, topes: b.topes || {}, dias: b.dias || DATOS.config.diasPorSemana,
       };
       if (b.base !== BASE || firmaDe(delBorrador) === firmaDe(S)) borrarLS(CLAVE_LS);
       else {
@@ -1120,7 +1258,7 @@ $("#chkFuturos").onchange = ev => {
         $("#bannerBorrador").style.display = "flex";
         $("#btnUsarBorrador").onclick = () => {
           S = delBorrador;
-          sel.value = S.maxMaterias;
+          sel.value = S.maxMaterias; $("#selDias").value = S.dias;
           $("#bannerBorrador").style.display = "none";
           acomodarOcultos();
           render();

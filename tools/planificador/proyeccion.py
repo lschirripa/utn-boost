@@ -136,6 +136,7 @@ def seleccionar_materias(
     en_curso: set[str],
     vetadas: set[str] | None = None,
     recursables: list[str] | None = None,
+    dias_libres: int | None = None,
 ) -> list[str]:
     """Elige qué cursar este cuatrimestre: lo que más destraba, primero.
 
@@ -179,7 +180,18 @@ def seleccionar_materias(
     ordenadas = sorted(disponibles, key=clave)
     actividades = [c for c in ordenadas if datos.materia(c).actividad]
     comunes = [c for c in ordenadas if not datos.materia(c).actividad]
-    return comunes[: max(cupo, 0)] + actividades
+    elegidas: list[str] = []
+    libres = dias_libres
+    for codigo in comunes:
+        if len(elegidas) >= max(cupo, 0):
+            break
+        dias = datos.materia(codigo).dias_semana
+        if libres is not None and dias > libres:
+            continue  # no entra en la semana: probar con la siguiente
+        elegidas.append(codigo)
+        if libres is not None:
+            libres -= dias
+    return elegidas + actividades
 
 
 # --------------------------------------------------------------------------
@@ -249,6 +261,14 @@ def proyectar(
     def carga(codigos) -> int:
         """Materias que ocupan cupo: las actividades (PPS) no cuentan."""
         return sum(1 for c in codigos if not datos.materia(c).actividad)
+
+    dias_disponibles = int(
+        (manual.dias_por_semana if usar_pins else None) or config.cursada.get("dias_por_semana", 5)
+    )
+
+    def dias(codigos) -> int:
+        """Días de cursada por semana que ocupan (las actividades no tienen horario)."""
+        return sum(datos.materia(c).dias_semana for c in codigos if not datos.materia(c).actividad)
 
     def requeridas_pendientes() -> list[str]:
         """Lo que falta para recibirse. Una opcional solo cuenta si ya está en marcha."""
@@ -382,6 +402,16 @@ def proyectar(
                     }
                 )
 
+            if dias(activas) + dias(nuevas) > dias_disponibles:
+                proyeccion.violaciones.append(
+                    {
+                        "tipo": "dias-excedidos",
+                        "codigo": ", ".join(fijadas),
+                        "donde": actual.clave,
+                        "motivo": f"lo fijado suma {dias(activas) + dias(nuevas)} días de cursada por semana (disponibles {dias_disponibles})",
+                    }
+                )
+
             recursables = [
                 c
                 for c in estado.codigos_en("regularizada")
@@ -395,6 +425,7 @@ def proyectar(
                 tope - carga(activas) - carga(nuevas),
                 set(en_curso),
                 vetadas=codigos_pin_cursada - set(nuevas),
+                dias_libres=dias_disponibles - dias(activas) - dias(nuevas),
                 recursables=recursables,
             ):
                 anotar(codigo, es_pin=False)

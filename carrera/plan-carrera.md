@@ -36,6 +36,15 @@ La regularidad **no vence** en este reglamento. Lo que sí corre: cada final des
 - 🟠 **preparacion-solapada** (AN + SySL): la preparación de AN y la de SySL se pisan 6 días: necesitarías ~6 h/día en ese tramo.
   - Sugerencia: empezá AN antes o corré SySL de ventana.
 
+### ⚠️ Decisiones del tablero que rompen reglas
+
+El plan las respeta igual (mandás vos), pero quedan señaladas:
+
+- 🔴 **CD, IO, IyCS, Sim** en `1C-2027` (dias-excedidos): lo fijado suma 6 días de cursada por semana (disponibles 5).
+- 🔴 **IA, RD, SG, TpA** en `2C-2027` (dias-excedidos): lo fijado suma 6 días de cursada por semana (disponibles 5).
+
+*Para resolverlas: movelas en el tablero (`exports/tablero.html`) y re-exportá `plan-manual.json`.*
+
 ## Qué preparar primero (ranking explicado)
 
 | # | Materia | Score | Urgencia | Impacto | Proximidad | Esfuerzo |

@@ -140,7 +140,8 @@
     "promociones": [],
     "intentosFinal": {},
     "maxMateriasPorCuatrimestre": 4,
-    "topesPorCuatrimestre": {}
+    "topesPorCuatrimestre": {},
+    "diasPorSemana": null
   },
   "electivas": {
     "aprobadas": [
@@ -538,7 +539,20 @@
       "Proyecto Final se rinde con todo el resto del plan aprobado",
       "se respetan 15 cursada(s) y 5 final(es) fijados en el tablero"
     ],
-    "violaciones": [],
+    "violaciones": [
+      {
+        "tipo": "dias-excedidos",
+        "codigo": "CD, IO, IyCS, Sim",
+        "donde": "1C-2027",
+        "motivo": "lo fijado suma 6 días de cursada por semana (disponibles 5)"
+      },
+      {
+        "tipo": "dias-excedidos",
+        "codigo": "IA, RD, SG, TpA",
+        "donde": "2C-2027",
+        "motivo": "lo fijado suma 6 días de cursada por semana (disponibles 5)"
+      }
+    ],
     "periodos": [
       {
         "cuatrimestre": "2C-2026",

@@ -53,6 +53,7 @@ class Materia:
     asumir_promocion: bool = False  # el plan asume que promociona (sin final)
     opcional: bool = False  # no hace falta para recibirse (p. ej. Seminario del título intermedio)
     actividad: bool = False  # se acredita, no se cursa (PPS): sin cupo de cursada y sin final
+    dias_semana: int = 1  # días por semana que se cursa (8 hs cátedra semanales = 2 días)
     rinde_ultima: bool = False  # su final exige todo el resto del plan aprobado (Proyecto Final)
     por_equivalencia: bool = False  # aprobada/regularizada por equivalencia: no se le exigen correlativas
 
@@ -230,6 +231,8 @@ DEFAULTS: dict[str, Any] = {
     },
     "cursada": {
         "max_materias_por_cuatrimestre": 5,
+        # Días por semana disponibles para cursar (5 = lunes a viernes; 6 = con sábado).
+        "dias_por_semana": 5,
         "anual_empieza_en_cuatrimestre": 1,
         "asumir_aprueba_cursada": True,
         # Default conservador: sin promoción salvo que la materia lo declare
@@ -465,6 +468,7 @@ class PlanManual:
     max_materias: int | None = None
     # cuatrimestre ("1C-2028") → tope propio de ese cuatrimestre (pisa max_materias)
     topes: dict[str, int] = field(default_factory=dict)
+    dias_por_semana: int | None = None  # días disponibles para cursar (pisa config)
     generado: str | None = None
     archivo: str | None = None  # de qué archivo se cargó (para avisar si no es el canónico)
 
@@ -481,6 +485,7 @@ class PlanManual:
             "intentosFinal": dict(self.intentos),
             "maxMateriasPorCuatrimestre": self.max_materias,
             "topesPorCuatrimestre": dict(self.topes),
+            "diasPorSemana": self.dias_por_semana,
         }
 
 
@@ -584,6 +589,7 @@ def parsear_materias(crudo: dict[str, Any], config: Config) -> tuple[Materia, ..
                 opcional=bool(item.get("opcional", False)),
                 actividad=bool(item.get("actividad", False)),
                 rinde_ultima=bool(item.get("rindeUltima", False)),
+                dias_semana=int(item.get("diasSemana") or 1),
                 por_equivalencia=bool(item.get("porEquivalencia", False)),
             )
         )
@@ -652,6 +658,7 @@ def parsear_plan_manual(crudo: dict[str, Any] | None, archivo: str | None = None
         intentos={str(k): int(v) for k, v in (crudo.get("intentosFinal") or {}).items()},
         max_materias=int(tope) if tope else None,
         topes={str(k): int(v) for k, v in (crudo.get("topesPorCuatrimestre") or {}).items() if v},
+        dias_por_semana=int(crudo["diasPorSemana"]) if crudo.get("diasPorSemana") else None,
         generado=crudo.get("generado"),
     )
 

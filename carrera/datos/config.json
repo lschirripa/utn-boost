@@ -40,6 +40,7 @@
   "cursada": {
     "_doc": "Reglas de la proyección de cursada. asumir_promocion=false: por defecto ninguna materia promociona; marcá las que sí con asumirPromocion en estado.json o con ✨ en el tablero (la promoción real pide ~8 en ambos parciales, con 1 recuperatorio a lo sumo).",
     "max_materias_por_cuatrimestre": 5,
+    "dias_por_semana": 5,
     "anual_empieza_en_cuatrimestre": 1,
     "asumir_aprueba_cursada": true,
     "asumir_promocion": false

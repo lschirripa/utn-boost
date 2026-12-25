@@ -154,6 +154,7 @@ def construir_payload(resultado: Resultado) -> dict:
                 "opcional": m.opcional,
                 "actividad": m.actividad,
                 "rindeUltima": m.rinde_ultima,
+                "diasSemana": m.dias_semana,
                 "asumirPromocion": m.asumir_promocion or (m.codigo in datos.plan_manual.promociones),
                 "horas": horas,
                 "prepDias": prep.dias_calendario,
@@ -170,6 +171,7 @@ def construir_payload(resultado: Resultado) -> dict:
         "config": {
             "maxMaterias": datos.plan_manual.max_materias or config.max_materias_por_cuatrimestre,
             "anualArranca": int(config.cursada["anual_empieza_en_cuatrimestre"]),
+            "diasPorSemana": datos.plan_manual.dias_por_semana or int(config.cursada.get("dias_por_semana", 5)),
             "intentosMaximo": int(config.intentos["maximo"]),
             "intentosAvisoDesde": int(config.intentos["aviso_desde"]),
             "diasMinEntreFinales": int(config.finales["dias_minimos_entre_finales"]),
