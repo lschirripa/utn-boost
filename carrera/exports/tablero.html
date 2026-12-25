@@ -452,6 +452,10 @@ function recursadaCierra(c) {
 // Finales que cayeron en una mesa, en el orden en que se reparten los llamados. Imita al motor:
 // primero lo fijado (alfabético), después el resto en el orden en que el motor los había puesto.
 let fechasMotor = {}; // codigo → fecha que le dio el motor en el plan del que partió el tablero
+// Al probar "¿y si este final se rinde en otra mesa?" (panel de abajo), ese final no le saca el
+// llamado a ningún otro: el reparto de un final por llamado es para ordenar el estudio, no una
+// regla de la facultad, y no tiene que acortar el margen de nadie.
+let FANTASMA = null;
 function finalesEn(claveMesa) {
   const mesa = mesas[claveMesa];
   const clave = c => {
@@ -460,11 +464,12 @@ function finalesEn(claveMesa) {
     const f = fechasMotor[c];
     return "1" + (f && mesa.fechas.includes(f) ? f : "9999") + c;
   };
-  return Object.keys(S.finales).filter(c => S.finales[c] === claveMesa && necesitaFinal(c))
+  return Object.keys(S.finales).filter(c => S.finales[c] === claveMesa && necesitaFinal(c) && c !== FANTASMA)
     .sort((a, b) => clave(a) < clave(b) ? -1 : 1);
 }
 function fechaDeLlamado(c, claveMesa) {
   const mesa = mesas[claveMesa];
+  if (c === FANTASMA) return mesa.fechas[0];
   const i = Math.min(finalesEn(claveMesa).indexOf(c), mesa.fechas.length - 1);
   return mesa.fechas[Math.max(0, i)];
 }
@@ -683,7 +688,9 @@ function analizar() {
     const actual = mesas[S.finales[c]];
     let limite = actual, motivo = null;
     for (const m of comunes.filter(x => x.desde > actual.desde).slice(0, 14)) {
-      const v = probar(s => { s.finales[c] = m.clave; });
+      FANTASMA = c;
+      let v;
+      try { v = probar(s => { s.finales[c] = m.clave; }); } finally { FANTASMA = null; }
       if (!sirve(v)) { motivo = porque(v); break; }
       limite = m;
     }
