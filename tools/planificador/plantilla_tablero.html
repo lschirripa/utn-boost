@@ -316,7 +316,23 @@ const correl = {};
 DATOS.correlativas.forEach(c => correl[c.codigo] = c);
 // codigo → materias que lo piden (lo que "destraba").
 const destraba = {};
-DATOS.correlativas.forEach(k => [...k.reg, ...k.apr].forEach(r => (destraba[r] = destraba[r] || new Set()).add(k.codigo)));
+function rearmarDestraba() {
+  for (const k of Object.keys(destraba)) delete destraba[k];
+  Object.values(correl).forEach(k => [...k.reg, ...k.apr].forEach(r => (destraba[r] = destraba[r] || new Set()).add(k.codigo)));
+}
+rearmarDestraba();
+// Electivas reales: cada "lugar" de electiva (ELEC5_1…) puede tomar una del catálogo, con sus correlativas.
+const catalogoElectivas = {};
+(DATOS.electivas || []).forEach(e => catalogoElectivas[e.codigo] = e);
+const LUGARES = DATOS.lugaresElectiva || {};
+function aplicarElecciones() {
+  for (const [lugar, base] of Object.entries(LUGARES)) {
+    const e = catalogoElectivas[(S.elecciones || {})[lugar]] || base;
+    porCodigo[lugar].nombre = e.nombre; porCodigo[lugar].diasSemana = e.dias || 1;
+    correl[lugar] = { codigo: lugar, reg: e.reg, apr: e.apr };
+  }
+  rearmarDestraba();
+}
 const cursandoAhora = DATOS.materias.filter(m => m.estado === "cursando").map(m => m.codigo);
 
 /* ---------------- estado ---------------- */
@@ -329,7 +345,7 @@ const UI = { especiales: false, futuros: DATOS.config.mostrarFinalesSinCursar !=
 function estadoDesde(base, conPins) {
   const s = {
     cursadas: { ...base.cursadas }, finales: { ...base.finales },
-    promociones: [], intentos: {}, fijadas: [], maxMaterias: DATOS.config.maxMaterias, topes: {}, dias: DATOS.config.diasPorSemana,
+    promociones: [], intentos: {}, fijadas: [], maxMaterias: DATOS.config.maxMaterias, topes: {}, dias: DATOS.config.diasPorSemana, elecciones: {},
   };
   DATOS.materias.forEach(m => {
     if (m.intentos) s.intentos[m.codigo] = m.intentos;
@@ -345,6 +361,7 @@ function estadoDesde(base, conPins) {
     Object.assign(s.intentos, p.intentosFinal || {});
     if (p.maxMateriasPorCuatrimestre) s.maxMaterias = p.maxMateriasPorCuatrimestre;
     Object.assign(s.topes, p.topesPorCuatrimestre || {});
+    Object.assign(s.elecciones, p.electivas || {});
   }
   return s;
 }
@@ -356,7 +373,7 @@ const estadoSugerido = () => estadoDesde(DATOS.sugerencia, false);
 
 function firmaDe(s) {
   const ord = o => Object.entries(o).sort();
-  return JSON.stringify([ord(s.cursadas), ord(s.finales), [...s.promociones].sort(), ord(s.intentos), [...s.fijadas].sort(), s.maxMaterias, ord(s.topes || {}), s.dias]);
+  return JSON.stringify([ord(s.cursadas), ord(s.finales), [...s.promociones].sort(), ord(s.intentos), [...s.fijadas].sort(), s.maxMaterias, ord(s.topes || {}), s.dias, ord(s.elecciones || {})]);
 }
 // Identifica contra qué plan generado se hizo un borrador: si /carrera regeneró, el borrador viejo no aplica.
 const BASE = JSON.stringify([DATOS.meta.hoy, DATOS.plan, DATOS.pins]);
@@ -759,6 +776,7 @@ function renderRequisitos(R) {
 }
 
 function render() {
+  aplicarElecciones();
   const requisitos = analizar();   // antes de validar(): las pruebas pisan los contadores por columna
   V = validar();
   renderRequisitos(requisitos);
@@ -833,6 +851,26 @@ function detalle(c, tipo, avisos) {
     sel.appendChild(g);
   });
   sel.onchange = () => mover(c, tipo === "c" ? "cursada" : "final", sel.value);
+  if (tipo === "c" && LUGARES[c] && (DATOS.electivas || []).length) {
+    // Qué electiva real va en este lugar: toma su nombre, sus días y sus correlativas.
+    const cual = document.createElement("select");
+    const elegida = (S.elecciones || {})[c] || "";
+    const usadas = new Set(Object.entries(S.elecciones || {}).filter(([l]) => l !== c).map(([, v]) => v));
+    const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "— a elegir —"; cual.appendChild(o0);
+    const niveles = [m.nivel];   // un lugar solo acepta electivas de su nivel
+    for (const nv of niveles) {
+      const g = document.createElement("optgroup"); g.label = `Electivas de ${nv}º nivel`;
+      DATOS.electivas.filter(e => e.nivel === nv && !usadas.has(e.codigo)).sort((a, b) => a.nombre.localeCompare(b.nombre)).forEach(e => {
+        const o = document.createElement("option"); o.value = e.codigo; o.textContent = e.nombre + (e.horario ? ` · ${e.horario}` : ""); o.selected = e.codigo === elegida; g.appendChild(o);
+      });
+      cual.appendChild(g);
+    }
+    cual.onchange = () => { S.elecciones = { ...(S.elecciones || {}) }; if (cual.value) S.elecciones[c] = cual.value; else delete S.elecciones[c]; cambio(); };
+    const filaE = document.createElement("span");
+    filaE.textContent = "electiva ";
+    filaE.appendChild(cual);
+    div.appendChild(filaE);
+  }
   const fila = document.createElement("span");
   fila.textContent = "mover a ";
   fila.appendChild(sel);
@@ -1184,6 +1222,7 @@ function planManual() {
   const propios = Object.fromEntries(Object.entries(S.topes || {}).filter(([, v]) => v !== S.maxMaterias));
   if (Object.keys(propios).length) doc.topesPorCuatrimestre = propios;
   doc.diasPorSemana = S.dias;
+  if (Object.keys(S.elecciones || {}).length) doc.electivas = { ...S.elecciones };
   return doc;
 }
 $("#btnExportar").onclick = () => {
@@ -1257,7 +1296,7 @@ $("#chkFuturos").onchange = ev => {
       const delBorrador = {
         cursadas: b.cursadas || {}, finales: b.finales || {},
         promociones: b.promociones || [], intentos: b.intentos || {},
-        fijadas: b.fijadas || [], maxMaterias: b.maxMaterias || DATOS.config.maxMaterias, topes: b.topes || {}, dias: b.dias || DATOS.config.diasPorSemana,
+        fijadas: b.fijadas || [], maxMaterias: b.maxMaterias || DATOS.config.maxMaterias, topes: b.topes || {}, dias: b.dias || DATOS.config.diasPorSemana, elecciones: b.elecciones || {},
       };
       if (b.base !== BASE || firmaDe(delBorrador) === firmaDe(S)) borrarLS(CLAVE_LS);
       else {

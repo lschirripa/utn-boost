@@ -1,0 +1,741 @@
+{
+  "_doc": "Catálogo de electivas reales del plan 2023 (FRBA). Cada lugar de electiva del tablero (ELEC5_n) puede tomar una de su mismo nivel: clic en la tarjeta → «electiva». Correlativas 'para cursar y rendir' leídas del programa analítico de cada una. Todas: cuatrimestrales, 6 hs cátedra semanales (1 día), 3 hs anuales. FRBA exige 1 de 3º + 2 de 4º + 4 de 5º. horario2026 viene de un relevamiento de terceros, sin cotejar con el PDF oficial; el cuatrimestre de dictado no figura en los programas.",
+  "fuente": "https://frba.utn.edu.ar/sistemas/plan-de-estudios-2023/",
+  "relevado": "2026-12-25",
+  "electivas": [
+    {
+      "code": "E4_AdmEstCap",
+      "name": "Administracion Estrategica del Capital Humano",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Administracion_Estrategica_del_Capital_Humano_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_Cib",
+      "name": "Ciberseguridad",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Ciberseguridad_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_ComGraVis",
+      "name": "Comunicación gráfica y visual",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Comunicacion_grafica_y_visual_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_CreEInn",
+      "name": "Creatividad e Innovación",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Creatividad_e_Innovacion_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_Cri",
+      "name": "Criptografía",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Criptografia_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_GerProSis",
+      "name": "Gerenciamiento de Proyectos de Sistemas de Informacion",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Gerenciamiento_de_Proyectos_de_Sistemas_de_Informacion_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_IngReq",
+      "name": "Ingeniería de Requisitos",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Ingenieria_de_Requisitos_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_MetInvCie",
+      "name": "Metodología de Investigación Científico-Tecnológica",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Metodologia_de_Investigacion_Cientifico-Tecnologica_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_MetConEqu",
+      "name": "Metodología de la Conducción de Equipos de Trabajo",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Metodologia_de_la_Conduccion_de_Equipos_de_Trabajo_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_PatAlg",
+      "name": "Patrones Algorítmicos",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Patrones_Algoritmicos_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_ProLenNat",
+      "name": "Procesamiento del lenguaje natural",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Procesamiento_del_lenguaje_natural_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\". El PDF titula la asignatura \"Procesamiento lenguaje natural\" (sin \"del\")."
+    },
+    {
+      "code": "E4_TecAvaPro",
+      "name": "Técnicas Avanzadas de Programación",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Tecnicas_Avanzadas_de_Programacion_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_TecGraPor",
+      "name": "Técnicas de Gráficos por Computadora",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Tecnicas_de_Graficos_por_Computadora_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_TecAvaCon",
+      "name": "Tecnologias Avanzadas en la Construccion de Software",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Tecnologias_Avanzadas_en_la_Construccion_de_Software_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_TenEscTec",
+      "name": "Tendencias y Escenarios Tecnológicos",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Tendencias_y_Escenarios_Tecnologicos_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E4_TraDig",
+      "name": "Transformacion digital",
+      "level": 4,
+      "requiresRegularized": [
+        "ASI",
+        "SySL",
+        "PdP"
+      ],
+      "requiresApproved": [],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2025/02/Transformacion_digital_23_1.pdf",
+      "pool": "3º/4º nivel",
+      "nota": "Nivel no figura en el PDF (sale de la página: \"3° / 4° Nivel\"). El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas); no trae renglón \"Aprobadas\"."
+    },
+    {
+      "code": "E5_ArqSofCon",
+      "name": "Arquitecturas de Software Concurrente",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Arquitecturas-de-Software-Concurrente.pdf",
+      "horario2026": "jueves noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_BasDatNos",
+      "name": "Bases de Datos noSQL",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Bases-de-Datos-noSQL.pdf",
+      "horario2026": "miércoles noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_Bio",
+      "name": "Bioinformática",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Bioinformatica.pdf",
+      "horario2026": "lunes noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas). En la página el link figura como \"Bioinformática.pdf\"; el PDF dice \"Bioinformática\"."
+    },
+    {
+      "code": "E5_CibInd",
+      "name": "Ciberseguridad Industrial",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Ciberseguridad-Industrial.pdf",
+      "horario2026": "lunes noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_CiuDigGob",
+      "name": "Ciudades digitales y gobierno electrónico",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Ciudades-digitales-y-gobierno-electronico.pdf",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_DesAplDis",
+      "name": "Desarrollo de Aplicaciones para Dispositivos Móviles",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Desarrollo-de-Aplicaciones-para-Dispositivos-Moviles.pdf",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_DesModAna",
+      "name": "Desarrollo de Modelos Analíticos",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Desarrollo-de-Modelos-Analiticos.pdf",
+      "horario2026": "miércoles noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_DirEst",
+      "name": "Dirección Estratégica",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Direccion-Estrategica.pdf",
+      "horario2026": "viernes noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_EcoCon",
+      "name": "Economía del conocimiento",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Economia-del-conocimiento.pdf",
+      "horario2026": "lunes noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_GesComSol",
+      "name": "Gestión Comercial de Soluciones de Tecnologías de la Información",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Gestion-Comercial-de-Soluciones-de-Tecnologias-de-la-Informacion.pdf",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_GesEmpDig",
+      "name": "Gestión de Empresas Digitales",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Gestion-de-Empresas-Digitales.pdf",
+      "horario2026": "viernes noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_GesTraOrg",
+      "name": "Gestión de la transformación organizacional",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Gestion-de-la-transformacion-organizacional.pdf",
+      "horario2026": "lunes noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_IntArtAva",
+      "name": "Inteligencia artificial avanzada",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Inteligencia-artificial-avanzada.pdf",
+      "horario2026": "martes noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_IntNeg",
+      "name": "Inteligencia de Negocios",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Inteligencia-de-Negocios.pdf",
+      "horario2026": "martes noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_MarRefCal",
+      "name": "Marcos de referencia de Calidad en TI",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Marcos-de-referencia-de-Calidad-en-TI.pdf",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_ModOrg",
+      "name": "Modelos Organizacionales",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Modelos-Organizacionales.pdf",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_NeuApl",
+      "name": "Neurociencia Aplicada",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Neurociencia-Aplicada.pdf",
+      "horario2026": "jueves noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_PerInf",
+      "name": "Pericias informáticas",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Pericias-informaticas.pdf",
+      "horario2026": "lunes o viernes noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_PlaVir",
+      "name": "Plataformas de Virtualización",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Plataformas-de-Virtualizacion.pdf",
+      "horario2026": "miércoles noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_ProImaSen",
+      "name": "Procesamiento de Imagenes y Señales",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Procesamiento-de-Imagenes-y-Senales.pdf",
+      "horario2026": "viernes noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas). El PDF titula la asignatura \"Procesamiento de señales\"; la página la lista como \"Procesamiento de Imagenes y Señales\"."
+    },
+    {
+      "code": "E5_SegAplWeb",
+      "name": "Seguridad en aplicaciones web",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Seguridad-en-aplicaciones-web.pdf",
+      "horario2026": "jueves noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_SisAvaSer",
+      "name": "Sistemas Avanzados de Servicios Tecnológicos y Telecomunicaciones",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Sistemas-Avanzados-de-Servicios-Tecnologicos-y-Telecomunicaciones.pdf",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_SisCosPre",
+      "name": "Sistemas de Costos y Presupuestos",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Sistemas-de-Costos-y-Presupuestos.pdf",
+      "horario2026": "sábado mañana",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_TecAplSol",
+      "name": "Tecnologías aplicadas a soluciones de datos",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Tecnologias-aplicadas-a-soluciones-de-datos.pdf",
+      "horario2026": "martes o jueves noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    },
+    {
+      "code": "E5_TecAvaRed",
+      "name": "Tecnologías avanzadas en redes",
+      "level": 5,
+      "requiresRegularized": [
+        "RD",
+        "AdmSI",
+        "Sim",
+        "IyCS"
+      ],
+      "requiresApproved": [
+        "DSI",
+        "SSOO",
+        "BD"
+      ],
+      "diasSemana": 1,
+      "url": "https://frba.utn.edu.ar/wp-content/uploads/2026/09/Tecnologias-avanzadas-en-redes.pdf",
+      "horario2026": "martes noche",
+      "nota": "El programa dice \"Para cursar y rendir\" (mismas correlativas para ambas cosas)."
+    }
+  ]
+}

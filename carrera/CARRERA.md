@@ -42,6 +42,7 @@ carrera/
     calendario.json     ← fechas del cuatrimestre en curso (se recarga cada cuatri)
     objetivos.json      ← tus targets ("AM2 en sep", "recibirme en 2028")
     plan-manual.json    ← lo que FIJASTE en el tablero (lo exporta tablero.html)
+    electivas.json      ← catálogo de electivas reales (plan 2023) con sus correlativas; en el tablero, clic en un lugar de electiva → «electiva» para elegir cuál va ahí
     config.json         ← parámetros de reglas, con defaults documentados
   exports/              ← regenerables, no editar a mano
     tablero.html        ← EL TABLERO arrastrable: editor visual del plan
@@ -217,6 +218,7 @@ candidatas o fijes en el tablero (configurable con `finales.usar_mesas_especiale
   "intentosFinal": { "SySL": 2 },         // finales desaprobados (pisa estado.json)
   "maxMateriasPorCuatrimestre": 4,        // opcional: tope elegido en el tablero
   "topesPorCuatrimestre": {"1C-2028": 6}, // opcional: tope propio de un cuatrimestre (botones − / + de cada columna del tablero)
+  "electivas": {"ELEC5_1": "E5_IntNeg"},  // opcional: electiva real elegida para cada lugar (código de electivas.json)
   "diasPorSemana": 6                      // opcional: días por semana que podés cursar (5 = lunes a viernes, 6 = con sábado)
 }
 ```

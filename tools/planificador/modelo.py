@@ -469,6 +469,8 @@ class PlanManual:
     # cuatrimestre ("1C-2028") → tope propio de ese cuatrimestre (pisa max_materias)
     topes: dict[str, int] = field(default_factory=dict)
     dias_por_semana: int | None = None  # días disponibles para cursar (pisa config)
+    # lugar de electiva ("ELEC5_1") → código de la electiva real elegida (electivas.json)
+    electivas: dict[str, str] = field(default_factory=dict)
     generado: str | None = None
     archivo: str | None = None  # de qué archivo se cargó (para avisar si no es el canónico)
 
@@ -486,6 +488,7 @@ class PlanManual:
             "maxMateriasPorCuatrimestre": self.max_materias,
             "topesPorCuatrimestre": dict(self.topes),
             "diasPorSemana": self.dias_por_semana,
+            "electivas": dict(self.electivas),
         }
 
 
@@ -502,6 +505,9 @@ class DatosCarrera:
     objetivos: tuple[Objetivo, ...] = ()
     plan_manual: PlanManual = field(default_factory=PlanManual)
     resumen_declarado: dict[str, Any] = field(default_factory=dict)
+    # Catálogo de electivas reales (electivas.json) y cómo era cada lugar antes de elegir.
+    catalogo_electivas: tuple[dict[str, Any], ...] = ()
+    lugares_electiva: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def materia(self, codigo: str) -> Materia:
         for m in self.materias:
@@ -659,8 +665,68 @@ def parsear_plan_manual(crudo: dict[str, Any] | None, archivo: str | None = None
         max_materias=int(tope) if tope else None,
         topes={str(k): int(v) for k, v in (crudo.get("topesPorCuatrimestre") or {}).items() if v},
         dias_por_semana=int(crudo["diasPorSemana"]) if crudo.get("diasPorSemana") else None,
+        electivas={str(k): str(v) for k, v in (crudo.get("electivas") or {}).items() if v},
         generado=crudo.get("generado"),
     )
+
+
+ARCHIVO_ELECTIVAS = "electivas.json"
+
+
+def parsear_catalogo_electivas(crudo: Any, codigos: set[str]) -> tuple[dict[str, Any], ...]:
+    """Catálogo de electivas reales: cada una con sus correlativas para cursar."""
+    if not crudo:
+        return ()
+    lista = crudo.get("electivas", []) if isinstance(crudo, dict) else crudo
+    salida, vistos = [], set()
+    for item in lista:
+        codigo = str(item["code"])
+        if codigo in vistos or codigo in codigos:
+            raise ErrorDeDatos(f"{ARCHIVO_ELECTIVAS}: el código '{codigo}' está repetido o ya es una materia.")
+        vistos.add(codigo)
+        reg = tuple(item.get("requiresRegularized") or ())
+        apr = tuple(item.get("requiresApproved") or ())
+        for req in reg + apr:
+            if req not in codigos:
+                raise ErrorDeDatos(f"{ARCHIVO_ELECTIVAS}: '{codigo}' pide '{req}', que no existe en estado.json.")
+        salida.append(
+            {
+                "codigo": codigo,
+                "nombre": str(item["name"]),
+                "nivel": int(item.get("level") or 0),
+                "reg": reg,
+                "apr": apr,
+                "dias": int(item.get("diasSemana") or 1),
+                "nota": item.get("nota"),
+                "horario": item.get("horario2026"),
+            }
+        )
+    return tuple(salida)
+
+
+def aplicar_electivas(materias, correlativas, catalogo, plan_manual: "PlanManual"):
+    """Cada lugar de electiva con una electiva elegida toma su nombre, días y correlativas."""
+    por_codigo = {e["codigo"]: e for e in catalogo}
+    lugares: dict[str, dict[str, Any]] = {}
+    correlativas = dict(correlativas)
+    nuevas = []
+    for m in materias:
+        if not (m.electiva and m.estado == "bloqueada"):
+            nuevas.append(m)
+            continue
+        corr = correlativas.get(m.codigo, Correlativa(m.codigo))
+        lugares[m.codigo] = {
+            "nombre": m.nombre,
+            "dias": m.dias_semana,
+            "reg": corr.requiere_regularizadas,
+            "apr": corr.requiere_aprobadas,
+        }
+        elegida = por_codigo.get(plan_manual.electivas.get(m.codigo, ""))
+        if elegida:
+            m = replace(m, nombre=elegida["nombre"], dias_semana=elegida["dias"])
+            correlativas[m.codigo] = Correlativa(m.codigo, elegida["reg"], elegida["apr"])
+        nuevas.append(m)
+    return tuple(nuevas), correlativas, lugares
 
 
 def parsear_objetivos(crudo: list[dict[str, Any]] | None) -> tuple[Objetivo, ...]:
@@ -721,11 +787,19 @@ def cargar(directorio: Path | str) -> DatosCarrera:
             for m in materias
         )
 
+    correlativas = parsear_correlativas(crudo_correlativas)
+    catalogo = parsear_catalogo_electivas(
+        _leer_json(base / ARCHIVO_ELECTIVAS, obligatorio=False), {m.codigo for m in materias}
+    )
+    materias, correlativas, lugares = aplicar_electivas(materias, correlativas, catalogo, plan_manual)
+
     return DatosCarrera(
         plan=str(crudo_estado.get("plan", "")),
         carrera=str(crudo_estado.get("career", "")),
         materias=materias,
-        correlativas=parsear_correlativas(crudo_correlativas),
+        correlativas=correlativas,
+        catalogo_electivas=catalogo,
+        lugares_electiva=lugares,
         calendario=parsear_calendario(crudo_calendario),
         config=config,
         objetivos=objetivos,

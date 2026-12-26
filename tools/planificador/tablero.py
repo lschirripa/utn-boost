@@ -198,6 +198,11 @@ def construir_payload(resultado: Resultado) -> dict:
         "plan": _ubicaciones(resultado.proyeccion),
         "sugerencia": _ubicaciones(sugerencia),
         "pins": None if datos.plan_manual.vacio else datos.plan_manual.a_dict(),
+        # Electivas reales para elegir en cada lugar, y cómo es cada lugar sin elegir.
+        "electivas": [{**e, "reg": list(e["reg"]), "apr": list(e["apr"])} for e in datos.catalogo_electivas],
+        "lugaresElectiva": {
+            k: {**v, "reg": list(v["reg"]), "apr": list(v["apr"])} for k, v in datos.lugares_electiva.items()
+        },
     }
 
 

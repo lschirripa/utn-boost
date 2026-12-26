@@ -64,3 +64,46 @@ class TestTopePorCuatrimestre(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestElectivasReales(unittest.TestCase):
+    def _datos(self, tmp, eleccion):
+        import shutil
+        from pathlib import Path
+
+        tmp = Path(tmp)
+        for archivo in FIXTURES.glob("*.json"):
+            shutil.copy(archivo, tmp)
+        estado = json.loads((tmp / "estado.json").read_text(encoding="utf-8"))
+        aprobada = next(m["code"] for m in estado["subjects"] if m["status"] == "aprobada")
+        estado["subjects"].append(
+            {"code": "ELEC_X", "name": "Electiva a elegir", "level": 5, "status": "bloqueada", "elective": True}
+        )
+        (tmp / "estado.json").write_text(json.dumps(estado), encoding="utf-8")
+        (tmp / "electivas.json").write_text(
+            json.dumps({"electivas": [{"code": "E5_Real", "name": "Electiva Real", "level": 5,
+                                       "requiresApproved": [aprobada], "diasSemana": 2}]}),
+            encoding="utf-8",
+        )
+        (tmp / "plan-manual.json").write_text(json.dumps({"electivas": eleccion}), encoding="utf-8")
+        return cargar(tmp), aprobada
+
+    def test_el_lugar_toma_nombre_dias_y_correlativas(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            datos, aprobada = self._datos(tmp, {"ELEC_X": "E5_Real"})
+        self.assertEqual(datos.materia("ELEC_X").nombre, "Electiva Real")
+        self.assertEqual(datos.materia("ELEC_X").dias_semana, 2)
+        self.assertEqual(datos.correlativas["ELEC_X"].requiere_aprobadas, (aprobada,))
+        self.assertEqual(datos.lugares_electiva["ELEC_X"]["nombre"], "Electiva a elegir")
+
+    def test_sin_elegir_queda_generica_y_el_catalogo_va_al_tablero(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            datos, _ = self._datos(tmp, {})
+        self.assertEqual(datos.materia("ELEC_X").nombre, "Electiva a elegir")
+        payload = construir_payload(correr(datos))
+        self.assertEqual([e["codigo"] for e in payload["electivas"]], ["E5_Real"])
+        self.assertIn("ELEC_X", payload["lugaresElectiva"])

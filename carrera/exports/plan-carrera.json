@@ -141,7 +141,8 @@
     "intentosFinal": {},
     "maxMateriasPorCuatrimestre": 4,
     "topesPorCuatrimestre": {},
-    "diasPorSemana": null
+    "diasPorSemana": null,
+    "electivas": {}
   },
   "electivas": {
     "aprobadas": [
